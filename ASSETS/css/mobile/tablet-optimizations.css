@@ -1,0 +1,335 @@
+/* ============================================
+   TABLET OPTIMIZATIONS (768px - 1023px)
+   ============================================
+   Specific fixes for tablet viewport
+   ============================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    
+    /* -------------------- Typography Tablet Adjustments -------------------- */
+    h1 {
+        font-size: clamp(2rem, 4.5vw, 2.75rem);
+    }
+    
+    h2 {
+        font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+    }
+    
+    h3 {
+        font-size: clamp(1.4rem, 2.8vw, 1.75rem);
+    }
+    
+    /* -------------------- Container & Spacing -------------------- */
+    .container {
+        max-width: 90%;
+        padding: 0 2rem;
+    }
+    
+    section {
+        padding: 60px 4% !important;
+    }
+    
+    /* -------------------- Certifications - Fix Issuing Organization -------------------- */
+    .cert-issuer,
+    .cert-card .cert-issuer {
+        text-align: center !important;
+        margin: 0.75rem auto 0.5rem;
+        padding: 0 1rem;
+        display: block;
+        width: 100%;
+        color: var(--text-secondary);
+        font-size: clamp(0.875rem, 1.8vw, 0.95rem);
+    }
+    
+    .cert-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .cert-title {
+        text-align: center;
+        margin: 0 auto;
+    }
+    
+    .cert-date {
+        text-align: center;
+        margin: 0.5rem auto;
+    }
+    
+    /* -------------------- Mobile Menu for Tablet -------------------- */
+    .mobile-menu__container {
+        max-height: none; /* Remove internal scrollbar on tablet */
+        overflow-y: visible;
+    }
+    
+    .mobile-menu__toggle {
+        display: flex; /* Show hamburger on tablet */
+    }
+
+    .mobile-menu__list {
+        gap: 0.35rem;
+    }
+
+    .mobile-menu__link {
+        font-size: clamp(0.98rem, 2vw, 1.1rem);
+        padding: 0.6rem 0.85rem !important;
+        line-height: 1.35;
+    }
+    
+    /* -------------------- Stats Grid Tablet Layout: 2x2 with HORIZONTAL layout -------------------- */
+    .stats-section {
+        margin-top: 0 !important; /* Override negative margin */
+        padding: 2rem 4% !important; /* Proper spacing */
+    }
+    
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem;
+        max-width: 90%;
+        margin: 0 auto; /* Center the container */
+    }
+    
+    .stats-container .stat-item {
+        padding: 1.75rem 1.5rem;
+        min-height: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 1rem;
+    }
+    
+    .stats-container .stat-icon {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+    }
+
+    .stats-container .stat-icon .fas {
+        font-size: 1.6rem;
+    }
+    
+    .stats-container .stat-content {
+        text-align: center;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .stat-number {
+        font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+    }
+    
+    /* -------------------- Skills Grid Tablet -------------------- */
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        padding-top: 60px;
+        overflow: visible !important;
+        position: relative;
+        z-index: 10;
+        isolation: isolate;
+    }
+    
+    .skill-card {
+        padding: 0.5rem 1.15rem 0.9rem;
+        overflow: visible !important;
+        z-index: 1;
+        contain: none;
+    }
+    
+    .skill-icon-wrapper {
+        /* TOP-LEFT corner - half-in, half-out of card */
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        overflow: visible !important;
+        z-index: 200;
+        clip-path: none;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .skill-icon {
+        width: 84px;
+        height: 84px;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    
+    .skill-card:hover .skill-icon-wrapper {
+        transform: translate(calc(-50% + 22px), -50%);
+    }
+    
+    .skill-card:hover .skill-icon {
+        transform: scale(1.12) rotate(7deg);
+    }
+    
+    .skill-title {
+        font-size: 1.125rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    /* Soft Skills Tablet */
+    .soft-skills-list {
+        overflow: visible !important;
+    }
+    
+    .soft-skill-chip {
+        overflow: visible !important;
+    }
+    
+    /* Tablet Tooltip Positioning */
+    .soft-skill-chip[data-tooltip]::after {
+        max-width: 200px;
+    }
+    
+    /* -------------------- Project Grid Tablet -------------------- */
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    
+    .project-card {
+        max-width: none;
+    }
+    
+    /* -------------------- Hero Section Tablet -------------------- */
+    .hero {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 96px 4% 64px;
+    }
+    
+    .hero-left,
+    .hero-right {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .profile-frame {
+        width: 280px;
+        height: 280px;
+        margin: 0 auto;
+    }
+    
+    .hero-text h1 {
+        text-align: center;
+    }
+    
+    .hero-social-links {
+        justify-content: center;
+    }
+    
+    .btn-container {
+        justify-content: center;
+    }
+
+    .availability-badge {
+        margin-top: 1.25rem;
+    }
+    
+    /* -------------------- Contact Section Tablet -------------------- */
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .contact-form,
+    .contact-details {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .contact-details {
+        gap: 0.65rem;
+    }
+    
+    .contact-group {
+        padding: 0.85rem 0.75rem 0.7rem !important;
+    }
+    
+    .contact-items-wrapper {
+        gap: 0.25rem;
+    }
+    
+    .contact-item {
+        padding: 0.4rem 0.2rem;
+        gap: 0.55rem;
+    }
+    
+    .contact-group-title {
+        margin-bottom: 0.7rem !important;
+        font-size: 1rem !important;
+    }
+    
+    /* -------------------- Uniform Spacing System Tablet -------------------- */
+    .about-content,
+    .skills-section,
+    .projects-section,
+    .certifications-section,
+    .contact-section {
+        padding: 60px 4%;
+    }
+    
+    .section-title {
+        font-size: clamp(1.875rem, 3.5vw, 2.25rem);
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .section-description {
+        font-size: clamp(0.9375rem, 1.8vw, 1rem);
+        text-align: center;
+        margin: 0 auto 2.5rem;
+        max-width: 600px;
+    }
+    
+    /* -------------------- Button Sizing Tablet -------------------- */
+    .btn {
+        padding: 12px 28px;
+        font-size: 0.9375rem;
+        min-height: 48px;
+    }
+    
+    .category-btn {
+        padding: 10px 16px;
+        font-size: 0.8125rem;
+        min-height: 42px;
+    }
+    
+    /* -------------------- Enhanced Touch Targets -------------------- */
+    .mobile-menu__link,
+    .nav-link,
+    .btn,
+    .category-btn,
+    .project-link {
+        min-height: 44px; /* Apple/Google touch target recommendation */
+        min-width: 44px;
+    }
+    
+    /* -------------------- Certifications Navigation Tablet -------------------- */
+    .cert-nav-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+    
+    .cert-nav-btn.prev-btn {
+        left: 15px;
+    }
+    
+    .cert-nav-btn.next-btn {
+        right: 15px;
+    }
+}

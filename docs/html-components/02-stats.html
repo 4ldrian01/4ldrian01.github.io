@@ -1,0 +1,53 @@
+﻿<!-- ======================================
+     STATS SECTION COMPONENT
+     Displays animated counters with fun statistics
+     Dependencies: StatsAnimation.js
+     
+     ENHANCEMENTS:
+     - Progressive reveal animations
+     - ARIA live regions for accessibility
+     - FontAwesome icons for consistency
+     ====================================== -->
+
+<!-- Stats Section -->
+<section class="stats-section dotted-grid" aria-label="Statistics and achievements">
+    <!-- Actual Content -->
+    <div class="stats-container" id="stats-live-content" role="region" aria-label="Animated statistics">
+        <div class="stat-item dotted-grid-card" data-category="personal">
+            <div class="stat-icon" role="img" aria-label="Missing you icon" data-tooltip="Years of missing someone special">
+                <i class="fas fa-heart-broken" aria-hidden="true"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="2" aria-live="polite" aria-atomic="true">0</div>
+                <div class="stat-label">Years of Missing You</div>
+            </div>
+        </div>
+        <div class="stat-item dotted-grid-card" data-category="productivity">
+            <div class="stat-icon" role="img" aria-label="Coffee icon" data-tooltip="Fuel for coding marathons">
+                <i class="fas fa-coffee" aria-hidden="true"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="2000" aria-live="polite" aria-atomic="true">0</div>
+                <div class="stat-label">Cups of Coffee Consumed</div>
+            </div>
+        </div>
+        <div class="stat-item dotted-grid-card" data-category="work">
+            <div class="stat-icon" role="img" aria-label="Projects icon" data-tooltip="Successfully delivered projects">
+                <i class="fas fa-rocket" aria-hidden="true"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="10" aria-live="polite" aria-atomic="true">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+        </div>
+        <div class="stat-item dotted-grid-card" data-category="clients">
+            <div class="stat-icon" role="img" aria-label="Clients icon" data-tooltip="Satisfied clients and collaborators">
+                <i class="fas fa-smile" aria-hidden="true"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="5" aria-live="polite" aria-atomic="true">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+        </div>
+    </div>
+</section>

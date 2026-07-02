@@ -1,5 +1,28 @@
 /* ============================================
    BUTTONS - Button Component Styles
+   ============================================
+   
+   PURPOSE:
+   Defines all button styles and variants used across the site.
+   
+   BUTTON TYPES:
+   - .btn-primary: Main call-to-action buttons (red)
+   - .btn-secondary: Secondary actions (outlined)
+   - .btn-resume: Special resume download button
+   - .read-more-btn: Expandable content toggle
+   - .soft-skills-toggle: Skills section toggle
+   - Modal/overlay close buttons
+   
+   Last Modified: January 22, 2026
+   Changes: Documentation update for consistency.
+   
+   FEATURES:
+   - Responsive sizing with clamp()
+   - Hover and focus states
+   - Icon support
+   - Accessibility (focus-visible, aria)
+   - Theme-aware colors
+   
    ============================================ */
 
 .btn-container {
@@ -310,6 +333,32 @@
     -webkit-tap-highlight-color: transparent;
     white-space: nowrap;
     flex: 0 0 auto;
+}
+
+/* Category count badge */
+.category-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: rgba(90, 152, 255, 0.15);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.category-btn.active .category-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.category-btn:hover .category-count {
+    background: rgba(90, 152, 255, 0.25);
+    color: var(--primary-color);
 }
 
 @media (max-width: 1023px) {

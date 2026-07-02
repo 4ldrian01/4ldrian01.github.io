@@ -1,0 +1,116 @@
+/* ================================================================================
+   PROGRESSIVE REVEAL ANIMATIONS
+   Purpose: Smooth fade-in animations for content sections (replaces skeleton loaders)
+   
+   Better UX for static websites:
+   - Instant content visibility (no loading delay)
+   - Smooth fade-in transitions
+   - Respects prefers-reduced-motion
+   - Lightweight and performant
+   
+   Usage: Sections automatically fade in using CSS animations
+================================================================================ */
+
+/* Base fade-in animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Apply fade-in to all main sections */
+section {
+    animation: fadeInUp 0.6s ease-out forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+/* Stagger animations for better visual flow */
+section#home {
+    animation-delay: 0s;
+}
+
+.stats-section {
+    animation-delay: 0.1s;
+}
+
+section#about {
+    animation-delay: 0.15s;
+}
+
+section#skills {
+    animation-delay: 0.2s;
+}
+
+section#portfolio {
+    animation-delay: 0.25s;
+}
+
+section#certifications {
+    animation-delay: 0.3s;
+}
+
+section#contact {
+    animation-delay: 0.35s;
+}
+
+/* Fade in section content with slight delay */
+.section-header,
+.hero-content,
+.stats-container,
+.about-content,
+.skills-container,
+.portfolio-container,
+.certifications-container,
+.contact-wrapper {
+    animation: fadeIn 0.5s ease-out forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    section,
+    .section-header,
+    .hero-content,
+    .stats-container,
+    .about-content,
+    .skills-container,
+    .portfolio-container,
+    .certifications-container,
+    .contact-wrapper {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Ensure content is visible for users with JavaScript disabled */
+noscript section,
+noscript .section-header,
+noscript .hero-content,
+noscript .stats-container {
+    opacity: 1 !important;
+    animation: none !important;
+}

@@ -18,6 +18,9 @@
  * 4. REUSABILITY: Project data can be imported by other components
  *    (e.g., search functionality, project cards, etc.)
  * 
+ * Last Modified: January 22, 2026
+ * Changes: Documentation update for consistency across modules.
+ * 
  * REPLACES:
  * - The getProjectsData() method from ProjectModal.js
  * 
@@ -201,6 +204,56 @@ export const PROJECTS = {
             'Fine calculation for overdue books',
             'Search functionality by title/author/ISBN',
             'Persistent data storage using files'
+        ],
+        liveUrl: '#',
+        githubUrl: '#'
+    },
+
+    // =========================================================================
+    // CYBERSECURITY PROJECTS
+    // =========================================================================
+    
+    'network-security-analysis': {
+        id: 'network-security-analysis',
+        title: 'Network Security Analysis Tool',
+        category: 'Cybersecurity',
+        categoryIcon: 'fas fa-shield-alt',
+        image: 'images/cybersecurity-placeholder.jpg',
+        date: 'Coming Soon',
+        duration: 'In Progress',
+        description: 'A comprehensive network security analysis tool for vulnerability detection and network monitoring.',
+        longDescription: 'This cybersecurity project focuses on developing a network security analysis tool that monitors network traffic, detects vulnerabilities, and provides real-time security assessments. The tool includes packet analysis, intrusion detection, and comprehensive reporting features.',
+        technologies: ['Python', 'Wireshark', 'Scapy', 'Network Protocols'],
+        features: [
+            'Real-time network traffic monitoring',
+            'Vulnerability scanning and detection',
+            'Packet analysis and inspection',
+            'Intrusion detection system (IDS)',
+            'Security audit reporting',
+            'Network topology mapping'
+        ],
+        liveUrl: '#',
+        githubUrl: '#'
+    },
+
+    'penetration-testing-framework': {
+        id: 'penetration-testing-framework',
+        title: 'Penetration Testing Framework',
+        category: 'Cybersecurity',
+        categoryIcon: 'fas fa-shield-alt',
+        image: 'images/cybersecurity-placeholder.jpg',
+        date: 'Coming Soon',
+        duration: 'In Progress',
+        description: 'An automated penetration testing framework for web application security assessment.',
+        longDescription: 'A comprehensive penetration testing framework designed to automate security assessments of web applications. Includes vulnerability scanning, exploit testing, and detailed reporting capabilities.',
+        technologies: ['Python', 'Metasploit', 'Nmap', 'OWASP Tools'],
+        features: [
+            'Automated vulnerability scanning',
+            'SQL injection detection',
+            'XSS (Cross-Site Scripting) testing',
+            'Authentication bypass testing',
+            'Comprehensive security reports',
+            'OWASP Top 10 coverage'
         ],
         liveUrl: '#',
         githubUrl: '#'

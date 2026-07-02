@@ -1,0 +1,451 @@
+/* ============================================
+   UI/UX ENHANCEMENTS - Micro-interactions
+   ============================================
+   Modern, subtle animations and premium interactions
+   NOTE: scroll-behavior defined in ux-enhancements.css
+   ============================================ */
+
+/* -------------------- Scroll-Reveal Animations -------------------- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+}
+
+/* Staggered animations for children */
+.scroll-reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal-stagger.is-visible > *:nth-child(1) {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    transition-delay: 0.1s;
+}
+
+.scroll-reveal-stagger.is-visible > *:nth-child(2) {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    transition-delay: 0.2s;
+}
+
+.scroll-reveal-stagger.is-visible > *:nth-child(3) {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    transition-delay: 0.3s;
+}
+
+.scroll-reveal-stagger.is-visible > *:nth-child(4) {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    transition-delay: 0.4s;
+}
+
+.scroll-reveal-stagger.is-visible > *:nth-child(5) {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    transition-delay: 0.5s;
+}
+
+.scroll-reveal-stagger.is-visible > *:nth-child(6) {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+    transition-delay: 0.6s;
+}
+
+/* -------------------- Enhanced Card Hover Effects -------------------- */
+/* NOTE: Card base transitions consolidated in cards.css for single source of truth */
+/* Only adding supplementary hover enhancements here */
+
+.skill-card:active,
+.project-card:active,
+.cert-card:active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+/* -------------------- Button Ripple Effect -------------------- */
+.btn,
+.category-btn,
+.submit-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn::before,
+.category-btn::before,
+.submit-btn::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.btn:active::before,
+.category-btn:active::before,
+.submit-btn:active::before {
+    width: 400px;
+    height: 400px;
+}
+
+/* -------------------- Magnetic Hover Effect for Buttons -------------------- */
+.btn,
+.category-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.category-btn:hover {
+    /* translateY removed - stationary on hover with shadow effect only */
+    box-shadow: 0 8px 20px rgba(255, 68, 68, 0.25);
+}
+
+.btn:active,
+.category-btn:active {
+    transform: translateY(0) translateZ(0);
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.2);
+}
+
+/* Focus states moved to ux-enhancements.css for single source of truth */
+
+/* -------------------- Stats Counter Glow & Pulse -------------------- */
+.stat-number {
+    text-shadow: 0 0 25px rgba(255, 68, 68, 0.4);
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.stat-item:hover .stat-number {
+    text-shadow: 0 0 35px rgba(255, 68, 68, 0.6);
+    transform: scale(1.05) translateZ(0);
+}
+
+/* -------------------- Icon Bounce on Hover -------------------- */
+.skill-icon,
+.stat-icon {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Skill card hover animation handled in cards.css for consistent behavior */
+
+.stat-item:hover .stat-icon {
+    transform: rotate(10deg) scale(1.1) translateZ(0);
+}
+
+/* -------------------- Project Link Hover Slide Effect -------------------- */
+.project-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.project-link:hover::before {
+    left: 100%;
+}
+
+/* -------------------- Smooth Shadow Transitions -------------------- */
+.contact-form,
+.stats-container {
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.contact-form:hover,
+.stats-container:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* -------------------- Form Input Focus Animation -------------------- */
+.input-group input:focus,
+.input-group textarea:focus {
+    transform: scale(1.01) translateZ(0);
+    transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* -------------------- Category Button Active State -------------------- */
+.category-btn.active {
+    transform: scale(0.95) translateZ(0);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* -------------------- Parallax Scroll Effect for Hero -------------------- */
+@media (min-width: 1024px) {
+    .hero-right {
+        transition: transform 0.1s ease-out;
+    }
+}
+
+/* -------------------- Fade In Animation -------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateZ(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateZ(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+    }
+}
+
+/* Apply animations to sections */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-left {
+    animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-right {
+    animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* -------------------- Disable Animations for Reduced Motion -------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .scroll-reveal,
+    .scroll-reveal-stagger > * {
+        opacity: 1;
+        transform: none;
+    }
+}
+.stat-item:hover .stat-number {
+    text-shadow: 0 0 30px rgba(255, 68, 68, 0.5);
+}
+
+/* -------------------- Section Header Entrance -------------------- */
+.section-header {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+/* fadeInUp keyframes defined above at line 276 - removed duplicate */
+
+/* -------------------- Smooth Icon Animation on Hover -------------------- */
+.skill-icon img,
+.stat-icon img {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skill-card:hover .skill-icon img {
+    transform: scale(1.15) translateY(-2px);
+}
+
+/* Stats icons - gentle float effect (no rotation) */
+.stat-item:hover .stat-icon img {
+    transform: scale(1.08) translateY(-3px);
+}
+
+/* -------------------- Enhanced Shadow Transitions -------------------- */
+.hero-social-links a,
+.social-links a {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.hero-social-links a:hover,
+.social-links a:hover {
+    /* translateY removed - stationary on hover with color/scale effect only */
+    box-shadow: 0 8px 20px rgba(255, 68, 68, 0.4);
+}
+
+/* -------------------- Improved Input Focus -------------------- */
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.1);
+    transform: scale(1.01);
+}
+
+/* -------------------- Loading State for Images -------------------- */
+.project-img {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+/* Only hide images that are explicitly marked as loading */
+.project-img:not(.loaded) {
+    opacity: 0;
+}
+
+/* -------------------- Skeleton Loading for Images -------------------- */
+.project-img-container:not(.loaded)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 25%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.03) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* -------------------- Badge Pulse Animation -------------------- */
+.skill-badge {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* -------------------- Smooth Scroll Indicator -------------------- */
+.section-title .highlight {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.section-header:hover .section-title .highlight {
+    transform: scale(1.05);
+}
+
+/* -------------------- Disable animations on mobile for performance -------------------- */
+@media (max-width: 767px) {
+    .skill-card:hover .skill-icon img,
+    .stat-item:hover .stat-icon img {
+        transform: none;
+    }
+    
+    .btn::before,
+    .category-btn::before,
+    .submit-btn::before {
+        display: none;
+    }
+}
+
+/* -------------------- Respect Reduced Motion Preference -------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .skill-card:hover,
+    .project-card:hover,
+    .cert-card:hover,
+    .hero-social-links a:hover,
+    .social-links a:hover {
+        transform: none;
+    }
+}

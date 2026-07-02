@@ -7,6 +7,9 @@
  * - Web3Forms FREE plan works on ANY domain (no domain restrictions)
  * - Never store sensitive credentials (passwords, private API keys) in frontend code
  * 
+ * Last Modified: January 22, 2026
+ * Changes: Documentation update for consistency across modules.
+ * 
  * DEPLOYMENT:
  * This form works on:
  * - Localhost (http://127.0.0.1:5502 or any local server)

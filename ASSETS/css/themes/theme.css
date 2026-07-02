@@ -1,5 +1,9 @@
 /* ============================================
    THEME - Light/Dark Theme Styles
+   ============================================
+   
+   Last Modified: January 22, 2026
+   Changes: Documentation update for consistency.
    ============================================ */
 
 /* -------------------- Dark Theme (Default) -------------------- */
@@ -9,7 +13,10 @@
     --text-color: #e9edf2;
     --text-secondary: #c7cdd8;
     --background-color: #181a1f;
-    --card-bg: linear-gradient(145deg, #20242c, #14171d);
+    /* Hero Blue Harmonization - use consistent blue-tinted backgrounds */
+    --hero-base-blue: #1a1d24;
+    --hero-accent-blue: rgba(90, 152, 255, 0.08);
+    --card-bg: linear-gradient(145deg, #1d2029, #181b22);
     --card-border: rgba(255, 51, 51, 0.06);
     --shadow-color: rgba(0, 0, 0, 0.35);
     --toggle-bg: #232730;
@@ -25,26 +32,28 @@
     --green-accent-light: rgba(233, 237, 242, 0.15);
     --green-accent-border: rgba(233, 237, 242, 0.25);
     --panel-bg: rgba(255, 255, 255, 0.04);
-    --hero-panel-bg: linear-gradient(145deg, #14171d, #181a1f);
+    --hero-panel-bg: linear-gradient(145deg, #1a1d24, #181b22);
     --stats-surface-bg: var(--hero-panel-bg);
     --hero-circle-color: rgba(90, 152, 255, 0.12);
-    --section-background: linear-gradient(145deg, #14171d, #181a1f);
-    --personal-info-bg: linear-gradient(145deg, rgba(34, 37, 44, 0.6), rgba(22, 24, 31, 0.6));
+    --hero-circle-glow: rgba(90, 152, 255, 0.18);
+    /* Harmonized section backgrounds with subtle blue tint */
+    --section-background: linear-gradient(145deg, #1a1d24, #181b22);
+    --personal-info-bg: linear-gradient(145deg, rgba(29, 32, 41, 0.6), rgba(24, 27, 34, 0.6));
     --personal-info-border: rgba(255, 68, 68, 0.1);
     --about-overlay-bg: linear-gradient(
         to top,
-        rgba(5, 6, 10, 0.92) 0%,
-        rgba(5, 6, 10, 0.75) 50%,
+        rgba(24, 27, 34, 0.92) 0%,
+        rgba(24, 27, 34, 0.75) 50%,
         transparent 100%
     );
-    --project-content-bg: linear-gradient(145deg, rgba(24, 26, 31, 0.96), rgba(18, 20, 25, 0.96));
-    --cert-content-bg: linear-gradient(145deg, rgba(24, 26, 31, 0.96), rgba(18, 20, 25, 0.96));
-    --soft-chip-bg: linear-gradient(145deg, rgba(35, 39, 48, 0.85), rgba(24, 26, 33, 0.85));
+    --project-content-bg: linear-gradient(145deg, rgba(26, 29, 36, 0.96), rgba(22, 25, 32, 0.96));
+    --cert-content-bg: linear-gradient(145deg, rgba(26, 29, 36, 0.96), rgba(22, 25, 32, 0.96));
+    --soft-chip-bg: linear-gradient(145deg, rgba(29, 32, 41, 0.85), rgba(24, 27, 34, 0.85));
     --soft-chip-border: rgba(255, 68, 68, 0.12);
     --soft-chip-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     --modal-overlay-bg: rgba(0, 0, 0, 0.7);
-    --modal-background: linear-gradient(145deg, #1b1e26, #11141b);
-    --modal-header-fade: linear-gradient(to top, #161920, transparent);
+    --modal-background: linear-gradient(145deg, #1d2029, #181b22);
+    --modal-header-fade: linear-gradient(to top, #1a1d24, transparent);
     --modal-footer-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
     --modal-shadow: 0 25px 80px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 51, 51, 0.08);
 }
@@ -209,6 +218,8 @@
 /* Light Theme Mobile Menu */
 [data-theme="light"] .mobile-menu__link {
     color: var(--text-color);
+    background: transparent !important;
+    border: none !important;
 }
 
 [data-theme="light"] .mobile-menu__container {
@@ -217,7 +228,7 @@
 
 [data-theme="light"] .mobile-menu__link:hover {
     color: var(--primary-color);
-    background: rgba(255, 68, 68, 0.05);
+    background: transparent !important;
 }
 
 /* Light Theme Project Cards - Enhanced Elegance */
@@ -276,11 +287,13 @@
 [data-theme="light"] .skill-card:hover .skill-icon {
     box-shadow: 0 12px 38px rgba(107, 119, 133, 0.45);
     background: linear-gradient(145deg, #8a95a2, #7a8693);
+    /* Transform handled in cards.css */
 }
 
-[data-theme="light"] .skill-card::before {
-    display: none;
-}
+/* Note: Removed [data-theme="light"] .skill-card::before { display: none; }
+ * This was blocking the dotted-grid pattern. The grid is now properly
+ * themed via dotted-grid.css with light-appropriate opacity.
+ */
 
 /* Light Theme Stats - Enhanced Contrast */
 [data-theme="light"] .stat-item {
@@ -498,27 +511,38 @@
 }
 
 /* -------------------- Theme Transition Animation -------------------- */
+/* Optimized theme transitions - specific properties only for better performance */
+:root {
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.theme-transitioning {
+    will-change: background-color, color;
+}
+
 .theme-transitioning,
 .theme-transitioning *,
 .theme-transitioning *::before,
 .theme-transitioning *::after {
     transition: 
-        background-color 0.35s ease,
-        background 0.35s ease,
-        color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease,
-        fill 0.35s ease,
-        stroke 0.35s ease !important;
+        background-color 0.3s ease-in-out,
+        background 0.3s ease-in-out,
+        color 0.3s ease-in-out,
+        border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out,
+        fill 0.3s ease-in-out,
+        stroke 0.3s ease-in-out !important;
 }
 
 /* Respect reduced motion preference for theme transitions */
 @media (prefers-reduced-motion: reduce) {
+    :root,
     .theme-transitioning,
     .theme-transitioning *,
     .theme-transitioning *::before,
     .theme-transitioning *::after {
         transition: none !important;
+        will-change: auto !important;
     }
 }
 

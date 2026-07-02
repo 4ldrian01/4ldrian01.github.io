@@ -45,18 +45,29 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center; /* Vertically center content */
     gap: 0.5rem;
-    background: var(--secondary-color, #1a1a1a);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(
+        180deg,
+        rgba(32, 36, 44, 0.98) 0%,
+        rgba(20, 23, 29, 0.98) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: none; /* Remove surrounding borders */
     border-top: none;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-    transform: translateY(-100%);
-    transition: transform 250ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    /* Enhanced shadow that follows bottom curve */
+    box-shadow:
+        0 28px 45px -20px rgba(0, 0, 0, 0.45),
+        0 16px 32px -12px rgba(0, 0, 0, 0.38),
+        0 8px 16px -8px rgba(0, 0, 0, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    transform: translateY(-100%) translateZ(0);
+    transition: transform 280ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    will-change: transform;
 }
 
 .mobile-menu.active .mobile-menu__container {
@@ -64,39 +75,8 @@
 }
 
 /* -------------------- Close Button -------------------- */
-.mobile-menu__close {
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
-    background: transparent;
-    border: 1px solid var(--toggle-border, rgba(255, 255, 255, 0.15));
-    border-radius: 50%;
-    color: var(--text-color);
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 150ms ease, transform 150ms ease;
-    -webkit-tap-highlight-color: transparent;
-    padding: 0;
-    z-index: 10;
-}
-
-.mobile-menu__close:hover {
-    background: rgba(255, 68, 68, 0.2);
-    color: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-.mobile-menu__close:active {
-    background: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
-    transform: scale(0.92);
-}
+/* REMOVED: .mobile-menu__close styles migrated to .btn-close component in btn-close.css */
+/* Specific overrides for mobile menu are in btn-close.css under .mobile-menu__close.btn-close */
 
 /* -------------------- Hamburger Toggle Button -------------------- */
 .mobile-menu__toggle {
@@ -178,6 +158,10 @@
 /* -------------------- Mobile Menu Navigation -------------------- */
 .mobile-menu__nav {
     margin-top: 0.5rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .mobile-menu__list {
@@ -185,33 +169,38 @@
     padding: 0;
     margin: 0;
     width: 100%;
+    max-width: 420px; /* Center and constrain width */
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
+    align-items: stretch;
+    gap: 0.75rem; /* Consistent vertical padding */
 }
 
 .mobile-menu__item {
-    width: auto;
-    text-align: center;
+    width: 100%;
 }
 
 .mobile-menu__link {
-    display: inline-block;
-    width: auto;
-    padding: 0.875rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.85rem 1rem;
     color: var(--text-color, #f5f5f5);
     text-decoration: none;
-    font-size: clamp(1.125rem, 4vw, 1.3rem);
+    font-size: clamp(1.05rem, 3.6vw, 1.25rem);
     font-weight: 600;
     letter-spacing: 0.5px;
     line-height: 1.5;
-    border-radius: 0;
-    border: none;
-    transition: color 0.3s ease, transform 0.2s ease;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
     position: relative;
+    text-align: center;
 }
 
 .mobile-menu__link::after {
@@ -219,36 +208,37 @@
     position: absolute;
     width: 0;
     height: 2px;
-    bottom: 0;
+    bottom: 6px;
     left: 50%;
-    background-color: var(--primary-color);
-    transition: width 0.3s ease, opacity 0.3s ease;
     transform: translateX(-50%);
+    background-color: var(--primary-color);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
 }
 
 .mobile-menu__link:hover,
 .mobile-menu__link:focus {
     color: var(--primary-color);
-    background: transparent;
-    border-color: transparent;
+    background: transparent !important;
+    transform: translateY(-2px) translateZ(0);
 }
 
 .mobile-menu__link:hover::after,
 .mobile-menu__link:focus::after {
-    width: 100%;
+    width: 45%;
+    opacity: 1;
 }
 
 .mobile-menu__link:active,
 .mobile-menu__link.active {
     color: var(--primary-color);
-    background: transparent;
-    border-color: transparent;
-    transform: scale(0.98);
+    background: transparent !important;
+    transform: translateY(0) translateZ(0);
     font-weight: 700;
 }
 
 .mobile-menu__link.active::after {
-    width: 100%;
+    width: 45%;
     height: 3px;
     opacity: 1;
 }
@@ -258,11 +248,47 @@
     outline-offset: 4px;
 }
 
+/* Light theme shadow tuning */
+[data-theme="light"] .mobile-menu__container {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(245, 247, 250, 0.95) 100%
+    );
+    box-shadow:
+        0 28px 45px -20px rgba(0, 0, 0, 0.15),
+        0 16px 32px -12px rgba(0, 0, 0, 0.12),
+        0 8px 16px -8px rgba(0, 0, 0, 0.08),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .mobile-menu__link {
+    background: transparent !important; /* Keep transparent in light theme */
+    border: none !important;
+}
+
+[data-theme="light"] .mobile-menu__link:hover,
+[data-theme="light"] .mobile-menu__link:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+[data-theme="light"] .mobile-menu__link.active {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
 /* -------------------- Mobile Header Adjustments -------------------- */
 @media (max-width: 767px) {
     header {
-        padding: 15px 4%;
+        padding: 10px 4%; /* Reduced from 15px for more compact mobile header */
         justify-content: space-between;
+    }
+    
+    /* Override sticky header padding for mobile */
+    header.sticky-header {
+        padding: 8px 4%; /* Even more compact when sticky */
     }
     
     /* Header Actions - Theme toggle + Hamburger on RIGHT (default) */
@@ -320,12 +346,15 @@
     }
 
     .mobile-menu__list {
-        gap: 0.4rem;
+        gap: 0.3rem;
     }
 
     .mobile-menu__link {
         font-size: clamp(0.95rem, 3.5vw, 1.1rem);
-        padding: 0.45rem 0.85rem;
+        padding: 0.5rem 0.75rem !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
     }
 
     /* Mobile Social Links in Menu */
@@ -361,23 +390,30 @@
 /* -------------------- Tablet Navigation -------------------- */
 @media (min-width: 640px) and (max-width: 1023px) {
     header {
-        padding: 15px 5%;
+        padding: 12px 5%; /* Reduced from 15px for more compact tablet header */
+    }
+    
+    /* Override sticky header padding for tablet */
+    header.sticky-header {
+        padding: 10px 5%; /* More compact when sticky */
     }
     
     /* Tablet Menu - Same logic as mobile (half-height with backdrop) */
     .mobile-menu__container {
         max-height: 50vh;
-        padding: 90px 32px 44px;
-        gap: 0.75rem;
+        padding: 80px 32px 40px;
+        gap: 0.5rem;
     }
     
     .mobile-menu__link {
-        font-size: clamp(1.1rem, 2vw, 1.2rem);
-        padding: 16px 28px;
+        font-size: clamp(1.05rem, 2vw, 1.15rem);
+        padding: 0.75rem 1rem !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
     }
     
     /* Header Actions for Tablet - on RIGHT (default) */
-    /* Order: Logo (left) | Theme Toggle | Hamburger (right) */
     .header-actions {
         display: flex;
         align-items: center;
@@ -431,12 +467,14 @@
     }
 
     .mobile-menu__list {
-        gap: 0.5rem;
+        gap: 0.35rem;
     }
 
     .mobile-menu__link {
-        font-size: clamp(1.05rem, 3vw, 1.25rem);
-        padding: 0.5rem 1rem;
+        font-size: clamp(1rem, 2.5vw, 1.1rem);
+        padding: 0.65rem 0.85rem !important;
+        background: transparent !important;
+        border: none !important;
     }
 }
 

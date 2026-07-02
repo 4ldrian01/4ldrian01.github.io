@@ -38,74 +38,82 @@
         font-size: 1.05rem;
     }
     
-    .hero-right::before {
-        top: -42%;
-        left: -18%;
-        width: 165%;
-        height: 165%;
-    }
+    /* Hero right background inherits base styles - no override needed */
     
-    /* Hero buttons - reduce sizing and stack */
+    /* Hero buttons - side-by-side row layout at 1024px */
     .hero .btn-container {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: nowrap;
         gap: 1rem;
-        align-items: flex-start;
+        align-items: center;
+        justify-content: flex-start;
     }
     
     .hero .btn-container .btn {
         min-height: 46px !important;
-        padding: 12px 28px !important;
-        font-size: 0.95rem !important;
+        padding: 12px 24px !important;
+        font-size: 0.92rem !important;
         width: auto;
+        flex-shrink: 0;
     }
     
     /* -------------------- Stats Section -------------------- */
     .stats-section {
-        margin-top: -80px;
-        padding: 0 8%;
+        margin-top: -70px;
+        padding: 0 6%;
     }
     
     .stats-container {
-        /* Force 4 columns in 1 row at 1024px */
+        /* Force 4 columns in 1 row at 1024px - compact sizing */
         grid-template-columns: repeat(4, 1fr) !important;
-        gap: 1.75rem;
-        max-width: 96%;
-        margin: -25px auto 0;
-        padding: 2.25rem 2rem;
+        gap: 1rem;
+        max-width: 94%;
+        margin: -20px auto 0;
+        padding: 1.5rem 1.25rem;
     }
     
-    .stat-item {
+    .stats-container .stat-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 0.75rem;
+        padding: 1rem 0.75rem;
+        min-height: auto;
+    }
+    
+    .stats-container .stat-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    
+    .stats-container .stat-svg {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .stats-container .stat-content {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.85rem;
-        padding: 1.25rem 1rem;
-        min-height: 140px;
-    }
-    
-    .stat-icon {
-        width: 52px;
-        height: 52px;
-        margin-bottom: 0.25rem;
-    }
-    
-    .stat-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.5rem;
+        align-items: flex-start;
+        gap: 0.25rem;
+        width: 100%;
     }
     
     .stat-number {
-        font-size: 2rem;
+        font-size: 1.5rem;
         font-weight: 700;
+        line-height: 1.1;
     }
     
     .stat-label {
-        font-size: 0.95rem;
-        text-align: center;
-        line-height: 1.3;
+        font-size: 0.7rem;
+        text-align: left;
+        line-height: 1.2;
+        letter-spacing: 0.03em;
     }
     
     /* -------------------- About Section -------------------- */
@@ -181,31 +189,97 @@
     }
     
     /* -------------------- Skills Section -------------------- */
+    /* Mirrors desktop design with proportional scaling for 1024px */
     #skills {
-        padding: 80px 6% !important;
+        padding: 70px 6% !important;
+        overflow: visible !important;
+        position: relative;
+        z-index: 1;
     }
     
     .skills-container {
         max-width: 95%;
-        padding: 1.5rem 0.75rem;
+        padding: 1.25rem 0.5rem;
+        overflow: visible !important;
     }
     
     .skills-grid {
-        /* Dynamic 3-column layout for skills at 1024px */
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 2rem;
+        /* 3-column grid mirroring desktop layout at smaller scale */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
         max-width: 100%;
+        overflow: visible !important;
+        padding-top: 55px;
+        position: relative;
+        z-index: 10;
+        isolation: isolate;
     }
     
-    /* Soft Skills */
+    .skill-card {
+        overflow: visible !important;
+        contain: none;
+        padding: 2.5rem 1.25rem 1.25rem;
+        z-index: 1;
+    }
+    
+    .skill-icon-wrapper {
+        overflow: visible !important;
+        z-index: 200;
+        clip-path: none;
+        width: 90px;
+        height: 90px;
+    }
+    
+    .skill-icon {
+        width: 78px;
+        height: 78px;
+        font-size: 1.65rem;
+        border-width: 4px;
+    }
+    
+    .skill-svg-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        max-width: 36px;
+        max-height: 36px;
+    }
+    
+    .skill-title {
+        font-size: 1.05rem;
+    }
+    
+    .skill-list li {
+        font-size: 0.88rem;
+    }
+    
+    /* Soft Skills - expanded like desktop */
     .soft-skills-list {
-        max-width: 88%;
-        gap: 0.75rem;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.65rem !important;
+        max-width: 95%;
+        margin: 0 auto 1.25rem !important;
+        overflow: visible !important;
     }
     
     .soft-skill-chip {
-        padding: 0.65rem 1.2rem;
-        font-size: clamp(0.9rem, 1.5vw, 0.95rem);
+        flex: 0 1 auto !important;
+        min-width: 150px;
+        max-width: 190px;
+        padding: 0.55rem 1rem;
+        font-size: 0.88rem;
+        overflow: visible !important;
+    }
+    
+    .soft-skill-chip.hidden-extra {
+        display: inline-flex !important;
+    }
+    
+    .soft-skills-toggle {
+        display: none !important;
     }
     
     /* -------------------- Portfolio Section -------------------- */
@@ -299,18 +373,27 @@
         gap: 0.15rem;
     }
     
-    .social-links {
-        grid-template-columns: repeat(6, 1fr);
-        gap: 0.85rem;
+    /* Social Links - Single Row Layout */
+    .social-links,
+    .contact-group .social-links,
+    .social-links-wrapper .social-links {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0.65rem;
         max-width: 100%;
-        padding: 0.5rem;
-        justify-items: center;
+        padding: 0.5rem 0;
+        width: 100%;
     }
     
-    .social-links a {
-        width: 50px;
-        height: 50px;
-        font-size: 1.15rem;
+    .social-links a,
+    .contact-group .social-links a {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+        flex-shrink: 0;
     }
     
     /* -------------------- Section Headers -------------------- */
@@ -323,9 +406,7 @@
     }
     
     /* -------------------- Cards at 1024px -------------------- */
-    .skill-card {
-        padding: 3.25rem 1.5rem 1.5rem;
-    }
+    /* Note: .skill-card padding defined in Skills Section above */
     
     .project-card {
         max-width: 100%;

@@ -7,6 +7,9 @@
  * Barrel export file for all utility functions.
  * Provides a single import point for reusable utility functions.
  * 
+ * Last Modified: January 22, 2026
+ * Changes: Documentation update for consistency across modules.
+ * 
  * USAGE:
  * import { debounce, throttle, isInViewport } from './utils/index.js';
  * 
@@ -15,6 +18,26 @@
 
 // Re-export all utilities from helpers.js
 export { debounce, throttle, isInViewport } from './helpers.js';
+
+// Re-export lazy loading utilities
+export { 
+    lazyLoadImages, 
+    lazyLoadModule, 
+    preloadImage, 
+    supportsWebP,
+    createResponsiveImage,
+    initLazyLoading 
+} from './lazyLoader.js';
+
+// Re-export performance monitoring utilities
+export {
+    initPerformanceMonitoring,
+    getPerformanceReport,
+    mark,
+    measure,
+    exportReport,
+    downloadReport
+} from './performanceMonitor.js';
 
 // ============================================================================
 // ADDITIONAL UTILITY FUNCTIONS
@@ -109,8 +132,7 @@ export function formatNumber(num, locale = 'en-US') {
 export function safeJSONParse(jsonString, fallback = null) {
     try {
         return JSON.parse(jsonString);
-    } catch (e) {
-        console.warn('JSON parse error:', e.message);
+    } catch {
         return fallback;
     }
 }

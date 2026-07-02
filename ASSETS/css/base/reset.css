@@ -43,7 +43,13 @@ body {
     overflow-x: hidden;
     min-height: 100vh;
     font-size: clamp(14px, 1vw, 16px);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+    will-change: background-color, color;
+}
+
+/* Remove will-change after theme change completes */
+body:not(.theme-transitioning) {
+    will-change: auto;
 }
 
 main {

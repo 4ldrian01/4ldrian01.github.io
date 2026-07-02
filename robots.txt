@@ -20,7 +20,7 @@ Allow: /#contact
 # Disallow crawling of assets that don't need indexing
 Disallow: /ASSETS/js/
 Disallow: /ASSETS/css/
-Disallow: /FLATICONS/
+Disallow: /scripts/
 
 # Disallow draft/test files (if any)
 Disallow: /drafts/

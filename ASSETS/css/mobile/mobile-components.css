@@ -10,7 +10,10 @@
     /* Skills Grid - ensure icons have room */
     .skills-grid {
         overflow: visible !important;
-        padding-top: 45px;
+        padding-top: 55px;
+        position: relative;
+        z-index: 10;
+        isolation: isolate;
     }
     
     /* Skill Cards */
@@ -23,6 +26,9 @@
         transition: transform 0.15s ease;
         -ms-overflow-style: none;
         scrollbar-width: none;
+        z-index: 1;
+        /* Ensure no clipping of positioned children */
+        contain: none;
     }
     
     .skill-card::-webkit-scrollbar {
@@ -30,19 +36,34 @@
     }
 
     .skill-icon-wrapper {
-        top: -40px;
-        z-index: 10;
+        /* TOP-LEFT corner - half-in, half-out of card */
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        z-index: 200;
+        overflow: visible !important;
+        clip-path: none;
+        /* Significantly smoother transition with refined cubic-bezier */
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        /* Apply gentle floating animation */
+        animation: skillIconFloat 4s ease-in-out infinite;
     }
 
     .skill-icon {
         width: 80px;
         height: 80px;
         border-width: 3px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        /* Significantly smoother transition with refined cubic-bezier */
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease-out;
+    }
+
+    .skill-card:hover .skill-icon-wrapper {
+        transform: translate(calc(-50% + 20px), -50%);
+        animation: none; /* Stop animation on hover */
     }
 
     .skill-card:hover .skill-icon {
-        transform: translateX(8px) scale(1.05);
+        transform: scale(1.12) rotate(6deg);
     }
 
     .skill-svg-icon {
@@ -52,10 +73,12 @@
 
     .skill-title {
         font-size: 1.05rem;
+        margin-bottom: 0.3rem;
     }
 
     .skill-list li {
         font-size: 0.9rem;
+        padding: 0.25rem 0.5rem;
     }
 
     /* Project Cards */
@@ -111,18 +134,28 @@
         padding: 0.25rem 0.6rem;
     }
 
-    .project-category {
-        font-size: 0.7rem;
-        padding: 4px 10px;
-        top: 10px;
-        left: 10px;
-    }
-
     /* Certification Cards */
     .cert-card {
-        max-width: 400px;
+        max-width: 360px; /* Increased from 320px for better image readability */
         margin: 0 auto;
         border-radius: 12px;
+        padding: 0 !important; /* Force no padding - images must reach edges */
+        overflow: hidden; /* Ensure content stays within rounded corners */
+        border: none !important; /* Force remove any border */
+    }
+    
+    /* Optimize certificate image container for mobile - full edge occupancy */
+    .cert-image-container {
+        padding-top: 65%; /* Slightly less tall aspect ratio for mobile */
+        border-radius: 0; /* No border radius on image - card handles it */
+        margin: 0 !important; /* Ensure no margin pushing image inward */
+        width: 100% !important; /* Full width to card edges */
+    }
+    
+    .cert-image {
+        border-radius: 0; /* No border radius - card's overflow handles corners */
+        object-fit: contain; /* Show full certificate without cropping */
+        object-position: center;
     }
 
     .cert-content {
@@ -135,36 +168,39 @@
 
     .cert-issuer {
         font-size: 0.85rem;
-        text-align: left;
+        text-align: center;
     }
 
     .cert-date {
         font-size: 0.8rem;
     }
 
-    /* Stat Cards */
-    .stat-item {
+    /* Stat Cards - SCOPED to stats section with HORIZONTAL layout */
+    .stats-container .stat-item {
         padding: 1rem 0.75rem;
-        text-align: center;
-        flex-direction: column;
-        gap: 0.5rem;
+        text-align: left;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.65rem;
         background: transparent;
         border-radius: 0;
         box-shadow: none;
     }
 
-    .stat-item:hover {
+    .stats-container .stat-item:hover {
         background: transparent;
         transform: none;
         box-shadow: none;
     }
 
-    .stat-item:hover .stat-icon {
+    .stats-container .stat-item:hover .stat-icon {
         transform: none;
         background: rgba(255, 68, 68, 0.1);
     }
 
-    .stat-icon {
+    .stats-container .stat-icon {
         width: 50px;
         height: 50px;
     }
@@ -172,6 +208,10 @@
     .stat-svg {
         width: 28px;
         height: 28px;
+    }
+
+    .stats-container .stat-icon .fas {
+        font-size: 1.4rem;
     }
 
     .stat-number {
@@ -295,15 +335,17 @@
         width: 22px;
     }
 
+    /* Social Links - Consolidated for mobile */
     .social-links {
         grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
         gap: 0.75rem;
         max-width: 280px;
+        justify-content: center;
     }
 
     .social-links a {
-        width: 46px;
-        height: 46px;
+        width: 50px;
+        height: 50px;
         font-size: 1.05rem;
     }
 
@@ -319,15 +361,6 @@
     .contact-item a,
     .contact-item span {
         text-align: left;
-    }
-
-    .social-links {
-        justify-content: center;
-    }
-
-    .social-links a {
-        width: 50px;
-        height: 50px;
     }
 
     /* -------------------- Mobile Personal Info -------------------- */
@@ -359,7 +392,10 @@
     /* Skills Grid */
     .skills-grid {
         overflow: visible !important;
-        padding-top: 40px;
+        padding-top: 50px;
+        position: relative;
+        z-index: 10;
+        isolation: isolate;
     }
     
     /* Skills */
@@ -370,6 +406,8 @@
         overflow: visible !important;
         -ms-overflow-style: none;
         scrollbar-width: none;
+        z-index: 1;
+        contain: none;
     }
     
     .skill-card::-webkit-scrollbar {
@@ -377,19 +415,34 @@
     }
 
     .skill-icon-wrapper {
-        top: -35px;
-        z-index: 10;
+        /* TOP-LEFT corner - half-in, half-out of card */
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        z-index: 200;
+        overflow: visible !important;
+        clip-path: none;
+        /* Significantly smoother transition with refined cubic-bezier */
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        /* Apply gentle floating animation */
+        animation: skillIconFloat 4s ease-in-out infinite;
     }
 
     .skill-icon {
         width: 70px;
         height: 70px;
         border-width: 3px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        /* Significantly smoother transition with refined cubic-bezier */
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease-out;
     }
     
+    .skill-card:hover .skill-icon-wrapper {
+        transform: translate(calc(-50% + 16px), -50%);
+        animation: none; /* Stop animation on hover */
+    }
+
     .skill-card:hover .skill-icon {
-        transform: translateX(8px) scale(1.05);
+        transform: scale(1.1) rotate(5deg);
     }
 
     .skill-svg-icon {
@@ -399,10 +452,12 @@
 
     .skill-title {
         font-size: 0.95rem;
+        margin-bottom: 0.25rem;
     }
 
     .skill-list li {
         font-size: 0.85rem;
+        padding: 0.2rem 0.45rem;
     }
 
     /* Soft Skills */
@@ -436,14 +491,27 @@
         padding: 0.2rem 0.5rem;
     }
 
-    .project-category {
-        font-size: 0.65rem;
-        padding: 3px 8px;
-    }
-
     /* Certifications */
     .cert-card {
-        max-width: 340px;
+        max-width: 330px; /* Increased from 300px for better readability */
+        border-radius: 10px;
+        padding: 0 !important; /* Force remove padding for edge-to-edge images */
+        overflow: hidden; /* Keep content within rounded card */
+        border: none !important; /* Force remove border */
+    }
+    
+    /* Further optimize certificate images for small screens - full width */
+    .cert-image-container {
+        padding-top: 62%; /* Even more compact for small screens */
+        border-radius: 0; /* No radius - card handles corners */
+        margin: 0 !important;
+        width: 100% !important; /* Occupy full card width */
+    }
+    
+    .cert-image {
+        border-radius: 0; /* Card's overflow clips corners */
+        object-fit: contain; /* Show full certificate */
+        object-position: center;
     }
 
     .cert-content {
@@ -456,7 +524,7 @@
 
     .cert-issuer {
         font-size: 0.8rem;
-        text-align: left;
+        text-align: center;
     }
 
     /* Contact */
@@ -519,22 +587,26 @@
         font-size: 0.95rem;
     }
 
-    /* Stats */
-    .stat-item {
+    /* Stats - SCOPED to stats-container */
+    .stats-container .stat-item {
         padding: 0.85rem 0.6rem;
     }
 
-    .stat-icon {
+    .stats-container .stat-icon {
         width: 45px;
         height: 45px;
     }
 
-    .stat-svg {
+    .stats-container .stat-svg {
         width: 24px;
         height: 24px;
     }
 
-    .stat-number {
+    .stats-container .stat-icon .fas {
+        font-size: 1.2rem;
+    }
+
+    .stats-container .stat-number {
         font-size: clamp(1.6rem, 5.5vw, 2rem);
     }
 

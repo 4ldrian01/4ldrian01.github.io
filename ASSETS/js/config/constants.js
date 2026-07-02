@@ -17,6 +17,9 @@
  * - Inline timing values in animations
  * - Hardcoded breakpoints and thresholds
  * 
+ * Last Modified: January 22, 2026
+ * Changes: Documentation update for consistency across modules.
+ * 
  * USAGE:
  * import { ANIMATION, BREAKPOINTS, SCROLL } from '../config/constants.js';
  * 
@@ -119,13 +122,13 @@ export const SCROLL = {
  */
 export const TYPING = {
     /** Milliseconds per character when typing */
-    TYPING_SPEED: 100,
+    TYPING_SPEED: 150,
     /** Milliseconds per character when deleting */
-    DELETING_SPEED: 50,
+    DELETING_SPEED: 75,
     /** Pause duration after typing complete word */
-    PAUSE_DURATION: 1500,
+    PAUSE_DURATION: 1800,
     /** Random variance for natural typing feel */
-    RANDOM_VARIANCE: 25
+    RANDOM_VARIANCE: 30
 };
 
 // ============================================================================

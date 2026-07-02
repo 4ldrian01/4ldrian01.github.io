@@ -12,98 +12,32 @@
  * 3. MAINTAINABILITY: Easy to add/remove/rename modules
  * 4. DISCOVERABILITY: Shows all available modules in one place
  * 
+ * Last Modified: January 22, 2026
+ * Changes: Documentation update for consistency across modules.
+ * 
  * USAGE:
- * Instead of:
- *   import { ScrollManager } from './modules/ScrollManager.js';
- *   import { FormManager } from './modules/FormManager.js';
- * 
- * You can use:
  *   import { ScrollManager, FormManager } from './modules/index.js';
- * 
- * Or import all:
- *   import * as Modules from './modules/index.js';
  * 
  * ============================================================================
  */
 
-// ============================================================================
-// CORE MODULES - Essential functionality
-// ============================================================================
+// Core Modules
+export { ScrollManager } from './scroll-manager.js';
+export { ThemeManager } from './theme-manager.js';
+export { HamburgerMenu } from './hamburger-menu.js';
+export { default as CertificateModal } from './certificate-modal.js';
 
-/**
- * ScrollManager - Handles sticky header and active navigation highlighting
- * @see ScrollManager.js for implementation details
- */
-export { ScrollManager } from './ScrollManager.js';
+// Animation Modules
+export { SectionAnimator } from './section-animator.js';
+export { TextAnimation } from './text-animation.js';
+export { StatsAnimation } from './stats-animation.js';
 
-/**
- * ThemeManager - Light/Dark theme toggle functionality
- * @see ThemeManager.js for implementation details
- */
-export { ThemeManager } from './ThemeManager.js';
+// Interactive Modules
+export { FormManager } from './form-manager.js';
+export { PortfolioFilter } from './portfolio-filter.js';
+export { ProjectModal } from './project-modal.js';
+export { CertificationNav } from './certification-nav.js';
+export { ReadMoreToggle } from './read-more-toggle.js';
+export { ScrollRevealAnimator, ParallaxScroll } from './scroll-reveal-animator.js';
+export { PremiumUIController, SmoothScrollEnhancer } from './premium-ui-controller.js';
 
-/**
- * HamburgerMenu - Mobile navigation menu with accessibility support
- * @see HamburgerMenu.js for implementation details
- */
-export { HamburgerMenu } from './HamburgerMenu.js';
-
-// ============================================================================
-// ANIMATION MODULES - Visual effects and transitions
-// ============================================================================
-
-/**
- * SectionAnimator - Scroll-triggered section animations
- * Replaces AOS library for better performance
- * @see SectionAnimator.js for implementation details
- */
-export { SectionAnimator } from './SectionAnimator.js';
-
-/**
- * TextAnimation - Hero section typing effect
- * @see TextAnimation.js for implementation details
- */
-export { TextAnimation } from './TextAnimation.js';
-
-/**
- * StatsAnimation - Animated counters for stats section
- * @see StatsAnimation.js for implementation details
- */
-export { StatsAnimation } from './StatsAnimation.js';
-
-// ============================================================================
-// INTERACTIVE MODULES - User interaction handling
-// ============================================================================
-
-/**
- * FormManager - Contact form validation and submission
- * Integrates with Web3Forms for form handling
- * @see FormManager.js for implementation details
- */
-export { FormManager } from './FormManager.js';
-
-/**
- * PortfolioFilter - Project category filtering
- * @see PortfolioFilter.js for implementation details
- */
-export { PortfolioFilter } from './PortfolioFilter.js';
-
-/**
- * ProjectModal - Project detail modal display
- * @see ProjectModal.js for implementation details
- */
-export { ProjectModal } from './ProjectModal.js';
-
-/**
- * CertificationNav - Certification carousel navigation
- * @see CertificationNav.js for implementation details
- */
-export { CertificationNav } from './CertificationNav.js';
-
-// ============================================================================
-// OPTIONAL/DISABLED MODULES
-// ============================================================================
-
-// NOTE: ImageLoader is currently disabled due to performance issues.
-// Uncomment when optimized or replace with native loading="lazy".
-// export { ImageLoader } from './ImageLoader.js';

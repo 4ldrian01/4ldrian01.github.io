@@ -1,103 +1,144 @@
-# OS generated files
+# ============================================================================
+# ALDRIAN PORTFOLIO - GITIGNORE
+# ============================================================================
+# Clean, consolidated ignore rules
+# Last Updated: January 10, 2026
+# ============================================================================
+
+# ============================================================================
+# ENVIRONMENT & SECRETS
+# ============================================================================
+.env
+.env.*
+*.env
+secrets.json
+*.key
+*.pem
+
+# ============================================================================
+# OS GENERATED FILES
+# ============================================================================
+# macOS
 .DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
 .Trashes
-ehthumbs.db
-Thumbs.db
-desktop.ini
+.AppleDouble
+.AppleDesktop
 
-# Editor directories and files
-.vscode/
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================================================
+# IDE & EDITOR FILES
+# ============================================================================
+# VS Code (keep specific config files)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# JetBrains IDEs
 .idea/
+*.iml
+*.iws
+
+# Sublime/Vim/Emacs
+*.sublime-workspace
+*.sublime-project
 *.swp
 *.swo
-*~
-.project
-.classpath
-.settings/
+\#*\#
+.netrwhist
 
-# Ignore deployment and configuration files used only locally
-deploy.ps1
-DEPLOYMENT_CHECKLIST.md
-
-# Documentation files (useful only for local development)
-*.md
-!README.md
-!.github/copilot-instructions.md
-
-# Specific documentation files to ignore
-CODE-PROTECTION-GUIDE.md
-DEPLOY-COMMANDS.md
-DEPLOYMENT_CHECKLIST.md
-PERFORMANCE-OPTIMIZATION-GUIDE.md
-PRE-COMMIT-AUDIT.md
-PROTECTION-COMPARISON.md
-QUICK-START.md
-REFACTOR-SUMMARY.md
-STYLE-FIXES-SUMMARY.md
-TESTING-CHECKLIST.md
-
-# Local test and documentation files (in ASSETS/documents/)
-ASSETS/documents/create_placeholders.ps1
-ASSETS/documents/RESUME_BUTTON_README.md
-ASSETS/documents/TEST_DOWNLOAD_BUTTONS.html
-
-# Logs
-logs/
-*.log
+# ============================================================================
+# DEPENDENCIES & BUILD
+# ============================================================================
+# Node.js
+node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
+.npm
+.eslintcache
 
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Temporary files
-*.tmp
-*.temp
-.cache/
-temp/
-tmp/
-
-# Node modules (if you add build tools later)
-node_modules/
-package-lock.json
-
-# Code Protection Notes:
-# - ASSETS/js/ = Your original source code (committed to repo)
-# - dist/js/ = Obfuscated code for deployment (committed to repo)
-# - build-obfuscated.js = Build script (committed to repo)
-# All three folders/files should be tracked by git!
-yarn.lock
-
-# Build outputs
-# NOTE: dist/js/ contains obfuscated code and SHOULD be committed
-# dist/ - commented out, we need to track obfuscated JS
+# Build outputs (keep dist/js/ for obfuscated code)
 build/
 out/
-.next/
-.nuxt/
+.cache/
+.parcel-cache/
 
-# Coverage reports
-coverage/
-.nyc_output/
+# TypeScript
+*.tsbuildinfo
 
-# Test files
-*.test.js
-*.spec.js
-__tests__/
-
-# Backup files
+# ============================================================================
+# LOGS & TEMPORARY FILES
+# ============================================================================
+*.log
+logs/
+*.tmp
+*.temp
+temp/
+tmp/
 *.bak
 *.backup
-*~
 
-# Draft and test files (not for production)
-drafts/
-test/
-_drafts/
-_test/
+# ============================================================================
+# TESTING & COVERAGE
+# ============================================================================
+coverage/
+*.lcov
+.nyc_output/
+tests/temp/
+tests/output/
+
+# ============================================================================
+# PROJECT-SPECIFIC IGNORES
+# ============================================================================
+# Development test files
+dev-*.js
+*.dev.js
+*.local.js
+config.local.js
+
+# Performance reports (generated)
+lighthouse-report*.html
+performance-report*.json
+
+# Draft documentation
+docs/drafts/
+*.draft.md
+*.wip.md
+
+# Personal notes
+NOTES.md
+TODO.md
+PRIVATE.md
+
+# ============================================================================
+# FORCE INCLUDE (Override patterns above)
+# ============================================================================
+!.gitignore
+!.github/
+!README.md
+!LICENSE
+!manifest.json
+!robots.txt
+!sitemap.xml
+!dist/js/
+
+# ============================================================================
+# END OF GITIGNORE
+# ============================================================================

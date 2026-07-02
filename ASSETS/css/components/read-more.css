@@ -1,0 +1,101 @@
+/* ============================================
+   READ MORE BUTTON - About Section Toggle
+   ============================================
+   Styles for expandable/collapsible content
+   ============================================ */
+
+.read-more-btn {
+    --btn-surface: rgba(255, 255, 255, 0.05);
+    --btn-border: rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.4rem;
+    margin-top: 1rem;
+    background: var(--btn-surface);
+    color: var(--primary-color);
+    border: 1px solid var(--btn-border);
+    border-radius: 999px;
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    min-width: clamp(140px, 32vw, 240px);
+    max-width: 100%;
+    backdrop-filter: blur(16px);
+    position: relative;
+}
+
+[data-theme="light"] .read-more-btn {
+    --btn-surface: rgba(255, 255, 255, 0.85);
+    --btn-border: rgba(17, 17, 17, 0.08);
+    color: var(--text-color, #0f0f0f);
+    box-shadow: 0 8px 24px rgba(15, 15, 15, 0.08);
+}
+
+.read-more-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.3) 45%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.read-more-btn:hover {
+    /* translateY removed - stationary on hover with color highlight only */
+    border-color: var(--primary-color);
+}
+
+.read-more-btn:hover::after {
+    opacity: 1;
+}
+
+.read-more-btn:active {
+    /* Keep button stationary on active state */
+}
+
+.read-more-btn .btn-icon {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.85em;
+}
+
+.read-more-btn .btn-text {
+    letter-spacing: 0.1em;
+}
+
+.read-more-btn:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.35);
+    outline-offset: 3px;
+}
+
+[data-theme="light"] .read-more-btn:focus-visible {
+    outline-color: rgba(15, 15, 15, 0.4);
+}
+
+@media (max-width: 767px) {
+    .read-more-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.85rem 1rem;
+    }
+}
+
+.text-content .hidden-paragraph {
+    display: none;
+    margin-bottom: 1.5rem;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .read-more-btn,
+    .read-more-btn .btn-icon {
+        transition: none;
+    }
+}

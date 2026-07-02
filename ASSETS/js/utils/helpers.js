@@ -1,6 +1,9 @@
 /**
  * Utility Helper Functions
  * Contains reusable utility functions for the portfolio
+ * 
+ * Last Modified: January 22, 2026
+ * Changes: Documentation update for consistency across modules.
  */
 
 /**

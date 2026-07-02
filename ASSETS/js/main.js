@@ -1,46 +1,16 @@
 /**
- * ============================================================================
- * MAIN APPLICATION ENTRY POINT - main.js
- * ============================================================================
+ * Main Application Entry Point
  * 
- * PURPOSE:
- * Initializes all modules and manages the portfolio application lifecycle.
- * This is the single entry point for the application, loaded as an ES module.
+ * Initializes all modules using a phased approach:
+ * - Phase 1 (Critical): ScrollManager, HamburgerMenu, ThemeManager, FormManager
+ * - Phase 2 (Animations): SectionAnimator, TextAnimation, StatsAnimation  
+ * - Phase 3 (Interactive): PortfolioFilter, ProjectModal, CertificationNav
  * 
- * ARCHITECTURE:
- * The application uses a phased initialization approach:
- * 
- * Phase 1 (Critical): UI components needed immediately
- *   - ScrollManager: Sticky header and navigation highlighting
- *   - HamburgerMenu: Mobile navigation functionality
- *   - ThemeManager: Light/Dark theme handling
- *   - FormManager: Contact form validation
- * 
- * Phase 2 (Animations): Visual effects after initial paint
- *   - SectionAnimator: Scroll-triggered animations
- *   - TextAnimation: Hero typing effect
- *   - StatsAnimation: Counter animations
- * 
- * Phase 3 (Interactive): User interaction enhancements
- *   - PortfolioFilter: Project category filtering
- *   - ProjectModal: Project detail modals
- *   - CertificationNav: Certification carousel
- * 
- * MODULE DEPENDENCIES:
- * All modules are imported from ./modules/index.js (barrel export)
- * This provides cleaner imports and better encapsulation.
- * 
- * ============================================================================
+ * Last Modified: January 22, 2026
+ * Changes: Added History API integration for mobile/tablet back button navigation
+ *          on Profile Picture and Hero Image modals.
  */
 
-// ============================================================================
-// MODULE IMPORTS
-// ============================================================================
-
-/**
- * Import all modules from the barrel export file
- * This provides cleaner, more maintainable imports
- */
 import {
     ScrollManager,
     FormManager,
@@ -51,72 +21,52 @@ import {
     HamburgerMenu,
     SectionAnimator,
     ProjectModal,
-    ThemeManager
+    ThemeManager,
+    ReadMoreToggle,
+    ScrollRevealAnimator,
+    ParallaxScroll,
+    PremiumUIController,
+    SmoothScrollEnhancer,
+    CertificateModal
 } from './modules/index.js';
 
-// NOTE: ImageLoader module was previously imported but is temporarily disabled
-// due to observed performance bottlenecks during initial paint. If you still
-// need those features, re-enable once the module is optimized or replace with
-// native loading="lazy" usage.
-
-// ============================================================================
-// PORTFOLIO APPLICATION CLASS
-// ============================================================================
+import { initLazyLoading, initPerformanceMonitoring } from './utils/index.js';
 
 /**
  * Main Portfolio Application Controller
- * 
- * Manages the initialization lifecycle of all modules and provides
- * a central cleanup mechanism for proper resource management.
- * 
- * @class PortfolioApp
+ * Manages module lifecycle and cleanup.
  */
 class PortfolioApp {
-    /**
-     * Creates a new PortfolioApp instance
-     * Initializes empty modules container and initialization flag
-     */
     constructor() {
-        /** @type {Object.<string, Object>} Container for all initialized modules */
         this.modules = {};
-        
-        /** @type {boolean} Prevents double initialization */
         this.isInitialized = false;
     }
 
-    /**
-     * Main initialization method
-     * Orchestrates the phased initialization of all modules
-     * 
-     * @returns {void}
-     */
     init() {
-        // Prevent double initialization
         if (this.isInitialized) return;
         this.isInitialized = true;
 
-        // Phase 1: Critical UI components (immediate - needed for initial render)
         this.initCriticalModules();
 
-        // Phase 2 & 3: Animations and interactive components (deferred to after paint)
         requestAnimationFrame(() => {
             this.initAnimationModules();
             this.initInteractiveModules();
             this.updateCopyrightYear();
         });
 
-        // Setup cleanup handler for page unload
         window.addEventListener('beforeunload', () => this.cleanup());
     }
 
-    /**
-     * PHASE 1: Initialize critical UI modules
-     * These modules are needed immediately for core functionality
-     * 
-     * @private
-     * @returns {void}
-     */
+    /** Phase 1: Critical UI modules needed immediately */
     initCriticalModules() {
+        // Initialize performance monitoring (development only)
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            initPerformanceMonitoring();
+        }
+
+        // Initialize lazy loading for images
+        initLazyLoading();
+
         // Scroll handling - sticky header and nav highlighting
         this.modules.scrollManager = new ScrollManager();
         this.modules.scrollManager.init();
@@ -132,15 +82,29 @@ class PortfolioApp {
         // Contact form validation and submission
         this.modules.formManager = new FormManager();
         this.modules.formManager.init();
+
+        // Read More toggle - MUST be in critical phase to hide third paragraph immediately
+        this.modules.readMoreToggle = new ReadMoreToggle();
+        this.modules.readMoreToggle.init();
+        
+        // Scroll Reveal Animator - Enhanced scroll animations
+        this.modules.scrollRevealAnimator = new ScrollRevealAnimator();
+        this.modules.scrollRevealAnimator.init();
+        
+        // Parallax Scroll Effect (Desktop only)
+        this.modules.parallaxScroll = new ParallaxScroll();
+        this.modules.parallaxScroll.init();
+        
+        // Premium UI Controller - Scroll progress, scroll-to-top, toasts
+        this.modules.premiumUI = new PremiumUIController();
+        this.modules.premiumUI.init();
+        
+        // Smooth Scroll Enhancer
+        this.modules.smoothScroll = new SmoothScrollEnhancer();
+        this.modules.smoothScroll.init();
     }
 
-    /**
-     * PHASE 2: Initialize animation modules
-     * Deferred to allow initial paint to complete first
-     * 
-     * @private
-     * @returns {void}
-     */
+    /** Phase 2: Animation modules deferred until after first paint */
     initAnimationModules() {
         // Section scroll animations (unified animator replaces AOS)
         this.modules.sectionAnimator = new SectionAnimator();
@@ -155,13 +119,7 @@ class PortfolioApp {
         this.modules.statsAnimation.init();
     }
 
-    /**
-     * PHASE 3: Initialize interactive modules
-     * User interaction enhancements loaded after animations
-     * 
-     * @private
-     * @returns {void}
-     */
+    /** Phase 3: Interactive modules for user engagement */
     initInteractiveModules() {
         // Portfolio project filtering
         this.modules.portfolioFilter = new PortfolioFilter();
@@ -175,14 +133,21 @@ class PortfolioApp {
         this.modules.certificationNav = new CertificationNav();
         this.modules.certificationNav.init();
 
+        // Certificate image modal functionality
+        this.modules.certificateModal = new CertificateModal();
+        // Note: CertificateModal auto-initializes in constructor, no explicit init() needed
+
         // Soft skills toggle functionality (inline, no separate module)
         this.initSoftSkillsToggle();
         
         // Image loading state detection for project cards
         this.initImageLoadingStates();
         
-        // Profile picture overlay functionality
+        // Profile picture overlay functionality (About section)
         this.initProfilePictureOverlay();
+        
+        // Hero image modal functionality
+        this.initHeroImageModal();
     }
 
     /**
@@ -193,6 +158,7 @@ class PortfolioApp {
      * @returns {void}
      */
     initImageLoadingStates() {
+        // Handle project images
         const projectImages = document.querySelectorAll('.project-img');
         
         projectImages.forEach(img => {
@@ -215,11 +181,43 @@ class PortfolioApp {
                 });
             }
         });
+
+        // Ensure About images are always visible (fix dark theme bug)
+        const aboutImages = document.querySelectorAll('.about-image');
+        aboutImages.forEach(img => {
+            img.classList.add('loaded');
+            const container = img.closest('.about-image-container');
+            if (container) container.classList.add('loaded');
+            
+            // Ensure visibility in both themes
+            img.style.opacity = '1';
+            img.style.visibility = 'visible';
+        });
+
+        // Also ensure Hero image is visible
+        const heroImage = document.querySelector('.profile-frame img');
+        if (heroImage) {
+            heroImage.classList.add('loaded');
+            heroImage.style.opacity = '1';
+            heroImage.style.visibility = 'visible';
+        }
+        
+        // Ensure certificate images are visible and loaded
+        const certImages = document.querySelectorAll('.cert-image');
+        certImages.forEach(img => {
+            img.classList.add('loaded');
+            const container = img.closest('.cert-image-container');
+            if (container) container.classList.add('loaded');
+            
+            img.style.opacity = '1';
+            img.style.visibility = 'visible';
+        });
     }
 
     /**
      * Initializes profile picture clickable overlay
      * Allows users to view enlarged profile picture similar to certificates
+     * Includes History API support for mobile back button navigation
      * 
      * @private
      * @returns {void}
@@ -227,6 +225,9 @@ class PortfolioApp {
     initProfilePictureOverlay() {
         const profileImage = document.querySelector('.about-image');
         if (!profileImage) return;
+        
+        // History state tracking for back button support
+        let hasHistoryState = false;
 
         // Create overlay structure
         const overlay = document.createElement('div');
@@ -239,9 +240,9 @@ class PortfolioApp {
         imgWrapper.className = 'profile-overlay__img-wrapper';
 
         const closeBtn = document.createElement('button');
-        closeBtn.className = 'profile-overlay__close';
+        closeBtn.className = 'btn-close profile-overlay__close';
         closeBtn.setAttribute('aria-label', 'Close profile picture preview');
-        closeBtn.innerHTML = '&times;';
+        closeBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
 
         const overlayImg = document.createElement('img');
         overlayImg.className = 'profile-overlay__img';
@@ -252,35 +253,212 @@ class PortfolioApp {
         overlay.appendChild(imgWrapper);
         document.body.appendChild(overlay);
 
-        const hideOverlay = () => {
+        const hideOverlay = (fromBackButton = false) => {
             // Unlock scroll immediately for instant responsiveness
+            document.body.classList.remove('modal-open');
+            document.documentElement.classList.remove('modal-open');
             document.body.style.overflow = '';
             document.documentElement.style.overflow = '';
             // Then trigger fade out animation
             requestAnimationFrame(() => {
                 overlay.classList.add('hidden');
             });
+            
+            // Clean up history state (if not triggered by back button)
+            if (hasHistoryState && !fromBackButton) {
+                history.back();
+            }
+            hasHistoryState = false;
         };
 
         const showOverlay = () => {
             overlayImg.src = profileImage.src;
             overlayImg.alt = profileImage.alt || 'Profile picture preview';
             overlay.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            document.documentElement.classList.add('modal-open');
             document.body.style.overflow = 'hidden';
             document.documentElement.style.overflow = 'hidden';
+            
+            // Push history state for back button support (mobile/tablet)
+            if (!hasHistoryState) {
+                history.pushState({ modal: 'profile' }, '', location.href);
+                hasHistoryState = true;
+            }
         };
+        
+        // Back button support (History API) for mobile/tablet
+        window.addEventListener('popstate', (e) => {
+            if (!overlay.classList.contains('hidden') && hasHistoryState) {
+                e.preventDefault();
+                hideOverlay(true); // true = triggered by back button
+            }
+        });
 
         // Make profile image clickable
         profileImage.style.cursor = 'zoom-in';
         profileImage.addEventListener('click', showOverlay);
 
         // Close overlay handlers
-        closeBtn.addEventListener('click', hideOverlay);
+        closeBtn.addEventListener('click', () => hideOverlay());
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) hideOverlay();
         });
         document.addEventListener('keydown', (e) => {
             if (!overlay.classList.contains('hidden') && e.key === 'Escape') hideOverlay();
+        });
+    }
+
+    /**
+     * Initializes Hero section image clickable modal
+     * Creates zoom-in modal similar to About section and Certifications
+     * Includes History API support for mobile back button navigation
+     * 
+     * @private
+     * @returns {void}
+     */
+    initHeroImageModal() {
+        // Select both desktop and mobile/tablet hero images
+        const heroImageDesktop = document.querySelector('.profile-frame img');
+        const heroImageMobile = document.querySelector('.hero-profile-mobile img');
+        
+        // Exit if neither image exists
+        if (!heroImageDesktop && !heroImageMobile) return;
+        
+        // History state tracking for back button support
+        let hasHistoryState = false;
+
+        // Create overlay structure (reuse profile-overlay styles)
+        const overlay = document.createElement('div');
+        overlay.className = 'profile-overlay hero-modal-overlay hidden';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Hero image preview');
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'profile-overlay__img-wrapper';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'btn-close hero-overlay__close';
+        closeBtn.setAttribute('aria-label', 'Close hero image preview');
+        closeBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+
+        const overlayImg = document.createElement('img');
+        overlayImg.className = 'profile-overlay__img';
+        overlayImg.alt = 'Hero image preview';
+
+        imgWrapper.appendChild(overlayImg);
+        overlay.appendChild(closeBtn);
+        overlay.appendChild(imgWrapper);
+        document.body.appendChild(overlay);
+
+        const hideOverlay = (fromBackButton = false) => {
+            // Unlock scroll immediately
+            document.body.classList.remove('modal-open');
+            document.documentElement.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
+            // Trigger fade out
+            requestAnimationFrame(() => {
+                overlay.classList.add('hidden');
+            });
+            
+            // Clean up history state (if not triggered by back button)
+            if (hasHistoryState && !fromBackButton) {
+                history.back();
+            }
+            hasHistoryState = false;
+        };
+
+        const showOverlay = (sourceImage) => {
+            overlayImg.src = sourceImage.src;
+            overlayImg.alt = sourceImage.alt || 'Hero image preview';
+            overlay.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            document.documentElement.classList.add('modal-open');
+            document.body.style.overflow = 'hidden';
+            document.documentElement.style.overflow = 'hidden';
+            
+            // Push history state for back button support (mobile/tablet)
+            if (!hasHistoryState) {
+                history.pushState({ modal: 'hero' }, '', location.href);
+                hasHistoryState = true;
+            }
+        };
+        
+        // Back button support (History API) for mobile/tablet
+        window.addEventListener('popstate', (e) => {
+            if (!overlay.classList.contains('hidden') && hasHistoryState) {
+                e.preventDefault();
+                hideOverlay(true); // true = triggered by back button
+            }
+        });
+
+        // Setup for desktop hero image
+        if (heroImageDesktop) {
+            heroImageDesktop.style.cursor = 'zoom-in';
+            heroImageDesktop.parentElement.style.cursor = 'zoom-in';
+            heroImageDesktop.setAttribute('role', 'button');
+            heroImageDesktop.setAttribute('tabindex', '0');
+            heroImageDesktop.setAttribute('aria-label', 'Click to view enlarged hero image');
+            
+            heroImageDesktop.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                showOverlay(heroImageDesktop);
+            });
+            
+            heroImageDesktop.parentElement.addEventListener('click', (e) => {
+                e.preventDefault();
+                showOverlay(heroImageDesktop);
+            });
+            
+            heroImageDesktop.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    showOverlay(heroImageDesktop);
+                }
+            });
+        }
+
+        // Setup for mobile/tablet hero image
+        if (heroImageMobile) {
+            heroImageMobile.style.cursor = 'zoom-in';
+            heroImageMobile.parentElement.style.cursor = 'zoom-in';
+            heroImageMobile.setAttribute('role', 'button');
+            heroImageMobile.setAttribute('tabindex', '0');
+            heroImageMobile.setAttribute('aria-label', 'Click to view enlarged hero image');
+            
+            heroImageMobile.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                showOverlay(heroImageMobile);
+            });
+            
+            heroImageMobile.parentElement.addEventListener('click', (e) => {
+                e.preventDefault();
+                showOverlay(heroImageMobile);
+            });
+            
+            heroImageMobile.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    showOverlay(heroImageMobile);
+                }
+            });
+        }
+
+        // Close overlay handlers
+        closeBtn.addEventListener('click', () => hideOverlay());
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) hideOverlay();
+        });
+        
+        // Escape key handler (reuse existing listener pattern)
+        document.addEventListener('keydown', (e) => {
+            if (!overlay.classList.contains('hidden') && e.key === 'Escape') {
+                hideOverlay();
+            }
         });
     }
 
@@ -391,7 +569,17 @@ class PortfolioApp {
  * Initialize the application when DOM is fully loaded
  * Creates and starts the PortfolioApp instance
  */
-document.addEventListener('DOMContentLoaded', () => {
-    const app = new PortfolioApp();
-    app.init();
-});
+let appInstance = null;
+
+const startPortfolioApp = () => {
+    if (appInstance) return;
+    appInstance = new PortfolioApp();
+    appInstance.init();
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startPortfolioApp, { once: true });
+} else {
+    // DOM is already ready (common when using dynamic imports after fetch)
+    startPortfolioApp();
+}

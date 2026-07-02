@@ -1,78 +1,16 @@
-# GitHub Copilot Instructions
+# Copilot Instructions for this Repository
 
-## 🌐 Project Overview
-This is a **Personal Portfolio Website** built with **Vanilla JavaScript (ES6+)**, **HTML5**, and **Modular CSS3**. It follows a **mobile-first** design approach and includes PWA capabilities. There are **no frontend frameworks** (React, Vue, etc.) - all functionality is implemented in pure JavaScript.
+- **Stack & entrypoints**: Pure HTML/CSS/ES modules (no bundler). `index.html` preloads theme, then streams HTML fragments from `docs/html-components/*.html` into `#app-root` (order matters) before dynamically importing `ASSETS/js/main.js`. Keep this boot order intact to avoid FOUC or missing markup.
+- **CSS architecture**: Layered files under `ASSETS/css/` — `base/` (variables, resets, typography) → `layout/` (header/hero/sections/footer) → `components/` (buttons, cards, modals, animations) → `mobile/` + `desktop/` overrides → `themes/theme.css`. Prefer adding styles in the nearest layer instead of `main.css` unless truly global.
+- **JS architecture**: Single entry `ASSETS/js/main.js` with phased init: Phase 1 critical (ScrollManager, HamburgerMenu, ThemeManager, FormManager, ReadMoreToggle, ScrollRevealAnimator, ParallaxScroll, PremiumUIController, SmoothScrollEnhancer, lazy loading/perf monitor on localhost), Phase 2 animations (SectionAnimator, TextAnimation, StatsAnimation), Phase 3 interactive (PortfolioFilter, ProjectModal, CertificationNav, CertificateModal auto-inits, soft-skills toggle, image loading states, profile/hero overlays). Modules are barrel-exported from `ASSETS/js/modules/index.js`; utilities from `ASSETS/js/utils/index.js`.
+- **Content/data locations**: Project data lives in `ASSETS/js/data/projects.js`; config constants in `ASSETS/js/config/`. HTML section docs/components in `docs/html-components/*.html`. Images in `images/` and `ASSETS/icons/skills/`.
+- **Performance & monitoring**: Lazy loading helpers and performance monitor exported via `ASSETS/js/utils/index.js`; perf monitor auto-runs only on localhost. Use `performanceMonitor.getReport()` in DevTools for performance metrics.
+- **Build/deploy workflow**: No dev build needed — open `index.html` or use Live Server. For production obfuscation, run `node scripts/build-obfuscated.js` (outputs to `dist/js/`), then `./scripts/deploy.ps1 prod` to swap script paths in `index.html`; `./scripts/deploy.ps1 dev` reverts to source.
+- **Cert & modal specifics**: Certificate images and hero/about photos use overlay modals; certificate modal auto-inits in constructor, so avoid duplicate init calls. ReadMore toggle must stay Phase 1 to hide extra paragraph on load.
+- **Theme behavior**: Theme chosen early via inline script (`window.__INITIAL_THEME__`) defaults light on <1024px, dark on desktop; ThemeManager syncs with localStorage and toggle buttons. Avoid moving this script or changing `data-theme` boot logic unless you also update ThemeManager.
+- **Dynamic loading guardrails**: Component fetch loop is sequential; it sets `cache: 'no-cache'` and surfaces errors to console plus renders an inline red message. Preserve this pattern when adding components; update both the loader list in `index.html` and the docs table in `docs/html-components/README.md`.
+- **Accessibility/performance defaults**: Animations respect `prefers-reduced-motion`; ScrollReveal/Parallax are registered in critical phase; images get `loaded` classes to prevent dark-theme invisibility. Maintain ARIA labels/roles in components and modals.
+- **SEO & metadata**: Meta/OpenGraph/Twitter tags and JSON-LD live in `index.html`; keep canonical and og:image paths updated if relocating assets. `robots.txt` and `sitemap.xml` already present.
+- **Do/Don’t**: Do keep imports via barrel files for discoverability; avoid introducing frameworks or bundlers; don’t inline new scripts before the theme bootstrap; don’t remove `cache: 'no-cache'` from component fetches (prevents stale content during local dev).
 
-## 🏗️ Architecture
-
-### CSS Architecture
-- **Entry Point**: `ASSETS/css/main.css` manages imports.
-- **Structure**:
-  - `base/`: Reset, typography, and **CSS variables** (`variables.css`).
-  - `layout/`: Structural styles (header, hero, footer).
-  - `components/`: Reusable UI elements (buttons, cards, modals).
-  - `mobile/`: Mobile-specific overrides and base styles.
-  - `desktop/`: Desktop-specific overrides (media queries).
-  - `themes/`: Theme-specific styles.
-- **Pattern**: Use `@import` in `main.css` to maintain load order.
-
-### JavaScript Architecture
-- **Entry Point**: `ASSETS/js/main.js` handles application lifecycle.
-- **Modules**: Located in `ASSETS/js/modules/`.
-  - **Barrel Export**: All modules are exported via `ASSETS/js/modules/index.js`.
-  - **Phased Initialization**: `main.js` initializes modules in 3 phases:
-    1. **Critical**: `ScrollManager`, `ThemeManager`, `HamburgerMenu`.
-    2. **Animations**: `SectionAnimator`, `TextAnimation`.
-    3. **Interactive**: `PortfolioFilter`, `ProjectModal`.
-- **Data Separation**: Content data (projects, etc.) resides in `ASSETS/js/data/`.
-- **Configuration**: Constants and config settings in `ASSETS/js/config/`.
-
-## 🛠️ Critical Workflows
-
-### Development
-- **Edit Source**: Modify files in `ASSETS/js/` and `ASSETS/css/`.
-- **Data Updates**: To add/edit projects, modify `ASSETS/js/data/projects.js` instead of HTML.
-- **Styling**:
-  - Start with **mobile styles** in `mobile/` or base files.
-  - Add **desktop overrides** in `desktop/` folders.
-  - Use **CSS Variables** from `variables.css` for colors/fonts to ensure theme compatibility.
-
-### Build & Deployment
-- **Obfuscation**: Run `node build-obfuscated.js` to generate protected code.
-- **Deployment**: Deployed via GitHub Pages.
-
-## 📏 Conventions & Patterns
-
-- **No Frameworks**: Do not suggest React/Vue/Angular solutions. Use `document.querySelector`, `addEventListener`, and ES6 classes.
-- **Theming**:
-  - Use `var(--variable-name)` for all colors.
-  - Light theme uses **Pantone Cloud Dancer** (#F0EEE9) as base background.
-  - `ThemeManager.js` handles toggling the `[data-theme]` attribute on `<html>`.
-- **DOM Manipulation**:
-  - Cache DOM elements in class constructors.
-  - Use event delegation for dynamic content (like project modals).
-- **Responsive Design**:
-  - Use `clamp()` for fluid typography and spacing.
-  - Mobile breakpoint: `max-width: 767px`.
-  - Desktop breakpoint: `min-width: 1024px`.
-- **Performance**:
-  - Use `IntersectionObserver` for scroll animations (`SectionAnimator.js`).
-  - Disable complex animations on mobile for better performance.
-  - Lazy load images where possible.
-  - Use `!important` sparingly - only for mobile overrides that must take precedence.
-
-## 📂 Key Files
-- `ASSETS/js/main.js`: App entry point with phased initialization.
-- `ASSETS/css/main.css`: CSS entry point (manages @import order).
-- `ASSETS/js/data/projects.js`: Project data source.
-- `ASSETS/js/config/constants.js`: Global constants.
-- `ASSETS/css/themes/theme.css`: Light/dark theme variables.
-- `ASSETS/css/base/variables.css`: Design tokens (spacing, colors, shadows).
-- `build-obfuscated.js`: Build script for code protection.
-
-## 🎨 Recent Refactors (Dec 2025)
-- **Cloud Dancer Theme**: Light theme updated to #F0EEE9 with cohesive cool accents.
-- **Typography**: Enhanced scale with improved `clamp()` values and line heights.
-- **Mobile Hero**: Increased text sizes (`clamp(28px, 8.5vw, 42px)`) and auto-width buttons.
-- **Hamburger Menu**: Full-screen overlay with background scrolling and click-to-close.
-- **Performance**: Disabled complex animations on mobile, optimized render performance.
+If any section feels unclear or incomplete for your task, tell me what to refine or expand.

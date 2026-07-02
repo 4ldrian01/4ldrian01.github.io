@@ -3,6 +3,9 @@
    ============================================
    This file imports all modular CSS files in the
    correct order for proper cascade and specificity
+   
+   Last Modified: January 22, 2026
+   Changes: Documentation update for consistency.
    ============================================ */
 
 /* ==========================================
@@ -46,8 +49,14 @@
 /* Buttons */
 @import url('./components/buttons.css');
 
+/* Close Button (X) - Reusable component for modals, cards, overlays */
+@import url('./components/btn-close.css');
+
 /* Cards */
 @import url('./components/cards.css');
+
+/* Progressive Reveal Animations (Replaces Skeleton Loaders) */
+@import url('./components/progressive-reveal.css');
 
 /* Navigation Components */
 @import url('./components/navigation.css');
@@ -63,6 +72,36 @@
 
 /* Hover Stability (Prevent Cursor Flickering) */
 @import url('./components/hover-stability.css');
+
+/* Read More Toggle */
+@import url('./components/read-more.css');
+
+/* Micro-interactions & UI Enhancements */
+@import url('./components/micro-interactions.css');
+
+/* UI Polish - Typography & Spacing */
+@import url('./components/ui-polish.css');
+
+/* Hero Image Modal */
+@import url('./components/hero-modal.css');
+
+/* Performance Optimizations */
+@import url('./components/performance-optimizations.css');
+
+/* Glassmorphism Effects */
+@import url('./components/glassmorphism.css');
+
+/* Accessibility Enhancements */
+@import url('./components/accessibility.css');
+
+/* UX Enhancements - Modern UI Polish */
+@import url('./components/ux-enhancements.css');
+
+/* Premium UI Features */
+@import url('./components/premium-ui.css');
+
+/* Dotted Grid Background Pattern */
+@import url('./components/dotted-grid.css');
 
 
 /* ==========================================
@@ -88,6 +127,9 @@
 
 /* Mobile Layout */
 @import url('./mobile/mobile-layout.css');
+
+/* Tablet Optimizations */
+@import url('./mobile/tablet-optimizations.css');
 
 
 /* ==========================================
@@ -180,10 +222,7 @@
     animation: slideUp 0.5s ease-out forwards;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
+/* fadeIn keyframes defined in micro-interactions.css */
 
 @keyframes slideUp {
     from {

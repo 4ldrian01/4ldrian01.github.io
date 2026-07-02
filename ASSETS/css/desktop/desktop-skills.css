@@ -9,23 +9,29 @@
 @media (min-width: 1024px) {
     .skills-grid {
         overflow: visible !important;
-        padding-top: 65px;
+        /* Increased padding for full circle visibility */
+        padding-top: 75px;
         position: relative;
+        z-index: 10;
+        isolation: isolate;
     }
     
     .skill-card {
         overflow: visible !important;
+        z-index: 1;
+        /* Ensure no clipping of positioned children */
+        contain: none;
     }
     
     .skill-icon-wrapper {
         overflow: visible !important;
-        z-index: 100;
+        /* Elevated z-index for tooltip visibility */
+        z-index: 200;
+        /* Ensure icon protrudes above card boundary */
+        clip-path: none;
     }
 
-    /* Subtle left-to-right hover effect on icon */
-    .skill-card:hover .skill-icon {
-        transform: translateX(8px) scale(1.05);
-    }
+    /* Hover effect handled in cards.css - no override needed */
 
     /* Expanded soft skills for desktop - all visible by default */
     .soft-skills-list {
@@ -35,12 +41,14 @@
         gap: 0.85rem !important;
         max-width: 1200px;
         margin: 0 auto 1.5rem !important;
+        overflow: visible !important;
     }
     
     .soft-skill-chip {
         flex: 0 1 auto !important;
         min-width: 180px;
         max-width: 220px;
+        overflow: visible !important;
     }
     
     .soft-skill-chip.hidden-extra {

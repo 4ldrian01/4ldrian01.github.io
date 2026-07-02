@@ -1,5 +1,23 @@
 /* ============================================
    CSS VARIABLES - Design Tokens
+   ============================================
+   
+   PURPOSE:
+   Central repository for all design tokens (colors, spacing, typography).
+   Provides theme-agnostic variables used throughout the application.
+   
+   ORGANIZATION:
+   - Colors: Primary, secondary, text, accents
+   - Typography: Font families, sizes, weights, line heights
+   - Spacing: Consistent padding/margin scale
+   - Effects: Shadows, transitions, border radius
+   - Z-index: Layering system for components
+   
+   USAGE:
+   Use var(--variable-name) in any CSS file.
+   These variables work with both light and dark themes.
+   Theme-specific overrides are in themes/theme.css
+   
    ============================================ */
 
 :root {
