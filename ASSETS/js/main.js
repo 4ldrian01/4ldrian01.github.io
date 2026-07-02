@@ -31,6 +31,7 @@ import {
 } from './modules/index.js';
 
 import { initLazyLoading, initPerformanceMonitoring } from './utils/index.js';
+import { lockPageScroll, resetPageScrollLock, unlockPageScroll } from './utils/index.js';
 
 /**
  * Main Portfolio Application Controller
@@ -45,6 +46,12 @@ class PortfolioApp {
     init() {
         if (this.isInitialized) return;
         this.isInitialized = true;
+
+        resetPageScrollLock();
+
+        window.addEventListener('pageshow', () => {
+            resetPageScrollLock();
+        });
 
         this.initCriticalModules();
 
@@ -255,10 +262,7 @@ class PortfolioApp {
 
         const hideOverlay = (fromBackButton = false) => {
             // Unlock scroll immediately for instant responsiveness
-            document.body.classList.remove('modal-open');
-            document.documentElement.classList.remove('modal-open');
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
+            unlockPageScroll();
             // Then trigger fade out animation
             requestAnimationFrame(() => {
                 overlay.classList.add('hidden');
@@ -275,10 +279,7 @@ class PortfolioApp {
             overlayImg.src = profileImage.src;
             overlayImg.alt = profileImage.alt || 'Profile picture preview';
             overlay.classList.remove('hidden');
-            document.body.classList.add('modal-open');
-            document.documentElement.classList.add('modal-open');
-            document.body.style.overflow = 'hidden';
-            document.documentElement.style.overflow = 'hidden';
+            lockPageScroll();
             
             // Push history state for back button support (mobile/tablet)
             if (!hasHistoryState) {
@@ -354,10 +355,7 @@ class PortfolioApp {
 
         const hideOverlay = (fromBackButton = false) => {
             // Unlock scroll immediately
-            document.body.classList.remove('modal-open');
-            document.documentElement.classList.remove('modal-open');
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
+            unlockPageScroll();
             // Trigger fade out
             requestAnimationFrame(() => {
                 overlay.classList.add('hidden');
@@ -374,10 +372,7 @@ class PortfolioApp {
             overlayImg.src = sourceImage.src;
             overlayImg.alt = sourceImage.alt || 'Hero image preview';
             overlay.classList.remove('hidden');
-            document.body.classList.add('modal-open');
-            document.documentElement.classList.add('modal-open');
-            document.body.style.overflow = 'hidden';
-            document.documentElement.style.overflow = 'hidden';
+            lockPageScroll();
             
             // Push history state for back button support (mobile/tablet)
             if (!hasHistoryState) {

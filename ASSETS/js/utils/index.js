@@ -17,7 +17,7 @@
  */
 
 // Re-export all utilities from helpers.js
-export { debounce, throttle, isInViewport } from './helpers.js';
+export { debounce, throttle, isInViewport, lockPageScroll, unlockPageScroll, resetPageScrollLock } from './helpers.js';
 
 // Re-export lazy loading utilities
 export { 

@@ -29,6 +29,7 @@
  */
 
 import { PROJECTS, getProjectById } from '../data/projects.js';
+import { lockPageScroll, unlockPageScroll } from '../utils/index.js';
 
 export class ProjectModal {
     constructor() {
@@ -233,9 +234,7 @@ export class ProjectModal {
         this.previousScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
 
         // Lock body scroll without position:fixed (prevents scroll jump)
-        document.documentElement.classList.add('modal-open');
-        document.body.classList.add('modal-open');
-        document.body.style.overflow = 'hidden';
+        lockPageScroll();
         document.body.style.paddingRight = this.getScrollbarWidth() + 'px';
         
         // Use requestAnimationFrame for smooth animation start
@@ -327,8 +326,7 @@ export class ProjectModal {
         if (!this.isOpen) return;
         
         // Immediately unlock scroll for instant responsiveness
-        document.body.style.overflow = '';
-        document.documentElement.style.overflow = '';
+        unlockPageScroll();
         
         // Use requestAnimationFrame for smooth animation
         requestAnimationFrame(() => {
@@ -336,8 +334,6 @@ export class ProjectModal {
             
             // Wait for animation to complete before removing body classes
             setTimeout(() => {
-                document.documentElement.classList.remove('modal-open');
-                document.body.classList.remove('modal-open');
                 document.body.style.paddingRight = '';
             }, 200); // Match CSS transition duration
         });
@@ -359,9 +355,7 @@ export class ProjectModal {
         // Remove popstate listener
         window.removeEventListener('popstate', this.boundPopstateHandler);
         
-        document.documentElement.classList.remove('modal-open');
-        document.body.classList.remove('modal-open');
-        document.body.style.overflow = '';
+        unlockPageScroll();
         document.body.style.paddingRight = '';
         if (this.overlay && this.overlay.parentNode) {
             this.overlay.parentNode.removeChild(this.overlay);

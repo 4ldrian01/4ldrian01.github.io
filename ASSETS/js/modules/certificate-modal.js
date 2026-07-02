@@ -23,6 +23,8 @@
  * @class CertificateModal
  */
 
+import { lockPageScroll, unlockPageScroll } from '../utils/index.js';
+
 class CertificateModal {
     /**
      * Creates a CertificateModal instance
@@ -280,10 +282,7 @@ class CertificateModal {
         this.overlay.classList.remove('hidden');
         
         // Lock scroll
-        document.body.classList.add('modal-open');
-        document.documentElement.classList.add('modal-open');
-        document.body.style.overflow = 'hidden';
-        document.documentElement.style.overflow = 'hidden';
+        lockPageScroll();
         
         // Push history state for back button support (mobile/tablet)
         if (!this.hasHistoryState) {
@@ -311,10 +310,7 @@ class CertificateModal {
         if (!this.overlay) return;
 
         // Unlock scroll immediately
-        document.body.classList.remove('modal-open');
-        document.documentElement.classList.remove('modal-open');
-        document.body.style.overflow = '';
-        document.documentElement.style.overflow = '';
+        unlockPageScroll();
         
         // Trigger fade out
         requestAnimationFrame(() => {

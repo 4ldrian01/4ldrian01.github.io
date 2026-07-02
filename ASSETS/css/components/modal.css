@@ -741,7 +741,7 @@ html.modal-open,
 body.modal-open {
     overflow: hidden !important;
     height: 100%;
-    touch-action: none;
+    touch-action: pan-y;
 }
 
 /* ============================================
