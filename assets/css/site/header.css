@@ -1,0 +1,17 @@
+/* Header: navigation, scroll line, search button */
+.topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background-color: var(--bg); padding-top: env(safe-area-inset-top); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.logo { font: 700 1.125rem var(--display); letter-spacing: -.02em; text-decoration: none; }
+.topnav { display: none; align-self: stretch; gap: 1.75rem; }
+.topnav a { display: flex; align-items: center; border-block: 2px solid transparent; font-size: .9375rem; font-weight: 500; color: var(--text-2); text-decoration: none; }
+.topnav a:hover { color: var(--text); }
+.topnav a[aria-current] { border-bottom-color: var(--accent); color: var(--text); }
+.topbar-actions { display: flex; gap: .25rem; margin-right: -.6rem; }
+@media (min-width: 900px) { .topnav { display: flex; } .menu-toggle { display: none; } }
+@supports (animation-timeline: scroll()) {
+    .topbar::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--accent); transform-origin: left; animation: progress linear; animation-timeline: scroll(root); }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+.command-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid transparent; border-radius: var(--r-m); background: transparent; font-size: .9375rem; color: var(--text-2); }
+.command-toggle:hover { border-color: var(--line-strong); background: var(--surface); color: var(--text); }
+.command-toggle span, .command-toggle kbd { display: none; }

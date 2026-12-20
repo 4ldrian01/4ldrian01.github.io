@@ -1,16 +1,10 @@
-# Copilot Instructions for this Repository
+# Repository notes
 
-- **Stack & entrypoints**: Pure HTML/CSS/ES modules (no bundler). `index.html` preloads theme, then streams HTML fragments from `docs/html-components/*.html` into `#app-root` (order matters) before dynamically importing `ASSETS/js/main.js`. Keep this boot order intact to avoid FOUC or missing markup.
-- **CSS architecture**: Layered files under `ASSETS/css/` — `base/` (variables, resets, typography) → `layout/` (header/hero/sections/footer) → `components/` (buttons, cards, modals, animations) → `mobile/` + `desktop/` overrides → `themes/theme.css`. Prefer adding styles in the nearest layer instead of `main.css` unless truly global.
-- **JS architecture**: Single entry `ASSETS/js/main.js` with phased init: Phase 1 critical (ScrollManager, HamburgerMenu, ThemeManager, FormManager, ReadMoreToggle, ScrollRevealAnimator, ParallaxScroll, PremiumUIController, SmoothScrollEnhancer, lazy loading/perf monitor on localhost), Phase 2 animations (SectionAnimator, TextAnimation, StatsAnimation), Phase 3 interactive (PortfolioFilter, ProjectModal, CertificationNav, CertificateModal auto-inits, soft-skills toggle, image loading states, profile/hero overlays). Modules are barrel-exported from `ASSETS/js/modules/index.js`; utilities from `ASSETS/js/utils/index.js`.
-- **Content/data locations**: Project data lives in `ASSETS/js/data/projects.js`; config constants in `ASSETS/js/config/`. HTML section docs/components in `docs/html-components/*.html`. Images in `images/` and `ASSETS/icons/skills/`.
-- **Performance & monitoring**: Lazy loading helpers and performance monitor exported via `ASSETS/js/utils/index.js`; perf monitor auto-runs only on localhost. Use `performanceMonitor.getReport()` in DevTools for performance metrics.
-- **Build/deploy workflow**: No dev build needed — open `index.html` or use Live Server. For production obfuscation, run `node scripts/build-obfuscated.js` (outputs to `dist/js/`), then `./scripts/deploy.ps1 prod` to swap script paths in `index.html`; `./scripts/deploy.ps1 dev` reverts to source.
-- **Cert & modal specifics**: Certificate images and hero/about photos use overlay modals; certificate modal auto-inits in constructor, so avoid duplicate init calls. ReadMore toggle must stay Phase 1 to hide extra paragraph on load.
-- **Theme behavior**: Theme chosen early via inline script (`window.__INITIAL_THEME__`) defaults light on <1024px, dark on desktop; ThemeManager syncs with localStorage and toggle buttons. Avoid moving this script or changing `data-theme` boot logic unless you also update ThemeManager.
-- **Dynamic loading guardrails**: Component fetch loop is sequential; it sets `cache: 'no-cache'` and surfaces errors to console plus renders an inline red message. Preserve this pattern when adding components; update both the loader list in `index.html` and the docs table in `docs/html-components/README.md`.
-- **Accessibility/performance defaults**: Animations respect `prefers-reduced-motion`; ScrollReveal/Parallax are registered in critical phase; images get `loaded` classes to prevent dark-theme invisibility. Maintain ARIA labels/roles in components and modals.
-- **SEO & metadata**: Meta/OpenGraph/Twitter tags and JSON-LD live in `index.html`; keep canonical and og:image paths updated if relocating assets. `robots.txt` and `sitemap.xml` already present.
-- **Do/Don’t**: Do keep imports via barrel files for discoverability; avoid introducing frameworks or bundlers; don’t inline new scripts before the theme bootstrap; don’t remove `cache: 'no-cache'` from component fetches (prevents stale content during local dev).
-
-If any section feels unclear or incomplete for your task, tell me what to refine or expand.
+- Plain HTML, CSS and ES modules. `npm run build` (scripts/build.mjs, esbuild) assembles `index.html` from `src/index.template.html` plus `src/components/*.html`, and bundles `assets/css/main.css` and `assets/js/main.js` into `dist/`.
+- Never edit `index.html` or `dist/` by hand; edit the sources and rebuild. Commit the rebuilt files.
+- `<main id="main">` wraps the hero through contact sections and is added by the template. Section ids match the navigation labels: work, tools, certificates, about, contact.
+- Theme follows the device setting until the visitor picks one; an inline script in the template sets it before first paint.
+- JS entry is `assets/js/main.js` with `network.js`, `explore.js`, `navigate.js`, `contact-form.js` and `data/projects.js`. Project diagrams are in `scripts/schematics.mjs`. Styles live in `assets/css/site/`, one file per part of the page.
+- The CSP forbids inline styles and HTML string injection (Trusted Types): use classes and `textContent`.
+- Project data lives only in `assets/js/data/projects.js`; contact details and certificates only in `assets/js/data/profile.js`. Components use `{{email}}`-style tokens. Images are WebP in `assets/images/`.
+- Keep animations behind `prefers-reduced-motion`, keep ARIA labels on interactive elements, and avoid new `!important` rules.

@@ -1,0 +1,104 @@
+/* Tokens, reset and shared components */
+@font-face { font-family: "Bricolage"; src: url("../assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument"; src: url("../assets/fonts/instrument.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../assets/fonts/plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* Every text colour below meets WCAG AA on both --bg and --surface */
+:root {
+    --display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+    --font: "Instrument", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --bg: #0f1113;
+    --surface: #171a1d;
+    --text: #ece9e2;
+    --text-2: #a9adb3;
+    --line: #2b2f34;
+    --line-strong: #686e76;
+    --accent: #ff7d5f;
+    --accent-hover: #ff9880;
+    --on-accent: #17100e;
+    --error: #ff9a9a;
+    --success: #6fd99a;
+    --live: #3dff8f;
+    --r-s: 8px;
+    --r-m: 12px;
+    --r-l: 18px;
+    --gutter: clamp(1.125rem, 4vw, 2.5rem);
+    --grain: url("../assets/images/grain-on-dark.png");
+    color-scheme: dark;
+}
+[data-theme="light"] {
+    --bg: #f3f2ed;
+    --surface: #fbfaf7;
+    --text: #15171a;
+    --text-2: #50555d;
+    --line: #dbd8ce;
+    --line-strong: #827e73;
+    --accent: #ac3218;
+    --accent-hover: #8c2711;
+    --on-accent: #ffffff;
+    --error: #a81b12;
+    --success: #116b35;
+    --live: #12b857;
+    --grain: url("../assets/images/grain-on-light.png");
+    color-scheme: light;
+}
+/* Paper grain on the page and header only; cards and popups stay clean for reading */
+/* pixelated keeps each speck crisp on sharp (2x, 3x) screens instead of blurring it */
+body, .topbar { background-image: var(--grain); image-rendering: pixelated; }
+@media (prefers-contrast: more), print { body, .topbar { background-image: none; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Large monitors: everything is sized in rem, so the whole layout scales together */
+@media (min-width: 1800px) and (min-height: 900px) { :root { font-size: 112.5%; } }
+@media (min-width: 2400px) and (min-height: 1200px) { :root { font-size: 137.5%; } }
+html { scroll-padding-top: 4.75rem; -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; font: 1.0625rem/1.6 var(--font); color: var(--text); background-color: var(--bg); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.page { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; padding: .7rem 1rem; border-radius: var(--r-s); background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 1rem; }
+.label, .meta { font: .8125rem/1.5 var(--mono); color: var(--text-2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .65rem 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; transition: background-color .18s, border-color .18s; }
+.btn:hover { border-color: var(--text); background: var(--surface); }
+.btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.icon-btn { display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid transparent; border-radius: var(--r-m); background: transparent; }
+.icon-btn:hover { border-color: var(--line-strong); background: var(--surface); }
+
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: var(--r-s); font: .8125rem/1.6 var(--mono); }
+
+/* Tactile polish: gentle lift on hover, press feedback, soft elevation. Motion is skipped for reduced-motion visitors */
+.btn-primary { box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 6px 16px -8px var(--accent); }
+.btn:active { translate: 0 1px; }
+.icon-btn, .command-toggle { transition: background-color .18s, border-color .18s, color .18s; }
+.tags li { transition: border-color .18s, background-color .18s; }
+.tags li:hover { border-color: var(--line-strong); }
+.topbar { backdrop-filter: saturate(1.4) blur(10px); }
+@supports (backdrop-filter: blur(1px)) { .topbar { background-color: color-mix(in srgb, var(--bg) 88%, transparent); } }
+@media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color .18s, border-color .18s, translate .18s, box-shadow .18s; }
+    .btn:hover { translate: 0 -2px; }
+    .btn-primary:hover { box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 10px 22px -8px var(--accent); }
+    .btn:active { translate: 0 0; }
+}
+@media (prefers-contrast: more) { .btn-primary { box-shadow: none; } .topbar { backdrop-filter: none; } }

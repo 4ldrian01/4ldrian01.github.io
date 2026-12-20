@@ -1,0 +1,57 @@
+<section id="contact" class="section page" aria-labelledby="contactTitle">
+    <header class="section-head">
+        <h2 id="contactTitle">Contact</h2>
+        <p>Email is the fastest way to reach me. I usually reply {{replyTime}}.</p>
+        <p class="local-time" id="localTime"></p>
+    </header>
+    <div class="section-body">
+        <div class="reach">
+            <a class="reach-email" href="mailto:{{email}}">{{email}}</a>
+            <div class="actions">
+                <button type="button" class="btn" id="copyEmail" data-email="{{email}}"><i class="far fa-copy" aria-hidden="true"></i> <span>Copy email</span></button>
+                <a class="btn" href="tel:{{tel}}">{{phone}}</a>
+            </div>
+        </div>
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="2e408031-438d-4efd-a25a-919ba433439c">
+                <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="draft-note" id="draftNote" hidden>Your unfinished message is still here. <button type="button" id="draftClear">Clear it</button></p>
+                <div class="starters" role="group" aria-labelledby="startersLabel">
+                    <span id="startersLabel">What is it about?</span>
+                    <button type="button" class="chip" data-subject="Internship opportunity" aria-pressed="false">Internship offer</button>
+                    <button type="button" class="chip" data-subject="Freelance project" aria-pressed="false">Freelance project</button>
+                    <button type="button" class="chip" data-subject="Hello, Aldrian" aria-pressed="false">Just saying hi</button>
+                </div>
+                <div class="field-pair">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error">
+                    <p class="field-error" id="name-error" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="none" required maxlength="254" aria-describedby="email-error">
+                    <p class="field-error" id="email-error" hidden></p>
+                </div>
+                </div>
+                <div class="field">
+                    <div class="field-head"><label for="subject">Subject</label><span class="field-count" id="subject-count">0 / 12 words</span></div>
+                    <input id="subject" name="subject" type="text" required minlength="3" maxlength="100" data-max-words="12" aria-describedby="subject-error subject-count">
+                    <p class="field-error" id="subject-error" hidden></p>
+                </div>
+                <div class="field">
+                    <div class="field-head"><label for="message">Message</label><span class="field-count" id="message-count">0 / 200 words</span></div>
+                    <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1500" data-max-words="200" placeholder="What do you need, and by when?" aria-describedby="message-error message-count"></textarea>
+                    <p class="field-error" id="message-error" hidden></p>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span>Send message</span></button>
+                <div class="sent" id="sent" tabindex="-1" hidden>
+                    <p class="sent-title"><i class="fas fa-check-circle" aria-hidden="true"></i> Delivered</p>
+                    <p>I will reply to <strong id="sentTo"></strong>, usually {{replyTime}}.</p>
+                    <p><a href="#work/campus-network">Meanwhile, see the campus network design</a></p>
+                </div>
+                <p class="form-status" id="formStatus" role="status"></p>
+                <p class="form-note">Sent to my inbox through Web3Forms and used only to reply to you. Please do not include passwords or other private data.</p>
+        </form>
+    </div>
+</section>

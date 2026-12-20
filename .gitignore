@@ -74,7 +74,7 @@ yarn-error.log*
 .npm
 .eslintcache
 
-# Build outputs (keep dist/js/ for obfuscated code)
+# Build outputs (dist/ is committed so GitHub Pages can serve it)
 build/
 out/
 .cache/
@@ -137,7 +137,6 @@ PRIVATE.md
 !manifest.json
 !robots.txt
 !sitemap.xml
-!dist/js/
 
 # ============================================================================
 # END OF GITIGNORE

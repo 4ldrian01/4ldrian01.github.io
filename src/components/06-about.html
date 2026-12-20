@@ -1,0 +1,34 @@
+<section id="about" class="section page" aria-labelledby="aboutTitle">
+    <header class="section-head">
+        <h2 id="aboutTitle">About</h2>
+        <p>Who I am and what I am looking for.</p>
+    </header>
+    <div class="section-body">
+        <div class="about">
+            <button type="button" class="zoom about-photo" data-zoom aria-haspopup="dialog">
+                <img src="assets/images/aldrian-about.webp" alt="Aldrian outdoors at night, wearing an orange jacket" width="900" height="1200" loading="lazy" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <div>
+                <p class="lead">I am a BS Information Technology student looking for an internship where I can work on networks and systems. This site started as a web development class project and is now where I keep my coursework and lab work.</p>
+                <dl class="facts">
+                <div><dt>Name</dt><dd>Aldrian Muksan Sahid</dd></div>
+                <div><dt>Program</dt><dd>{{program}}, {{year}}</dd></div>
+                <div><dt>School</dt><dd>{{school}}</dd></div>
+                <div><dt>Location</dt><dd>Zamboanga City, Philippines 7000</dd></div>
+                <div><dt>Languages</dt><dd>English, Filipino</dd></div>
+                <div><dt>Ethnicity</dt><dd>Tausug</dd></div>
+                </dl>
+                <!--TIMELINE-->
+            </div>
+        </div>
+    </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+    <button type="button" class="icon-btn" data-close aria-label="Close preview" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    <img alt="">
+    <p class="lightbox-caption" id="lightboxCaption" aria-live="polite"></p>
+    <button type="button" class="lightbox-step prev" id="certPrev" aria-label="Previous certificate"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="lightbox-step next" id="certNext" aria-label="Next certificate"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+</dialog>

@@ -1,0 +1,170 @@
+/** Site entry point: theme, navigation, project filter and dialogs, lightbox, contact form. */
+import { initContactForm } from './contact-form.js';
+import { PROJECTS } from './data/projects.js';
+import { initNetwork } from './network.js';
+import { initExplorer, initTools, initStarters } from './explore.js';
+import { initNavigation } from './navigate.js';
+import { initCursor } from './cursor.js';
+import { greetDevelopers } from './secrets.js';
+import { PROFILE } from './data/profile.js';
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const root = document.documentElement;
+
+function initTheme() {
+    const button = $('.theme-toggle');
+    const system = matchMedia('(prefers-color-scheme: light)');
+    const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+    const apply = (theme) => {
+        root.dataset.theme = theme;
+        const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+        $$('meta[name="theme-color"]').forEach((meta) => { meta.content = background; });
+        $('i', button).className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+    };
+    apply(root.dataset.theme || 'dark');
+    // Follow the device setting until the visitor picks a theme
+    system.addEventListener('change', () => { if (!stored()) apply(system.matches ? 'light' : 'dark'); });
+    button.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        const swap = () => apply(next);
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
+        else swap();
+        try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }
+    });
+}
+
+function isInside(event, element) {
+    const box = element.getBoundingClientRect();
+    return event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+}
+
+/** Native <dialog> gives focus trapping, Escape and focus return. */
+function initDialogs() {
+    $$('dialog').forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+            const onBackdrop = event.target === dialog && !isInside(event, dialog);
+            if (onBackdrop || event.target.closest('[data-close]') || event.target.closest('nav a')) dialog.close();
+        });
+    });
+    $('.menu-toggle').addEventListener('click', () => $('#menu').showModal());
+    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) $('#menu').close(); });
+}
+
+function initNavSpy() {
+    const links = $$('.topnav a, .menu nav a');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => {
+                if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main > section').forEach((section) => observer.observe(section));
+}
+
+function initFilters() {
+    const chips = $$('.filters .filter');
+    const items = $$('.work [data-category]');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+        let shown = 0;
+        items.forEach((item) => {
+            item.hidden = filter !== 'all' && item.dataset.category !== filter;
+            if (!item.hidden) shown += 1;
+        });
+        document.dispatchEvent(new CustomEvent('work:filtered'));
+        $('#filterStatus').textContent = `${shown} ${shown === 1 ? 'project' : 'projects'} shown`;
+    }));
+}
+
+function initProjectDialog() {
+    const dialog = $('#projectDialog');
+    const list = (element, values) => element.replaceChildren(...values.map((value) => {
+        const item = document.createElement('li');
+        item.textContent = value;
+        return item;
+    }));
+    // A button appears only when the project has that URL
+    const link = (element, url) => {
+        element.hidden = !url;
+        if (url) element.href = url;
+    };
+
+    $$('[data-project]').forEach((button) => button.addEventListener('click', () => {
+        const project = PROJECTS[button.dataset.project];
+        if (!project) return;
+        $('#dialogCategory').textContent = project.category;
+        $('#dialogTitle').textContent = project.title;
+        $('#dialogMeta').textContent = project.status ?? `${project.date} \u00b7 ${project.duration}`;
+        $('#dialogDescription').textContent = project.description;
+        $('#dialogFeaturesTitle').textContent = project.status ? 'Planned features' : 'Key features';
+        const image = $('#dialogImage');
+        image.hidden = !project.image;
+        if (project.image) {
+            image.src = (root.dataset.theme === 'light' && project.imageLight) || project.image;
+            image.alt = `Screenshot of ${project.title}`;
+        }
+        const scheme = $('#dialogScheme');
+        const drawing = project.image ? null : $(`[data-scene="${button.dataset.project}"] .scheme`);
+        scheme.replaceChildren(...(drawing ? [drawing.cloneNode(true)] : []));
+        scheme.hidden = !drawing;
+        list($('#dialogTech'), project.technologies);
+        list($('#dialogFeatures'), project.features);
+        link($('#dialogLive'), project.live);
+        link($('#dialogCode'), project.code);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+    }));
+}
+
+function initLightbox() {
+    const dialog = $('#lightbox');
+    const target = $('img', dialog);
+    $$('[data-zoom]').forEach((button) => button.addEventListener('click', () => {
+        const source = $('img', button);
+        // A thumbnail can name a larger picture to open
+        target.src = button.dataset.full ?? (source.currentSrc || source.src);
+        target.alt = source.alt;
+        dialog.showModal();
+    }));
+}
+
+function initCopyEmail() {
+    const button = $('#copyEmail');
+    const label = $('span', button);
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.email);
+            label.textContent = 'Copied';
+        } catch {
+            label.textContent = 'Copy not available';
+        }
+        setTimeout(() => { label.textContent = 'Copy email'; }, 2500);
+    });
+}
+
+// Links shared before the sections were renamed
+const renamed = { '#portfolio': '#work', '#skills': '#tools', '#certifications': '#certificates' };
+if (renamed[location.hash]) location.replace(renamed[location.hash]);
+
+initTheme();
+initDialogs();
+initNavSpy();
+initFilters();
+initProjectDialog();
+initExplorer($('.explorer'));
+initTools(PROJECTS);
+initNetwork($('#lab'));
+initLightbox();
+initCopyEmail();
+$('#currentYear').textContent = new Date().getFullYear();
+initContactForm($('#contactForm'));
+initStarters($('#contactForm'));
+initNavigation(PROJECTS);
+initCursor();
+greetDevelopers(PROFILE.email);

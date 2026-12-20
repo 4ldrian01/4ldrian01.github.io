@@ -1,0 +1,13 @@
+@font-face { font-family: "Bricolage"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { color-scheme: dark light; --bg: #0f1113; --text: #ece9e2; --text-2: #a9adb3; --accent: #ff7d5f; --on-accent: #17100e; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f3f2ed; --text: #15171a; --text-2: #50555d; --accent: #ac3218; --on-accent: #fff; } }
+:root[data-theme="light"] { --bg: #f3f2ed; --text: #15171a; --text-2: #50555d; --accent: #ac3218; --on-accent: #fff; color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { padding: 2rem; max-width: 32rem; }
+p.code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; color: var(--accent); margin: 0 0 1rem; }
+h1 { font-family: "Bricolage", ui-sans-serif, system-ui, sans-serif; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 1rem; }
+p { color: var(--text-2); line-height: 1.6; margin: 0 0 1.75rem; }
+a { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; padding: .8rem 1.3rem; border-radius: 12px; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+pre.trace { margin: 0 0 1.25rem; padding: .9rem 1rem; overflow-x: auto; border: 1px dashed var(--text-2); border-radius: 12px; font: .8rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: var(--text-2); }

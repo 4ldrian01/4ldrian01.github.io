@@ -1,5 +1,14 @@
 {
+  "name": "4ldrian01.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
   "devDependencies": {
-    "javascript-obfuscator": "^5.0.1"
-  }
+    "esbuild": "^0.28.2",
+    "javascript-obfuscator": "^5.12.1"
+  },
+  "version": "3.0.0"
 }

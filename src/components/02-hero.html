@@ -1,0 +1,108 @@
+<dialog class="sheet brief" id="brief" aria-labelledby="briefTitle">
+    <div class="sheet-head">
+        <h2 id="briefTitle">The 30-second version</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <dl class="brief-facts" id="briefFacts">
+        <div><dt>Looking for</dt><dd>An internship in networking and systems; also open to freelance work</dd></div>
+        <div><dt>Now</dt><dd>{{year}} {{program}}, {{school}}</dd></div>
+        <div><dt>Strongest work</dt><dd>Campus network design with VLAN segmentation (coursework)</dd></div>
+        <div><dt>In progress</dt><dd>{{inProgress}}</dd></div>
+        <div><dt>Courses</dt><dd>{{courses}}</dd></div>
+        <div><dt>Contact</dt><dd>{{email}}, {{phone}}</dd></div>
+    </dl>
+    <button type="button" class="btn btn-primary" id="briefCopy"><i class="far fa-copy" aria-hidden="true"></i> <span>Copy this summary</span></button>
+</dialog>
+
+<section id="home" class="hero page" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+        <div class="who">
+            <button type="button" class="zoom who-photo" data-zoom data-full="assets/images/aldrian-main.webp" aria-haspopup="dialog">
+                <img src="assets/images/aldrian-avatar.webp" alt="Aldrian Muksan Sahid" width="240" height="240" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <p class="status"><span aria-hidden="true"></span>Available for internship and freelance work</p>
+        </div>
+        <h1 id="heroTitle">I work on networks, <em>systems</em> and websites.</h1>
+        <p class="hero-intro">I am a BS Information Technology student in Zamboanga City, looking for an internship in networking and systems.</p>
+        <div class="actions">
+            <a href="#work" class="btn btn-primary">View my work</a>
+            <a href="#contact" class="btn">Contact me</a>
+            <!--CV-->
+        </div>
+        <button type="button" class="brief-open" id="briefOpen" aria-haspopup="dialog" aria-controls="brief">In a hurry? Read the 30-second version</button>
+    </div>
+
+    <div class="lab" id="lab" role="group" aria-labelledby="labTitle">
+        <div class="lab-head">
+            <div class="lab-title">
+                <h2 id="labTitle">What are you looking for?</h2>
+                <p class="lab-count" id="labCount">0 of 6 checked</p>
+            </div>
+            <p>Pick a device to get the answer.</p>
+        </div>
+        <svg class="net" viewBox="0 0 520 440" role="group" aria-label="A small network: you, a router, a firewall, a switch and three devices">
+            <g class="net-links" aria-hidden="true">
+                <path data-link="you-r1" d="M260 62 V99"/>
+                <path data-link="r1-fw" d="M260 151 V184"/>
+                <path data-link="fw-sw1" d="M260 236 V269"/>
+                <path data-link="sw1-srv" d="M260 321 V348 H85 V369"/>
+                <path data-link="sw1-pc" d="M260 321 V369"/>
+                <path data-link="sw1-ap" d="M260 321 V348 H435 V369"/>
+            </g>
+            <g class="net-packets" aria-hidden="true"></g>
+            <g class="net-you" aria-hidden="true">
+                <rect x="195" y="18" width="130" height="44" rx="22"/>
+                <text x="260" y="41">You</text>
+            </g>
+            <g class="node is-hint" data-node="r1" role="button" tabindex="0" aria-pressed="false" aria-label="Router: can I hire you?">
+                <rect x="170" y="99" width="180" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(181 114) scale(.92)"><circle cx="12" cy="12" r="10"/><path d="M7 9.5h9l-3-3 M17 14.5H8l3 3"/></g>
+                <text class="node-ask" x="274" y="118">Hire me?</text>
+                <text class="node-id" x="274" y="138">R1 router</text>
+            </g>
+            <g class="node" data-node="fw" role="button" tabindex="0" aria-pressed="false" aria-label="Firewall: security work">
+                <rect x="170" y="184" width="180" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(181 199) scale(.92)"><path d="M3 4h18v16H3z M3 9.3h18 M3 14.6h18 M9 4v5.3 M15 9.3v5.3 M9 14.6V20"/></g>
+                <text class="node-ask" x="274" y="203">Security work</text>
+                <text class="node-id" x="274" y="223">FW firewall</text>
+            </g>
+            <g class="node" data-node="sw1" role="button" tabindex="0" aria-pressed="false" aria-label="Switch: networking work">
+                <rect x="170" y="269" width="180" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(181 284) scale(.92)"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4 M10 10v4 M14 10v4 M18 10v4"/></g>
+                <text class="node-ask" x="274" y="288">Networking</text>
+                <text class="node-id" x="274" y="308">SW1 switch</text>
+            </g>
+            <g class="node" data-node="srv" role="button" tabindex="0" aria-pressed="false" aria-label="Server: code and tools">
+                <rect x="10" y="369" width="150" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(19 384) scale(.92)"><rect x="4" y="3" width="16" height="8" rx="2"/><rect x="4" y="13" width="16" height="8" rx="2"/><path d="M8 7h.5 M8 17h.5"/></g>
+                <text class="node-ask" x="99" y="388">Code</text>
+                <text class="node-id" x="99" y="408">SRV server</text>
+            </g>
+            <g class="node" data-node="pc" role="button" tabindex="0" aria-pressed="false" aria-label="Workstation: about me">
+                <rect x="185" y="369" width="150" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(194 384) scale(.92)"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4 M8 20h8"/></g>
+                <text class="node-ask" x="274" y="388">About me</text>
+                <text class="node-id" x="274" y="408">PC desktop</text>
+            </g>
+            <g class="node" data-node="ap" role="button" tabindex="0" aria-pressed="false" aria-label="Access point: certificates">
+                <rect x="360" y="369" width="150" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(369 384) scale(.92)"><path d="M3 9a13 13 0 0 1 18 0 M6.5 13a8 8 0 0 1 11 0 M10 16.8a3 3 0 0 1 4 0 M12 20h.1"/></g>
+                <text class="node-ask" x="449" y="388">Certificates</text>
+                <text class="node-id" x="449" y="408">AP wireless</text>
+            </g>
+            <path class="net-drop" d="M250 243 l20 20 M270 243 l-20 20" aria-hidden="true"/>
+        </svg>
+        <div class="console">
+            <p class="sr-only" id="labRouteName" role="status"></p>
+            <ol class="hops" id="labHops" aria-label="Route taken"></ol>
+            <p class="console-answer" id="labAnswer" aria-live="polite">This is a small office network, and every device knows something about me. Start with the router.</p>
+            <ul class="tags" id="labTags"></ul>
+            <p class="console-done" id="labDone" hidden>You checked the whole network. <a href="#contact">Let's talk</a></p>
+            <div class="console-actions">
+                <a class="console-go" id="labGo" href="#work" hidden></a>
+                <button type="button" class="console-telnet" id="labTelnet">Try telnet</button>
+            </div>
+        </div>
+    </div>
+</section>

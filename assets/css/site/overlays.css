@@ -1,0 +1,71 @@
+/* Everything that sits on top: dialogs, menus, search, lightbox, toast */
+dialog { color: var(--text); }
+dialog::backdrop { background: rgb(6 7 9 / .68);  }
+html:has(dialog[open]) { overflow: hidden; }
+.sheet { width: 100%; max-width: 100%; max-height: 88dvh; margin: auto 0 0; padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--r-l) var(--r-l) 0 0; background: var(--surface); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+@media (min-width: 640px) { .sheet { width: min(100% - 2rem, 40rem); margin: auto; padding: 1.75rem; border-radius: var(--r-l); } }
+@media (prefers-reduced-motion: no-preference) { .sheet[open] { animation: sheet-in .28s ease-out; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(2rem); } }
+.menu nav { display: grid; }
+.menu nav a { display: flex; align-items: center; justify-content: space-between; padding: 1rem .25rem; border-top: 1px solid var(--line); font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+.menu nav a i { font-size: .875rem; color: var(--accent); }
+.project-dialog img { width: 100%; margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: var(--r-s); }
+.project-dialog h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.project-dialog .meta { margin: .5rem 0 1rem; }
+.project-dialog h3 { margin: 1.5rem 0 .75rem; font-size: 1rem; }
+.checks { display: grid; gap: .5rem; font-size: .9375rem; color: var(--text-2); }
+.checks li { position: relative; padding-left: 1.5rem; }
+.checks li::before { content: ""; position: absolute; left: .2rem; top: .4em; width: .35rem; height: .65rem; border: solid var(--accent); border-width: 0 2px 2px 0; rotate: 45deg; }
+.project-dialog .actions { margin-top: 1.75rem; }
+.project-dialog .actions:not(:has(a:not([hidden]))) { display: none; }
+.lightbox { max-width: 100%; max-height: 100%; padding: 0; overflow: visible; border: 0; background: transparent; }
+.lightbox img { max-width: min(94vw, 64rem); max-height: 82dvh; border-radius: var(--r-s); }
+.lightbox .icon-btn { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; }
+@media (min-width: 1080px) {
+    .command-toggle { border-color: var(--line); }
+    .command-toggle span { display: inline; }
+    .command-toggle kbd { display: inline; padding: 0 .35rem; border: 1px solid var(--line); border-radius: 4px; font: .6875rem/1.6 var(--mono); }
+}
+.commands { padding: 0; overflow: hidden; }
+.commands[open] { display: flex; flex-direction: column; }
+@media (min-width: 640px) { .commands { width: min(100% - 2rem, 34rem); margin-top: 12vh; } }
+/* Phones: keep the box at the top so the on-screen keyboard does not cover it */
+@media (max-width: 639px) { .commands { margin: 0 0 auto; border-radius: 0 0 var(--r-l) var(--r-l); } }
+.command-head { display: flex; align-items: center; gap: .75rem; padding: .5rem .5rem .5rem 1.1rem; border-bottom: 1px solid var(--line); }
+.command-head input { flex: 1; min-width: 0; min-height: 2.75rem; border: 0; background: transparent; outline: none; }
+.command-head:focus-within { box-shadow: inset 0 -2px 0 var(--accent); }
+#commandList { margin: 0; padding: .4rem; max-height: min(24rem, 55dvh); overflow-y: auto; list-style: none; }
+.command-group { padding: .6rem .7rem .2rem; font: .75rem var(--mono); color: var(--text-2); }
+.command { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .4rem .7rem; border-radius: var(--r-s); cursor: pointer; }
+.command i { width: 1.1rem; color: var(--text-2); text-align: center; }
+.command[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.command[aria-selected="true"] i { color: var(--bg); }
+.toast { position: fixed; width: max-content; max-width: min(92vw, 30rem); left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 40; translate: -50% 0; margin: 0; padding: .6rem 1.1rem; border-radius: var(--r-m); background: var(--text); color: var(--bg); font-weight: 600; text-align: center; }
+.toast:empty { display: none; }
+.dialog-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.pager { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.sheet-head .pager + .icon-btn { margin-left: -.5rem; }
+.project-dialog .pager .meta { margin: 0; }
+.lightbox-caption { width: fit-content; max-width: min(94vw, 40rem); margin: .6rem auto 0; padding: .35rem .9rem; border-radius: var(--r-m); background: var(--surface); font-size: .9375rem; text-align: center; }
+.lightbox-caption:empty { display: none; }
+.lightbox-step { position: fixed; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); }
+.lightbox-step.prev { left: .75rem; }
+.lightbox-step.next { right: .75rem; }
+.lightbox img { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 639px) { .lightbox-step { top: auto; bottom: max(1rem, env(safe-area-inset-bottom)); } }
+.menu nav a[aria-current] { color: var(--accent); }
+.pager .meta { white-space: nowrap; }
+.brief h2 { font-size: 1.5rem; }
+.brief-facts { margin: 0 0 1.5rem; }
+.brief-facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .7rem; border-top: 1px solid var(--line); }
+.brief-facts dt { font: .8125rem/1.9 var(--mono); color: var(--text-2); }
+.quick-contact { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 15; box-shadow: 0 6px 20px rgb(0 0 0 / .3); }
+@media (min-width: 900px) { .quick-contact { display: none; } }
+/* Cursor ring: follows in cursor.js; size and colour ease here */
+.cursor-ring { position: fixed; left: -1rem; top: -1rem; z-index: 90; width: 2rem; height: 2rem; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .2s, scale .22s cubic-bezier(.3, 1.6, .5, 1), background-color .2s; }
+.cursor-ring.is-on { opacity: .75; }
+.cursor-ring.is-over { scale: 1.6; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.cursor-ring.is-down { scale: .8; }
+.cursor-ring.is-text { opacity: 0; }
+@media (forced-colors: active), print { .cursor-ring { display: none; } }

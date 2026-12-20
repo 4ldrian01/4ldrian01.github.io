@@ -1,25 +1,16 @@
 {
-    "name": "Aldrian Muksan Sahid Portfolio",
-    "short_name": "Aldrian Portfolio",
-    "description": "Portfolio of Aldrian Muksan Sahid - IT Student & Aspiring Network Engineer, Developer, System Administrator",
+    "name": "Aldrian Sahid",
+    "short_name": "Aldrian Sahid",
+    "description": "Portfolio of Aldrian Muksan Sahid, IT student in networking, systems and web development.",
+    "id": "/",
     "start_url": "/",
+    "scope": "/",
     "display": "standalone",
-    "background_color": "#181a1f",
-    "theme_color": "#ff3333",
-    "orientation": "portrait-primary",
+    "background_color": "#0f1113",
+    "theme_color": "#0f1113",
     "icons": [
-        {
-            "src": "images/letter-a.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "any maskable"
-        },
-        {
-            "src": "images/letter-a.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "any maskable"
-        }
+        { "src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
     ],
     "categories": ["portfolio", "personal", "technology"],
     "lang": "en",

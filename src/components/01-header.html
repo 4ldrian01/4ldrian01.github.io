@@ -1,0 +1,42 @@
+<header class="topbar">
+    <div class="topbar-inner page">
+        <a href="#home" class="logo">Aldrian Sahid</a>
+        <nav class="topnav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#tools">Tools</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="topbar-actions">
+            <button type="button" class="command-toggle" aria-label="Search the site" aria-haspopup="dialog" aria-controls="commands" aria-keyshortcuts="Control+K Meta+K"><i class="fas fa-search" aria-hidden="true"></i><span>Search</span><kbd>Ctrl K</kbd></button>
+            <button type="button" class="icon-btn theme-toggle" aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        </div>
+    </div>
+</header>
+
+<dialog class="sheet commands" id="commands" aria-label="Search the site">
+    <div class="command-head">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="commandInput" type="text" role="combobox" aria-expanded="true" aria-controls="commandList" aria-label="Search pages, projects and actions" placeholder="Search pages, projects, actions…" autocomplete="off" spellcheck="false" maxlength="60" autofocus>
+        <button type="button" class="icon-btn" data-close aria-label="Close search"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <ul id="commandList" role="listbox" aria-label="Results"></ul>
+    <p class="sr-only" id="commandCount" aria-live="polite"></p>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+
+<dialog class="sheet menu" id="menu" aria-label="Menu">
+    <div class="sheet-head">
+        <p class="label">Menu</p>
+        <button type="button" class="icon-btn" data-close aria-label="Close menu" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <nav aria-label="Mobile">
+            <a href="#work">Work</a>
+            <a href="#tools">Tools</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+    </nav>
+</dialog>

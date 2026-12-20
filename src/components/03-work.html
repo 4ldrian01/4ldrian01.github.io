@@ -1,0 +1,43 @@
+<section id="work" class="section section-wide page" aria-labelledby="workTitle">
+    <header class="section-head">
+        <h2 id="workTitle">Work</h2>
+        <p>Coursework and lab projects. Point at one to preview it, select it for the details.</p>
+    </header>
+    <div class="section-body">
+    <div class="filters" role="group" aria-label="Filter projects by category">
+        <!--FILTERS-->
+    </div>
+    <p class="sr-only" id="filterStatus" role="status"></p>
+    <div class="work">
+        <!--PROJECTS-->
+    </div>
+    </div>
+</section>
+
+<dialog class="sheet project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <div class="sheet-head">
+        <p class="label" id="dialogCategory"></p>
+        <div class="pager">
+            <button type="button" class="icon-btn" id="projectPrev" aria-label="Previous project"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <p class="meta" id="projectPosition"></p>
+            <button type="button" class="icon-btn" id="projectNext" aria-label="Next project"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <img id="dialogImage" alt="" hidden>
+    <div id="dialogScheme" class="dialog-scheme" hidden></div>
+    <h2 id="dialogTitle"></h2>
+    <p class="meta" id="dialogMeta"></p>
+    <p id="dialogDescription"></p>
+    <h3>Technologies</h3>
+    <ul class="tags" id="dialogTech"></ul>
+    <h3 id="dialogFeaturesTitle">Key features</h3>
+    <ul class="checks" id="dialogFeatures"></ul>
+    <div class="dialog-foot">
+        <button type="button" class="btn" id="projectShare"><i class="fas fa-link" aria-hidden="true"></i> <span>Copy link</span></button>
+    </div>
+    <div class="actions">
+        <a class="btn btn-primary" id="dialogLive" target="_blank" rel="noopener noreferrer">Live demo</a>
+        <a class="btn" id="dialogCode" target="_blank" rel="noopener noreferrer">Source code</a>
+    </div>
+</dialog>

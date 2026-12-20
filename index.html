@@ -1,184 +1,76 @@
 <!DOCTYPE html>
-<!--
-    ============================================================================
-    ALDRIAN MUKSAN SAHID - PERSONAL PORTFOLIO
-    ============================================================================
-    
-    A comprehensive responsive personal portfolio showcasing skills, projects,
-    and certifications for an IT student specializing in Web Development,
-    Networking, and Cybersecurity.
-    
-    Last Modified: January 22, 2026
-    Changes: Added History API integration for mobile/tablet back button 
-             navigation on all modals (Certificate, Project, Profile, Hero).
-    
-    ============================================================================
--->
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Security Headers (Non-CSP only - CSP should be set via HTTP headers) -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-    
-    <!-- Primary Meta Tags -->
-    <title>Aldrian. - Portfolio</title>
-    <meta name="title" content="Aldrian Muksan Sahid | IT Student & Aspiring Network Engineer Portfolio">
-    <meta name="description" content="Portfolio of Aldrian Muksan Sahid - 3rd year BS IT student at Western Mindanao State University. Passionate about web development, IT networking, cybersecurity, and innovative solutions. View projects, skills, and certifications.">
-    <meta name="keywords" content="Aldrian Sahid, Web Developer, IT Networking, Cybersecurity, IT Student, WMSU, Network Engineer, Portfolio, System Administrator, Programming, Zamboanga">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vo0AJ+WyR7Nv4KXpbDIzsqYdxF4DIHV/kh5dOHihk3A='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; manifest-src 'self'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+    <meta name="color-scheme" content="dark light">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>Aldrian Sahid | IT student in networking, systems and web development</title>
+    <meta name="description" content="Portfolio of Aldrian Muksan Sahid, a BS Information Technology student at Western Mindanao State University in Zamboanga City, focused on networking, system administration, cybersecurity and web development.">
     <meta name="author" content="Aldrian Muksan Sahid">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#000000">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
     <link rel="canonical" href="https://4ldrian01.github.io/">
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://4ldrian01.github.io/">
-    <meta property="og:title" content="Aldrian Muksan Sahid | IT Student & Aspiring Network Engineer Portfolio">
-    <meta property="og:description" content="Portfolio of Aldrian Muksan Sahid - 3rd year BS IT student. Passionate about web development, IT networking, cybersecurity, and innovative solutions.">
-    <meta property="og:image" content="https://4ldrian01.github.io/images/ALDRIAN-MAIN-IMG.png">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:site_name" content="Aldrian Sahid Portfolio">
-    
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://4ldrian01.github.io/">
-    <meta name="twitter:title" content="Aldrian Muksan Sahid | IT Student & Aspiring Network Engineer Portfolio">
-    <meta name="twitter:description" content="Portfolio of Aldrian Muksan Sahid - 3rd year BS IT student. View projects, skills, and certifications.">
-    <meta name="twitter:image" content="https://4ldrian01.github.io/images/ALDRIAN-MAIN-IMG.png">
+    <meta property="og:title" content="Aldrian Sahid | IT student in networking, systems and web development">
+    <meta property="og:description" content="Projects, skills and certifications of a BS IT student at Western Mindanao State University.">
+    <meta property="og:image" content="https://4ldrian01.github.io/assets/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aldrian Muksan Sahid, IT student portfolio">
+    <meta property="og:locale" content="en_PH">
+    <meta property="og:site_name" content="Aldrian Sahid">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="images/letter-a.png">
-    <link rel="apple-touch-icon" href="images/letter-a.png">
-    
-    <!-- PWA Manifest -->
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aldrian Sahid | IT student in networking, systems and web development">
+    <meta name="twitter:description" content="Projects, skills and certifications of a BS IT student at Western Mindanao State University.">
+    <meta name="twitter:image" content="https://4ldrian01.github.io/assets/images/og-card.jpg">
+
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png">
     <link rel="manifest" href="manifest.json">
 
-    <!-- Preload critical assets -->
-    <link rel="preload" href="ASSETS/css/main.css?v=1.1" as="style">
-    <link rel="preload" href="images/ALDRIAN-MAIN-IMG.png" as="image">
-    <link rel="preload" href="ASSETS/js/main.js" as="script">
+    <!-- Fonts and icons are self-hosted: no third-party requests -->
+    <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
 
-    <!-- Fonts - Using display=swap for better performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+    <!-- Site CSS: one minified file built from assets/css/main.css -->
+    <link rel="stylesheet" href="dist/app.min.css?v=217abc77">
 
-    <!-- Font Awesome - Load synchronously for mobile compatibility -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-
-    <!-- Main Stylesheet (Modular CSS) -->
-    <link rel="stylesheet" href="ASSETS/css/main.css?v=1.1">
-
-    <!-- Theme initialization - MUST run before body renders to prevent flash -->
+    <!-- Theme must be applied before first paint to avoid a flash -->
     <script>
-        (function() {
-            try {
-                // Get saved theme immediately
-                var savedTheme = localStorage.getItem('theme');
-                var prefersMobileLayout = window.matchMedia('(max-width: 1023px)').matches;
-                var defaultTheme = prefersMobileLayout ? 'light' : 'dark';
-                var theme = savedTheme || defaultTheme;
-                
-                // Apply theme to html element immediately (blocks rendering until applied)
-                var root = document.documentElement;
-                root.setAttribute('data-theme', theme);
-                
-                // Set body background immediately to prevent white flash
-                root.style.backgroundColor = theme === 'light' ? '#F0EEE9' : '#181a1f';
-                root.style.color = theme === 'light' ? '#2a2f3a' : '#e9edf2';
-                
-                // Store theme state for ThemeManager sync
-                window.__INITIAL_THEME__ = theme;
-            } catch (e) {
-                // Fallback: default to dark on desktop, light on mobile
-                var fallbackMobile = window.matchMedia('(max-width: 1023px)').matches;
-                var fallbackTheme = fallbackMobile ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', fallbackTheme);
-                document.documentElement.style.backgroundColor = fallbackTheme === 'light' ? '#F0EEE9' : '#181a1f';
-                document.documentElement.style.color = fallbackTheme === 'light' ? '#2a2f3a' : '#e9edf2';
-                window.__INITIAL_THEME__ = fallbackTheme;
-            }
-        })();
-    </script>
-</head>
-
-<body>
-
-    <div id="app-root" aria-live="polite"></div>
-
-    <script>
-        (async function loadApp() {
-            const root = document.getElementById('app-root');
-            const componentPaths = [
-                'docs/html-components/00-shell-start.html',
-                'docs/html-components/01-header.html',
-                'docs/html-components/03-hero.html',
-                'docs/html-components/02-stats.html',
-                'docs/html-components/05-about.html',
-                'docs/html-components/06-skills.html',
-                'docs/html-components/07-portfolio.html',
-                'docs/html-components/08-certifications.html',
-                'docs/html-components/09-contact.html',
-                'docs/html-components/10-footer.html'
-            ];
-
-            try {
-                for (const path of componentPaths) {
-                    const response = await fetch(path, { cache: 'no-cache' });
-                    if (!response.ok) {
-                        throw new Error(`${path} → ${response.status} ${response.statusText}`);
-                    }
-                    const html = await response.text();
-                    root.insertAdjacentHTML('beforeend', html);
-                }
-            } catch (err) {
-                console.error('Content load error:', err);
-                root.innerHTML = '<p style="color:red;text-align:center;margin:2rem 0;">Failed to load content.</p>';
-                return;
-            }
-
-            try {
-                await import('./ASSETS/js/main.js');
-            } catch (err) {
-                console.error('App load error:', err);
-            }
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
 
-    <!-- JSON-LD Structured Data for SEO -->
+    <!-- JS: one minified ES module, deferred by default -->
+    <script type="module" src="dist/app.min.js?v=cb6f6ddf"></script>
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Aldrian Muksan Sahid",
         "url": "https://4ldrian01.github.io/",
-        "image": "https://4ldrian01.github.io/images/ALDRIAN-MAIN-IMG.png",
-        "jobTitle": "IT Student & Aspiring Network Engineer",
-        "worksFor": {
-            "@type": "EducationalOrganization",
-            "name": "Western Mindanao State University"
-        },
-        "alumniOf": {
-            "@type": "EducationalOrganization",
-            "name": "Western Mindanao State University"
-        },
+        "image": "https://4ldrian01.github.io/assets/images/og-card.jpg",
+        "jobTitle": "IT Student",
+        "alumniOf": { "@type": "EducationalOrganization", "name": "Western Mindanao State University" },
         "knowsAbout": ["Web Development", "IT Networking", "Cybersecurity", "System Administration", "Programming"],
-        "email": "aldriansahid30@gmail.com",
-        "telephone": "+639558001142",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Zamboanga City",
-            "addressCountry": "Philippines",
-            "postalCode": "7000"
-        },
+        "address": { "@type": "PostalAddress", "addressLocality": "Zamboanga City", "addressCountry": "PH", "postalCode": "7000" },
         "sameAs": [
             "https://www.linkedin.com/in/aldrian-sahid",
             "https://github.com/4ldrian01",
@@ -187,4 +79,523 @@
         ]
     }
     </script>
+</head>
 
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar">
+    <div class="topbar-inner page">
+        <a href="#home" class="logo">Aldrian Sahid</a>
+        <nav class="topnav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#tools">Tools</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="topbar-actions">
+            <button type="button" class="command-toggle" aria-label="Search the site" aria-haspopup="dialog" aria-controls="commands" aria-keyshortcuts="Control+K Meta+K"><i class="fas fa-search" aria-hidden="true"></i><span>Search</span><kbd>Ctrl K</kbd></button>
+            <button type="button" class="icon-btn theme-toggle" aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        </div>
+    </div>
+</header>
+
+<dialog class="sheet commands" id="commands" aria-label="Search the site">
+    <div class="command-head">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="commandInput" type="text" role="combobox" aria-expanded="true" aria-controls="commandList" aria-label="Search pages, projects and actions" placeholder="Search pages, projects, actions…" autocomplete="off" spellcheck="false" maxlength="60" autofocus>
+        <button type="button" class="icon-btn" data-close aria-label="Close search"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <ul id="commandList" role="listbox" aria-label="Results"></ul>
+    <p class="sr-only" id="commandCount" aria-live="polite"></p>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+
+<dialog class="sheet menu" id="menu" aria-label="Menu">
+    <div class="sheet-head">
+        <p class="label">Menu</p>
+        <button type="button" class="icon-btn" data-close aria-label="Close menu" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <nav aria-label="Mobile">
+            <a href="#work">Work</a>
+            <a href="#tools">Tools</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+    </nav>
+</dialog>
+<main id="main">
+<dialog class="sheet brief" id="brief" aria-labelledby="briefTitle">
+    <div class="sheet-head">
+        <h2 id="briefTitle">The 30-second version</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <dl class="brief-facts" id="briefFacts">
+        <div><dt>Looking for</dt><dd>An internship in networking and systems; also open to freelance work</dd></div>
+        <div><dt>Now</dt><dd>4th year BS Information Technology, Western Mindanao State University</dd></div>
+        <div><dt>Strongest work</dt><dd>Campus network design with VLAN segmentation (coursework)</dd></div>
+        <div><dt>In progress</dt><dd>Network Security Analysis Tool, Penetration Testing Framework</dd></div>
+        <div><dt>Courses</dt><dd>IoT, Machine learning and AI, Networking</dd></div>
+        <div><dt>Contact</dt><dd>aldriansahid30@gmail.com, +63 955 800 1142</dd></div>
+    </dl>
+    <button type="button" class="btn btn-primary" id="briefCopy"><i class="far fa-copy" aria-hidden="true"></i> <span>Copy this summary</span></button>
+</dialog>
+
+<section id="home" class="hero page" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+        <div class="who">
+            <button type="button" class="zoom who-photo" data-zoom data-full="assets/images/aldrian-main.webp" aria-haspopup="dialog">
+                <img src="assets/images/aldrian-avatar.webp" alt="Aldrian Muksan Sahid" width="240" height="240" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <p class="status"><span aria-hidden="true"></span>Available for internship and freelance work</p>
+        </div>
+        <h1 id="heroTitle">I work on networks, <em>systems</em> and websites.</h1>
+        <p class="hero-intro">I am a BS Information Technology student in Zamboanga City, looking for an internship in networking and systems.</p>
+        <div class="actions">
+            <a href="#work" class="btn btn-primary">View my work</a>
+            <a href="#contact" class="btn">Contact me</a>
+            
+        </div>
+        <button type="button" class="brief-open" id="briefOpen" aria-haspopup="dialog" aria-controls="brief">In a hurry? Read the 30-second version</button>
+    </div>
+
+    <div class="lab" id="lab" role="group" aria-labelledby="labTitle">
+        <div class="lab-head">
+            <div class="lab-title">
+                <h2 id="labTitle">What are you looking for?</h2>
+                <p class="lab-count" id="labCount">0 of 6 checked</p>
+            </div>
+            <p>Pick a device to get the answer.</p>
+        </div>
+        <svg class="net" viewBox="0 0 520 440" role="group" aria-label="A small network: you, a router, a firewall, a switch and three devices">
+            <g class="net-links" aria-hidden="true">
+                <path data-link="you-r1" d="M260 62 V99"/>
+                <path data-link="r1-fw" d="M260 151 V184"/>
+                <path data-link="fw-sw1" d="M260 236 V269"/>
+                <path data-link="sw1-srv" d="M260 321 V348 H85 V369"/>
+                <path data-link="sw1-pc" d="M260 321 V369"/>
+                <path data-link="sw1-ap" d="M260 321 V348 H435 V369"/>
+            </g>
+            <g class="net-packets" aria-hidden="true"></g>
+            <g class="net-you" aria-hidden="true">
+                <rect x="195" y="18" width="130" height="44" rx="22"/>
+                <text x="260" y="41">You</text>
+            </g>
+            <g class="node is-hint" data-node="r1" role="button" tabindex="0" aria-pressed="false" aria-label="Router: can I hire you?">
+                <rect x="170" y="99" width="180" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(181 114) scale(.92)"><circle cx="12" cy="12" r="10"/><path d="M7 9.5h9l-3-3 M17 14.5H8l3 3"/></g>
+                <text class="node-ask" x="274" y="118">Hire me?</text>
+                <text class="node-id" x="274" y="138">R1 router</text>
+            </g>
+            <g class="node" data-node="fw" role="button" tabindex="0" aria-pressed="false" aria-label="Firewall: security work">
+                <rect x="170" y="184" width="180" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(181 199) scale(.92)"><path d="M3 4h18v16H3z M3 9.3h18 M3 14.6h18 M9 4v5.3 M15 9.3v5.3 M9 14.6V20"/></g>
+                <text class="node-ask" x="274" y="203">Security work</text>
+                <text class="node-id" x="274" y="223">FW firewall</text>
+            </g>
+            <g class="node" data-node="sw1" role="button" tabindex="0" aria-pressed="false" aria-label="Switch: networking work">
+                <rect x="170" y="269" width="180" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(181 284) scale(.92)"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4 M10 10v4 M14 10v4 M18 10v4"/></g>
+                <text class="node-ask" x="274" y="288">Networking</text>
+                <text class="node-id" x="274" y="308">SW1 switch</text>
+            </g>
+            <g class="node" data-node="srv" role="button" tabindex="0" aria-pressed="false" aria-label="Server: code and tools">
+                <rect x="10" y="369" width="150" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(19 384) scale(.92)"><rect x="4" y="3" width="16" height="8" rx="2"/><rect x="4" y="13" width="16" height="8" rx="2"/><path d="M8 7h.5 M8 17h.5"/></g>
+                <text class="node-ask" x="99" y="388">Code</text>
+                <text class="node-id" x="99" y="408">SRV server</text>
+            </g>
+            <g class="node" data-node="pc" role="button" tabindex="0" aria-pressed="false" aria-label="Workstation: about me">
+                <rect x="185" y="369" width="150" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(194 384) scale(.92)"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4 M8 20h8"/></g>
+                <text class="node-ask" x="274" y="388">About me</text>
+                <text class="node-id" x="274" y="408">PC desktop</text>
+            </g>
+            <g class="node" data-node="ap" role="button" tabindex="0" aria-pressed="false" aria-label="Access point: certificates">
+                <rect x="360" y="369" width="150" height="52" rx="10"/>
+                <g class="node-icon" transform="translate(369 384) scale(.92)"><path d="M3 9a13 13 0 0 1 18 0 M6.5 13a8 8 0 0 1 11 0 M10 16.8a3 3 0 0 1 4 0 M12 20h.1"/></g>
+                <text class="node-ask" x="449" y="388">Certificates</text>
+                <text class="node-id" x="449" y="408">AP wireless</text>
+            </g>
+            <path class="net-drop" d="M250 243 l20 20 M270 243 l-20 20" aria-hidden="true"/>
+        </svg>
+        <div class="console">
+            <p class="sr-only" id="labRouteName" role="status"></p>
+            <ol class="hops" id="labHops" aria-label="Route taken"></ol>
+            <p class="console-answer" id="labAnswer" aria-live="polite">This is a small office network, and every device knows something about me. Start with the router.</p>
+            <ul class="tags" id="labTags"></ul>
+            <p class="console-done" id="labDone" hidden>You checked the whole network. <a href="#contact">Let's talk</a></p>
+            <div class="console-actions">
+                <a class="console-go" id="labGo" href="#work" hidden></a>
+                <button type="button" class="console-telnet" id="labTelnet">Try telnet</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="work" class="section section-wide page" aria-labelledby="workTitle">
+    <header class="section-head">
+        <h2 id="workTitle">Work</h2>
+        <p>Coursework and lab projects. Point at one to preview it, select it for the details.</p>
+    </header>
+    <div class="section-body">
+    <div class="filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span>8</span></button>
+        <button type="button" class="filter" data-filter="infra" aria-pressed="false">Networks and security <span>3</span></button>
+        <button type="button" class="filter" data-filter="web" aria-pressed="false">Web <span>3</span></button>
+        <button type="button" class="filter" data-filter="code" aria-pressed="false">Python and C++ <span>2</span></button>
+    </div>
+    <p class="sr-only" id="filterStatus" role="status"></p>
+    <div class="work">
+        <div class="explorer">
+        <ul class="index">
+            <li data-category="infra" class="is-active">
+                <button class="row" type="button" data-project="campus-network" aria-haspopup="dialog" data-preview="campus-network">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect class="hot" x="122" y="16" width="76" height="30" rx="6"/><text x="160" y="35">CORE</text><path d="M160 46 V72 H56 V98"/><path class="flow" d="M160 46 V72 H56 V98"/><rect class="zone" x="12" y="98" width="88" height="84" rx="6"/><text x="56" y="116">VLAN 10</text><rect x="23" y="134" width="18" height="14" rx="3"/><path d="M32 148 V162"/><rect x="47" y="134" width="18" height="14" rx="3"/><path d="M56 148 V162"/><rect x="71" y="134" width="18" height="14" rx="3"/><path d="M80 148 V162"/><path d="M160 46 V72 H160 V98"/><path class="flow" d="M160 46 V72 H160 V98"/><rect class="zone" x="116" y="98" width="88" height="84" rx="6"/><text x="160" y="116">VLAN 20</text><rect x="127" y="134" width="18" height="14" rx="3"/><path d="M136 148 V162"/><rect x="151" y="134" width="18" height="14" rx="3"/><path d="M160 148 V162"/><rect x="175" y="134" width="18" height="14" rx="3"/><path d="M184 148 V162"/><path d="M160 46 V72 H264 V98"/><path class="flow" d="M160 46 V72 H264 V98"/><rect class="zone" x="220" y="98" width="88" height="84" rx="6"/><text x="264" y="116">VLAN 30</text><rect x="231" y="134" width="18" height="14" rx="3"/><path d="M240 148 V162"/><rect x="255" y="134" width="18" height="14" rx="3"/><path d="M264 148 V162"/><rect x="279" y="134" width="18" height="14" rx="3"/><path d="M288 148 V162"/></svg></span>
+                    <span class="row-main"><span class="row-title">Campus Network Design</span><span class="row-summary">A campus-wide network design with VLAN segmentation and security controls.</span></span>
+                    <span class="row-meta"><span>Networking</span><span class="">2025</span></span>
+                </button>
+            </li>
+            <li data-category="web">
+                <button class="row" type="button" data-project="personal-portfolio" aria-haspopup="dialog" data-preview="personal-portfolio">
+                    <span class="row-art"><img class="only-dark" src="assets/images/portfolio-preview.webp" alt="Screenshot of Personal Portfolio Website" width="1280" height="800" loading="lazy" decoding="async"><img class="only-light" src="assets/images/portfolio-preview-light.webp" alt="Screenshot of Personal Portfolio Website" width="1280" height="800" loading="lazy" decoding="async"></span>
+                    <span class="row-main"><span class="row-title">Personal Portfolio Website</span><span class="row-summary">This site: a responsive portfolio with light and dark themes, built without a framework.</span></span>
+                    <span class="row-meta"><span>Web development</span><span class="">2025</span></span>
+                </button>
+            </li>
+            <li data-category="infra">
+                <button class="row" type="button" data-project="network-security-analysis" aria-haspopup="dialog" data-preview="network-security-analysis">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path class="faint" d="M20 36 H300"/><g class="stream s0"><rect x="24" y="28" width="34" height="16" rx="4"/><rect x="100" y="28" width="42" height="16" rx="4"/><rect x="176" y="28" width="50" height="16" rx="4"/><rect x="252" y="28" width="34" height="16" rx="4"/></g><path class="faint" d="M20 70 H300"/><g class="stream s1"><rect x="24" y="62" width="42" height="16" rx="4"/><rect x="100" y="62" width="50" height="16" rx="4"/><rect x="176" y="62" width="34" height="16" rx="4"/><rect x="252" y="62" width="42" height="16" rx="4"/></g><path class="faint" d="M20 104 H300"/><g class="stream s2"><rect x="24" y="96" width="50" height="16" rx="4"/><rect class="alert" x="100" y="96" width="34" height="16" rx="4"/><rect x="176" y="96" width="42" height="16" rx="4"/><rect x="252" y="96" width="50" height="16" rx="4"/></g><path class="faint" d="M20 138 H300"/><g class="stream s3"><rect x="24" y="130" width="34" height="16" rx="4"/><rect x="100" y="130" width="42" height="16" rx="4"/><rect x="176" y="130" width="50" height="16" rx="4"/><rect x="252" y="130" width="34" height="16" rx="4"/></g><path class="faint" d="M20 172 H300"/><g class="stream s4"><rect x="24" y="164" width="42" height="16" rx="4"/><rect x="100" y="164" width="50" height="16" rx="4"/><rect x="176" y="164" width="34" height="16" rx="4"/><rect x="252" y="164" width="42" height="16" rx="4"/></g><path class="scan" d="M160 12 V188"/></svg></span>
+                    <span class="row-main"><span class="row-title">Network Security Analysis Tool</span><span class="row-summary">Network monitoring and vulnerability detection with packet analysis.</span></span>
+                    <span class="row-meta"><span>Cybersecurity</span><span class="row-status">In progress</span></span>
+                </button>
+            </li>
+            <li data-category="infra">
+                <button class="row" type="button" data-project="penetration-testing-framework" aria-haspopup="dialog" data-preview="penetration-testing-framework">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect x="20" y="24" width="280" height="152" rx="6"/><path d="M20 50 H300"/><text class="start" x="34" y="41">target: test web app</text><rect x="36" y="66" width="14" height="14" rx="3"/><path class="tick t0" d="M39 73 l3 3 l6 -7"/><text class="start" x="62" y="78">SQL injection</text><path class="faint" d="M222 73 H282"/><path class="load t0" d="M222 73 H282"/><rect x="36" y="94" width="14" height="14" rx="3"/><path class="tick t1" d="M39 101 l3 3 l6 -7"/><text class="start" x="62" y="106">Cross-site scripting</text><path class="faint" d="M222 101 H282"/><path class="load t1" d="M222 101 H282"/><rect x="36" y="122" width="14" height="14" rx="3"/><path class="tick t2" d="M39 129 l3 3 l6 -7"/><text class="start" x="62" y="134">Authentication</text><path class="faint" d="M222 129 H282"/><path class="load t2" d="M222 129 H282"/><rect x="36" y="150" width="14" height="14" rx="3"/><path class="tick t3" d="M39 157 l3 3 l6 -7"/><text class="start" x="62" y="162">Report</text><path class="faint" d="M222 157 H282"/><path class="load t3" d="M222 157 H282"/></svg></span>
+                    <span class="row-main"><span class="row-title">Penetration Testing Framework</span><span class="row-summary">Automated security assessment for web applications.</span></span>
+                    <span class="row-meta"><span>Cybersecurity</span><span class="row-status">In progress</span></span>
+                </button>
+            </li>
+            <li data-category="web">
+                <button class="row" type="button" data-project="student-management" aria-haspopup="dialog" data-preview="student-management">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect x="20" y="20" width="280" height="160" rx="6"/><path d="M20 48 H300"/><text class="start" x="34" y="39">student</text><text class="start" x="186" y="39">grade</text><circle cx="42" cy="70" r="8"/><path d="M60 70 h70"/><rect class="faint" x="186" y="64" width="96" height="12" rx="4"/><rect class="bar t0" x="186" y="64" width="78" height="12" rx="4"/><circle cx="42" cy="98" r="8"/><path d="M60 98 h88"/><rect class="faint" x="186" y="92" width="96" height="12" rx="4"/><rect class="bar t1" x="186" y="92" width="88" height="12" rx="4"/><circle cx="42" cy="126" r="8"/><path d="M60 126 h106"/><rect class="faint" x="186" y="120" width="96" height="12" rx="4"/><rect class="bar t2" x="186" y="120" width="62" height="12" rx="4"/><circle cx="42" cy="154" r="8"/><path d="M60 154 h70"/><rect class="faint" x="186" y="148" width="96" height="12" rx="4"/><rect class="bar t3" x="186" y="148" width="92" height="12" rx="4"/></svg></span>
+                    <span class="row-main"><span class="row-title">Student Management System</span><span class="row-summary">Student records and grades, managed from an admin dashboard.</span></span>
+                    <span class="row-meta"><span>Web development</span><span class="">2025</span></span>
+                </button>
+            </li>
+            <li data-category="code">
+                <button class="row" type="button" data-project="file-automation" aria-haspopup="dialog" data-preview="file-automation">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><g class="drop d0"><path d="M50 22 h24 l10 10 v32 h-34 z"/><text x="67" y="54">.py</text></g><path d="M34 124 h24 l8 8 h36 v46 h-68 z"/><text x="68" y="162">code</text><g class="drop d1"><path d="M146 22 h24 l10 10 v32 h-34 z"/><text x="163" y="54">.jpg</text></g><path d="M130 124 h24 l8 8 h36 v46 h-68 z"/><text x="164" y="162">photos</text><g class="drop d2"><path d="M242 22 h24 l10 10 v32 h-34 z"/><text x="259" y="54">.pdf</text></g><path d="M226 124 h24 l8 8 h36 v46 h-68 z"/><text x="260" y="162">docs</text></svg></span>
+                    <span class="row-main"><span class="row-title">File Management Automation</span><span class="row-summary">A desktop tool that sorts, renames and organises files automatically.</span></span>
+                    <span class="row-meta"><span>Python</span><span class="">2025</span></span>
+                </button>
+            </li>
+            <li data-category="code">
+                <button class="row" type="button" data-project="library-system" aria-haspopup="dialog" data-preview="library-system">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path d="M24 96 H296 M24 180 H296"/><rect x="32" y="50" width="17" height="46" rx="2"/><rect x="55" y="38" width="17" height="58" rx="2"/><rect x="78" y="26" width="17" height="70" rx="2"/><rect x="101" y="44" width="17" height="52" rx="2"/><rect x="124" y="32" width="17" height="64" rx="2"/><rect x="147" y="50" width="17" height="46" rx="2"/><rect class="hot borrow" x="170" y="38" width="17" height="58" rx="2"/><rect x="193" y="26" width="17" height="70" rx="2"/><rect x="216" y="44" width="17" height="52" rx="2"/><rect x="239" y="32" width="17" height="64" rx="2"/><rect x="262" y="50" width="17" height="46" rx="2"/><rect x="32" y="134" width="17" height="46" rx="2"/><rect x="55" y="122" width="17" height="58" rx="2"/><rect x="78" y="110" width="17" height="70" rx="2"/><rect x="101" y="128" width="17" height="52" rx="2"/><rect x="124" y="116" width="17" height="64" rx="2"/><rect x="147" y="134" width="17" height="46" rx="2"/><rect x="170" y="122" width="17" height="58" rx="2"/><rect x="193" y="110" width="17" height="70" rx="2"/><rect x="216" y="128" width="17" height="52" rx="2"/><rect x="239" y="116" width="17" height="64" rx="2"/><rect x="262" y="134" width="17" height="46" rx="2"/></svg></span>
+                    <span class="row-main"><span class="row-title">Library Management System</span><span class="row-summary">A console application for book tracking and member management.</span></span>
+                    <span class="row-meta"><span>C++</span><span class="">2025</span></span>
+                </button>
+            </li>
+            <li data-category="web">
+                <button class="row" type="button" data-project="ecommerce-platform" aria-haspopup="dialog" data-preview="ecommerce-platform">
+                    <span class="row-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect x="22" y="24" width="50" height="68" rx="6"/><rect class="faint" x="31" y="33" width="32" height="28" rx="4"/><path d="M31 72 h32 M31 81 h20"/><rect x="84" y="24" width="50" height="68" rx="6"/><rect class="faint" x="93" y="33" width="32" height="28" rx="4"/><path d="M93 72 h32 M93 81 h20"/><rect x="146" y="24" width="50" height="68" rx="6"/><rect class="faint" x="155" y="33" width="32" height="28" rx="4"/><path d="M155 72 h32 M155 81 h20"/><rect x="22" y="106" width="50" height="68" rx="6"/><rect class="faint" x="31" y="115" width="32" height="28" rx="4"/><path d="M31 154 h32 M31 163 h20"/><rect x="84" y="106" width="50" height="68" rx="6"/><rect class="faint" x="93" y="115" width="32" height="28" rx="4"/><path d="M93 154 h32 M93 163 h20"/><rect x="146" y="106" width="50" height="68" rx="6"/><rect class="faint" x="155" y="115" width="32" height="28" rx="4"/><path d="M155 154 h32 M155 163 h20"/><path d="M222 62 h12 l12 56 h44 l10 -38 h-60"/><circle cx="252" cy="134" r="6"/><circle cx="284" cy="134" r="6"/><rect class="hot to-cart" x="93" y="33" width="32" height="28" rx="4"/></svg></span>
+                    <span class="row-main"><span class="row-title">E-commerce Platform</span><span class="row-summary">An online shop with product management and a shopping cart.</span></span>
+                    <span class="row-meta"><span>Web development</span><span class="">2025</span></span>
+                </button>
+            </li>
+        </ul>
+        <div class="stage">
+            <figure class="scene is-active" data-scene="campus-network">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect class="hot" x="122" y="16" width="76" height="30" rx="6"/><text x="160" y="35">CORE</text><path d="M160 46 V72 H56 V98"/><path class="flow" d="M160 46 V72 H56 V98"/><rect class="zone" x="12" y="98" width="88" height="84" rx="6"/><text x="56" y="116">VLAN 10</text><rect x="23" y="134" width="18" height="14" rx="3"/><path d="M32 148 V162"/><rect x="47" y="134" width="18" height="14" rx="3"/><path d="M56 148 V162"/><rect x="71" y="134" width="18" height="14" rx="3"/><path d="M80 148 V162"/><path d="M160 46 V72 H160 V98"/><path class="flow" d="M160 46 V72 H160 V98"/><rect class="zone" x="116" y="98" width="88" height="84" rx="6"/><text x="160" y="116">VLAN 20</text><rect x="127" y="134" width="18" height="14" rx="3"/><path d="M136 148 V162"/><rect x="151" y="134" width="18" height="14" rx="3"/><path d="M160 148 V162"/><rect x="175" y="134" width="18" height="14" rx="3"/><path d="M184 148 V162"/><path d="M160 46 V72 H264 V98"/><path class="flow" d="M160 46 V72 H264 V98"/><rect class="zone" x="220" y="98" width="88" height="84" rx="6"/><text x="264" y="116">VLAN 30</text><rect x="231" y="134" width="18" height="14" rx="3"/><path d="M240 148 V162"/><rect x="255" y="134" width="18" height="14" rx="3"/><path d="M264 148 V162"/><rect x="279" y="134" width="18" height="14" rx="3"/><path d="M288 148 V162"/></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>Campus Network Design</h3>
+                    <ul class="tags"><li>Cisco Packet Tracer</li><li>VLAN</li><li>Network design</li><li>Security protocols</li></ul>
+                    <button class="btn" type="button" data-project="campus-network" aria-haspopup="dialog">Open details<span class="sr-only"> about Campus Network Design</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="personal-portfolio">
+                <div class="scene-art"><img class="only-dark" src="assets/images/portfolio-preview.webp" alt="Screenshot of Personal Portfolio Website" width="1280" height="800" loading="lazy" decoding="async"><img class="only-light" src="assets/images/portfolio-preview-light.webp" alt="Screenshot of Personal Portfolio Website" width="1280" height="800" loading="lazy" decoding="async"></div>
+                <figcaption>
+                    <p class="scene-note">Screenshot</p>
+                    <h3>Personal Portfolio Website</h3>
+                    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>esbuild</li></ul>
+                    <button class="btn" type="button" data-project="personal-portfolio" aria-haspopup="dialog">Open details<span class="sr-only"> about Personal Portfolio Website</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="network-security-analysis">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path class="faint" d="M20 36 H300"/><g class="stream s0"><rect x="24" y="28" width="34" height="16" rx="4"/><rect x="100" y="28" width="42" height="16" rx="4"/><rect x="176" y="28" width="50" height="16" rx="4"/><rect x="252" y="28" width="34" height="16" rx="4"/></g><path class="faint" d="M20 70 H300"/><g class="stream s1"><rect x="24" y="62" width="42" height="16" rx="4"/><rect x="100" y="62" width="50" height="16" rx="4"/><rect x="176" y="62" width="34" height="16" rx="4"/><rect x="252" y="62" width="42" height="16" rx="4"/></g><path class="faint" d="M20 104 H300"/><g class="stream s2"><rect x="24" y="96" width="50" height="16" rx="4"/><rect class="alert" x="100" y="96" width="34" height="16" rx="4"/><rect x="176" y="96" width="42" height="16" rx="4"/><rect x="252" y="96" width="50" height="16" rx="4"/></g><path class="faint" d="M20 138 H300"/><g class="stream s3"><rect x="24" y="130" width="34" height="16" rx="4"/><rect x="100" y="130" width="42" height="16" rx="4"/><rect x="176" y="130" width="50" height="16" rx="4"/><rect x="252" y="130" width="34" height="16" rx="4"/></g><path class="faint" d="M20 172 H300"/><g class="stream s4"><rect x="24" y="164" width="42" height="16" rx="4"/><rect x="100" y="164" width="50" height="16" rx="4"/><rect x="176" y="164" width="34" height="16" rx="4"/><rect x="252" y="164" width="42" height="16" rx="4"/></g><path class="scan" d="M160 12 V188"/></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>Network Security Analysis Tool</h3>
+                    <ul class="tags"><li>Python</li><li>Wireshark</li><li>Scapy</li></ul>
+                    <button class="btn" type="button" data-project="network-security-analysis" aria-haspopup="dialog">Open details<span class="sr-only"> about Network Security Analysis Tool</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="penetration-testing-framework">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect x="20" y="24" width="280" height="152" rx="6"/><path d="M20 50 H300"/><text class="start" x="34" y="41">target: test web app</text><rect x="36" y="66" width="14" height="14" rx="3"/><path class="tick t0" d="M39 73 l3 3 l6 -7"/><text class="start" x="62" y="78">SQL injection</text><path class="faint" d="M222 73 H282"/><path class="load t0" d="M222 73 H282"/><rect x="36" y="94" width="14" height="14" rx="3"/><path class="tick t1" d="M39 101 l3 3 l6 -7"/><text class="start" x="62" y="106">Cross-site scripting</text><path class="faint" d="M222 101 H282"/><path class="load t1" d="M222 101 H282"/><rect x="36" y="122" width="14" height="14" rx="3"/><path class="tick t2" d="M39 129 l3 3 l6 -7"/><text class="start" x="62" y="134">Authentication</text><path class="faint" d="M222 129 H282"/><path class="load t2" d="M222 129 H282"/><rect x="36" y="150" width="14" height="14" rx="3"/><path class="tick t3" d="M39 157 l3 3 l6 -7"/><text class="start" x="62" y="162">Report</text><path class="faint" d="M222 157 H282"/><path class="load t3" d="M222 157 H282"/></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>Penetration Testing Framework</h3>
+                    <ul class="tags"><li>Python</li><li>Metasploit</li><li>Nmap</li><li>OWASP tools</li></ul>
+                    <button class="btn" type="button" data-project="penetration-testing-framework" aria-haspopup="dialog">Open details<span class="sr-only"> about Penetration Testing Framework</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="student-management">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect x="20" y="20" width="280" height="160" rx="6"/><path d="M20 48 H300"/><text class="start" x="34" y="39">student</text><text class="start" x="186" y="39">grade</text><circle cx="42" cy="70" r="8"/><path d="M60 70 h70"/><rect class="faint" x="186" y="64" width="96" height="12" rx="4"/><rect class="bar t0" x="186" y="64" width="78" height="12" rx="4"/><circle cx="42" cy="98" r="8"/><path d="M60 98 h88"/><rect class="faint" x="186" y="92" width="96" height="12" rx="4"/><rect class="bar t1" x="186" y="92" width="88" height="12" rx="4"/><circle cx="42" cy="126" r="8"/><path d="M60 126 h106"/><rect class="faint" x="186" y="120" width="96" height="12" rx="4"/><rect class="bar t2" x="186" y="120" width="62" height="12" rx="4"/><circle cx="42" cy="154" r="8"/><path d="M60 154 h70"/><rect class="faint" x="186" y="148" width="96" height="12" rx="4"/><rect class="bar t3" x="186" y="148" width="92" height="12" rx="4"/></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>Student Management System</h3>
+                    <ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li><li>Bootstrap</li></ul>
+                    <button class="btn" type="button" data-project="student-management" aria-haspopup="dialog">Open details<span class="sr-only"> about Student Management System</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="file-automation">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><g class="drop d0"><path d="M50 22 h24 l10 10 v32 h-34 z"/><text x="67" y="54">.py</text></g><path d="M34 124 h24 l8 8 h36 v46 h-68 z"/><text x="68" y="162">code</text><g class="drop d1"><path d="M146 22 h24 l10 10 v32 h-34 z"/><text x="163" y="54">.jpg</text></g><path d="M130 124 h24 l8 8 h36 v46 h-68 z"/><text x="164" y="162">photos</text><g class="drop d2"><path d="M242 22 h24 l10 10 v32 h-34 z"/><text x="259" y="54">.pdf</text></g><path d="M226 124 h24 l8 8 h36 v46 h-68 z"/><text x="260" y="162">docs</text></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>File Management Automation</h3>
+                    <ul class="tags"><li>Python</li><li>Tkinter</li><li>os</li><li>shutil</li></ul>
+                    <button class="btn" type="button" data-project="file-automation" aria-haspopup="dialog">Open details<span class="sr-only"> about File Management Automation</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="library-system">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path d="M24 96 H296 M24 180 H296"/><rect x="32" y="50" width="17" height="46" rx="2"/><rect x="55" y="38" width="17" height="58" rx="2"/><rect x="78" y="26" width="17" height="70" rx="2"/><rect x="101" y="44" width="17" height="52" rx="2"/><rect x="124" y="32" width="17" height="64" rx="2"/><rect x="147" y="50" width="17" height="46" rx="2"/><rect class="hot borrow" x="170" y="38" width="17" height="58" rx="2"/><rect x="193" y="26" width="17" height="70" rx="2"/><rect x="216" y="44" width="17" height="52" rx="2"/><rect x="239" y="32" width="17" height="64" rx="2"/><rect x="262" y="50" width="17" height="46" rx="2"/><rect x="32" y="134" width="17" height="46" rx="2"/><rect x="55" y="122" width="17" height="58" rx="2"/><rect x="78" y="110" width="17" height="70" rx="2"/><rect x="101" y="128" width="17" height="52" rx="2"/><rect x="124" y="116" width="17" height="64" rx="2"/><rect x="147" y="134" width="17" height="46" rx="2"/><rect x="170" y="122" width="17" height="58" rx="2"/><rect x="193" y="110" width="17" height="70" rx="2"/><rect x="216" y="128" width="17" height="52" rx="2"/><rect x="239" y="116" width="17" height="64" rx="2"/><rect x="262" y="134" width="17" height="46" rx="2"/></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>Library Management System</h3>
+                    <ul class="tags"><li>C++</li><li>OOP</li><li>File I/O</li><li>Data structures</li></ul>
+                    <button class="btn" type="button" data-project="library-system" aria-haspopup="dialog">Open details<span class="sr-only"> about Library Management System</span></button>
+                </figcaption>
+            </figure>
+            <figure class="scene" data-scene="ecommerce-platform">
+                <div class="scene-art"><svg class="scheme" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect x="22" y="24" width="50" height="68" rx="6"/><rect class="faint" x="31" y="33" width="32" height="28" rx="4"/><path d="M31 72 h32 M31 81 h20"/><rect x="84" y="24" width="50" height="68" rx="6"/><rect class="faint" x="93" y="33" width="32" height="28" rx="4"/><path d="M93 72 h32 M93 81 h20"/><rect x="146" y="24" width="50" height="68" rx="6"/><rect class="faint" x="155" y="33" width="32" height="28" rx="4"/><path d="M155 72 h32 M155 81 h20"/><rect x="22" y="106" width="50" height="68" rx="6"/><rect class="faint" x="31" y="115" width="32" height="28" rx="4"/><path d="M31 154 h32 M31 163 h20"/><rect x="84" y="106" width="50" height="68" rx="6"/><rect class="faint" x="93" y="115" width="32" height="28" rx="4"/><path d="M93 154 h32 M93 163 h20"/><rect x="146" y="106" width="50" height="68" rx="6"/><rect class="faint" x="155" y="115" width="32" height="28" rx="4"/><path d="M155 154 h32 M155 163 h20"/><path d="M222 62 h12 l12 56 h44 l10 -38 h-60"/><circle cx="252" cy="134" r="6"/><circle cx="284" cy="134" r="6"/><rect class="hot to-cart" x="93" y="33" width="32" height="28" rx="4"/></svg></div>
+                <figcaption>
+                    <p class="scene-note">Illustration of the idea, not a screenshot</p>
+                    <h3>E-commerce Platform</h3>
+                    <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
+                    <button class="btn" type="button" data-project="ecommerce-platform" aria-haspopup="dialog">Open details<span class="sr-only"> about E-commerce Platform</span></button>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+    </div>
+    </div>
+</section>
+
+<dialog class="sheet project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <div class="sheet-head">
+        <p class="label" id="dialogCategory"></p>
+        <div class="pager">
+            <button type="button" class="icon-btn" id="projectPrev" aria-label="Previous project"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <p class="meta" id="projectPosition"></p>
+            <button type="button" class="icon-btn" id="projectNext" aria-label="Next project"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <img id="dialogImage" alt="" hidden>
+    <div id="dialogScheme" class="dialog-scheme" hidden></div>
+    <h2 id="dialogTitle"></h2>
+    <p class="meta" id="dialogMeta"></p>
+    <p id="dialogDescription"></p>
+    <h3>Technologies</h3>
+    <ul class="tags" id="dialogTech"></ul>
+    <h3 id="dialogFeaturesTitle">Key features</h3>
+    <ul class="checks" id="dialogFeatures"></ul>
+    <div class="dialog-foot">
+        <button type="button" class="btn" id="projectShare"><i class="fas fa-link" aria-hidden="true"></i> <span>Copy link</span></button>
+    </div>
+    <div class="actions">
+        <a class="btn btn-primary" id="dialogLive" target="_blank" rel="noopener noreferrer">Live demo</a>
+        <a class="btn" id="dialogCode" target="_blank" rel="noopener noreferrer">Source code</a>
+    </div>
+</dialog>
+
+<section id="tools" class="section page" aria-labelledby="toolsTitle">
+    <header class="section-head">
+        <h2 id="toolsTitle">Tools</h2>
+        <p>Grouped by what I use them for. Select one to see where I used it.</p>
+    </header>
+    <div class="section-body">
+        <div class="usage">
+            <p id="toolUsage" role="status">Select a tool to see the projects that used it.</p>
+            <ul id="toolProjects"></ul>
+        </div>
+        <div class="tool">
+            <h3><i class="fas fa-network-wired" aria-hidden="true"></i>Networking and security</h3>
+            <div>
+                <ul class="tool-list"><li><button type="button" class="chip" aria-pressed="false">Cisco</button></li><li><button type="button" class="chip" aria-pressed="false">Wireshark</button></li><li><button type="button" class="chip" aria-pressed="false">Nmap</button></li><li><button type="button" class="chip" aria-pressed="false">Scapy</button></li><li><button type="button" class="chip" aria-pressed="false">Metasploit</button></li></ul>
+            </div>
+        </div>
+        <div class="tool">
+            <h3><i class="fas fa-code" aria-hidden="true"></i>Programming</h3>
+            <div>
+                <ul class="tool-list"><li><button type="button" class="chip" aria-pressed="false">Python</button></li><li><button type="button" class="chip" aria-pressed="false">C++</button></li><li><button type="button" class="chip" aria-pressed="false">Java</button></li></ul>
+            </div>
+        </div>
+        <div class="tool">
+            <h3><i class="fas fa-database" aria-hidden="true"></i>Web and databases</h3>
+            <div>
+                <ul class="tool-list"><li><button type="button" class="chip" aria-pressed="false">HTML</button></li><li><button type="button" class="chip" aria-pressed="false">CSS</button></li><li><button type="button" class="chip" aria-pressed="false">JavaScript</button></li><li><button type="button" class="chip" aria-pressed="false">PHP</button></li><li><button type="button" class="chip" aria-pressed="false">MySQL</button></li><li><button type="button" class="chip" aria-pressed="false">PostgreSQL</button></li></ul>
+            </div>
+        </div>
+        <div class="tool">
+            <h3><i class="fas fa-pen-nib" aria-hidden="true"></i>Design</h3>
+            <div>
+                <ul class="tool-list"><li><button type="button" class="chip" aria-pressed="false">Figma</button></li><li><button type="button" class="chip" aria-pressed="false">Canva</button></li><li><button type="button" class="chip" aria-pressed="false">Adobe XD</button></li><li><button type="button" class="chip" aria-pressed="false">PicsArt</button></li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="certificates" class="section page" aria-labelledby="certificatesTitle">
+    <header class="section-head">
+        <h2 id="certificatesTitle">Certificates</h2>
+        <p>Completed courses, newest first. Select one to enlarge it.</p>
+    </header>
+    <div class="section-body">
+        <ul class="certs">
+        <li class="cert">
+            <button type="button" class="zoom" data-zoom aria-haspopup="dialog">
+                <img src="assets/images/certificates/internet-of-things.webp" alt="Internet of Things (IoT) Online Course certificate, Udemy" width="1400" height="1000" loading="lazy" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <h3>Internet of Things (IoT) Online Course</h3>
+            <p>Udemy &middot; <time datetime="2026-01-15">15 January 2026</time></p>
+            <p class="proof"><a href="https://ude.my/UC-c1399ab3-cea3-48cf-a2fa-51876b55d2af" target="_blank" rel="noopener noreferrer">Verify on Udemy <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="sr-only">: Internet of Things (IoT) Online Course</span></a></p>
+        </li>
+        <li class="cert">
+            <button type="button" class="zoom" data-zoom aria-haspopup="dialog">
+                <img src="assets/images/certificates/machine-learning-ai-beginners.webp" alt="Machine Learning &amp; Artificial Intelligence Beginners Course certificate, Udemy" width="1400" height="1000" loading="lazy" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <h3>Machine Learning &amp; Artificial Intelligence Beginners Course</h3>
+            <p>Udemy &middot; <time datetime="2025-12-20">20 December 2025</time></p>
+            <p class="proof"><a href="https://ude.my/UC-16948c0a-056f-4761-9573-4acbda5cccf1" target="_blank" rel="noopener noreferrer">Verify on Udemy <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="sr-only">: Machine Learning &amp; Artificial Intelligence Beginners Course</span></a></p>
+        </li>
+        <li class="cert">
+            <button type="button" class="zoom" data-zoom aria-haspopup="dialog">
+                <img src="assets/images/certificates/networking-simplilearn.webp" alt="Introduction to the Computer Networking certificate, Simplilearn SkillUp" width="1400" height="1000" loading="lazy" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <h3>Introduction to the Computer Networking</h3>
+            <p>Simplilearn SkillUp &middot; <time datetime="2025-06-25">25 June 2025</time></p>
+            <p class="proof"><button type="button" class="copy-code" data-copy="8516570">Certificate code 8516570 <i class="far fa-copy" aria-hidden="true"></i><span class="sr-only">, copy</span></button></p>
+        </li>
+        </ul>
+    </div>
+</section>
+
+<section id="about" class="section page" aria-labelledby="aboutTitle">
+    <header class="section-head">
+        <h2 id="aboutTitle">About</h2>
+        <p>Who I am and what I am looking for.</p>
+    </header>
+    <div class="section-body">
+        <div class="about">
+            <button type="button" class="zoom about-photo" data-zoom aria-haspopup="dialog">
+                <img src="assets/images/aldrian-about.webp" alt="Aldrian outdoors at night, wearing an orange jacket" width="900" height="1200" loading="lazy" decoding="async">
+                <span class="sr-only">Enlarge</span>
+            </button>
+            <div>
+                <p class="lead">I am a BS Information Technology student looking for an internship where I can work on networks and systems. This site started as a web development class project and is now where I keep my coursework and lab work.</p>
+                <dl class="facts">
+                <div><dt>Name</dt><dd>Aldrian Muksan Sahid</dd></div>
+                <div><dt>Program</dt><dd>BS Information Technology, 4th year</dd></div>
+                <div><dt>School</dt><dd>Western Mindanao State University</dd></div>
+                <div><dt>Location</dt><dd>Zamboanga City, Philippines 7000</dd></div>
+                <div><dt>Languages</dt><dd>English, Filipino</dd></div>
+                <div><dt>Ethnicity</dt><dd>Tausug</dd></div>
+                </dl>
+                <h3 class="timeline-title">So far</h3>
+                <ol class="timeline"><li class="is-now"><span class="when">Now</span><span class="what"><button type="button" data-jump="network-security-analysis">Network Security Analysis Tool</button><span>In progress</span></span></li><li class="is-now"><span class="when">Now</span><span class="what"><button type="button" data-jump="penetration-testing-framework">Penetration Testing Framework</button><span>In progress</span></span></li><li><span class="when">Jan 2026</span><span class="what"><a href="#certificates">Internet of Things (IoT) Online Course</a><span>Certificate</span></span></li><li><span class="when">Dec 2025</span><span class="what"><a href="#certificates">Machine Learning &amp; Artificial Intelligence Beginners Course</a><span>Certificate</span></span></li><li><span class="when">Nov 2025</span><span class="what"><button type="button" data-jump="personal-portfolio">Personal Portfolio Website</button><span>Project</span></span></li></ol>
+                <details class="earlier"><summary>Show 6 earlier</summary><ol class="timeline"><li><span class="when">Oct 2025</span><span class="what"><button type="button" data-jump="student-management">Student Management System</button><span>Project</span></span></li><li><span class="when">Sep 2025</span><span class="what"><button type="button" data-jump="campus-network">Campus Network Design</button><span>Project</span></span></li><li><span class="when">Aug 2025</span><span class="what"><button type="button" data-jump="file-automation">File Management Automation</button><span>Project</span></span></li><li><span class="when">Jul 2025</span><span class="what"><button type="button" data-jump="library-system">Library Management System</button><span>Project</span></span></li><li><span class="when">Jun 2025</span><span class="what"><a href="#certificates">Introduction to the Computer Networking</a><span>Certificate</span></span></li><li><span class="when">Jun 2025</span><span class="what"><button type="button" data-jump="ecommerce-platform">E-commerce Platform</button><span>Project</span></span></li></ol></details>
+            </div>
+        </div>
+    </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+    <button type="button" class="icon-btn" data-close aria-label="Close preview" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+    <img alt="">
+    <p class="lightbox-caption" id="lightboxCaption" aria-live="polite"></p>
+    <button type="button" class="lightbox-step prev" id="certPrev" aria-label="Previous certificate"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="lightbox-step next" id="certNext" aria-label="Next certificate"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+</dialog>
+
+<section id="contact" class="section page" aria-labelledby="contactTitle">
+    <header class="section-head">
+        <h2 id="contactTitle">Contact</h2>
+        <p>Email is the fastest way to reach me. I usually reply within 24 hours.</p>
+        <p class="local-time" id="localTime"></p>
+    </header>
+    <div class="section-body">
+        <div class="reach">
+            <a class="reach-email" href="mailto:aldriansahid30@gmail.com">aldriansahid30@gmail.com</a>
+            <div class="actions">
+                <button type="button" class="btn" id="copyEmail" data-email="aldriansahid30@gmail.com"><i class="far fa-copy" aria-hidden="true"></i> <span>Copy email</span></button>
+                <a class="btn" href="tel:+639558001142">+63 955 800 1142</a>
+            </div>
+        </div>
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="2e408031-438d-4efd-a25a-919ba433439c">
+                <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="draft-note" id="draftNote" hidden>Your unfinished message is still here. <button type="button" id="draftClear">Clear it</button></p>
+                <div class="starters" role="group" aria-labelledby="startersLabel">
+                    <span id="startersLabel">What is it about?</span>
+                    <button type="button" class="chip" data-subject="Internship opportunity" aria-pressed="false">Internship offer</button>
+                    <button type="button" class="chip" data-subject="Freelance project" aria-pressed="false">Freelance project</button>
+                    <button type="button" class="chip" data-subject="Hello, Aldrian" aria-pressed="false">Just saying hi</button>
+                </div>
+                <div class="field-pair">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="name-error">
+                    <p class="field-error" id="name-error" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="none" required maxlength="254" aria-describedby="email-error">
+                    <p class="field-error" id="email-error" hidden></p>
+                </div>
+                </div>
+                <div class="field">
+                    <div class="field-head"><label for="subject">Subject</label><span class="field-count" id="subject-count">0 / 12 words</span></div>
+                    <input id="subject" name="subject" type="text" required minlength="3" maxlength="100" data-max-words="12" aria-describedby="subject-error subject-count">
+                    <p class="field-error" id="subject-error" hidden></p>
+                </div>
+                <div class="field">
+                    <div class="field-head"><label for="message">Message</label><span class="field-count" id="message-count">0 / 200 words</span></div>
+                    <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1500" data-max-words="200" placeholder="What do you need, and by when?" aria-describedby="message-error message-count"></textarea>
+                    <p class="field-error" id="message-error" hidden></p>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span>Send message</span></button>
+                <div class="sent" id="sent" tabindex="-1" hidden>
+                    <p class="sent-title"><i class="fas fa-check-circle" aria-hidden="true"></i> Delivered</p>
+                    <p>I will reply to <strong id="sentTo"></strong>, usually within 24 hours.</p>
+                    <p><a href="#work/campus-network">Meanwhile, see the campus network design</a></p>
+                </div>
+                <p class="form-status" id="formStatus" role="status"></p>
+                <p class="form-note">Sent to my inbox through Web3Forms and used only to reply to you. Please do not include passwords or other private data.</p>
+        </form>
+    </div>
+</section>
+</main>
+<a class="btn btn-primary quick-contact" id="quickContact" href="#contact" hidden><i class="fas fa-paper-plane" aria-hidden="true"></i> Contact</a>
+<footer class="footer page">
+    <p>&copy; <span id="currentYear">2026</span> Aldrian Sahid</p>
+    <ul aria-label="Profiles">
+            <li><a href="https://github.com/4ldrian01" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/aldrian-sahid" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.facebook.com/aldrian.dead" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.instagram.com/aint.drian_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    </ul>
+    <a href="#home">Back to top</a>
+</footer>
+</body>
+
+</html>
