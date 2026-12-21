@@ -6,6 +6,7 @@ import { initExplorer, initTools, initStarters } from './explore.js';
 import { initNavigation } from './navigate.js';
 import { initCursor } from './cursor.js';
 import { initGlow } from './glow.js';
+import { initCount } from './count.js';
 import { paginate, slider } from './paging.js';
 import { greetDevelopers } from './secrets.js';
 import { PROFILE } from './data/profile.js';
@@ -196,6 +197,7 @@ function initArrival() {
 
 initTheme();
 initArrival();
+initCount($$('.proofs dd'));
 initDialogs();
 initNavSpy();
 initFilters();
