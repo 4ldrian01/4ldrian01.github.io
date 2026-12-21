@@ -152,7 +152,36 @@ function initCopyEmail() {
 const renamed = { '#portfolio': '#work', '#skills': '#tools', '#certifications': '#certificates' };
 if (renamed[location.hash]) location.replace(renamed[location.hash]);
 
+/** Plays a short entrance the first time a section is reached, by link, command menu or scrolling. */
+function initArrival() {
+    const arrive = (id) => {
+        const section = document.getElementById(id);
+        // Once per page load: a section that has already played stays still until the page is refreshed
+        if (!section || !section.matches('main > section:not(.hero)')) return;
+        section.classList.add('arrive');
+    };
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link && link.hash.length > 1) arrive(link.hash.slice(1));
+    });
+    document.addEventListener('section:arrive', (event) => arrive(event.detail));
+
+    // Scrolling down reveals each section once, with the same entrance
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const sections = $$('main > section:not(.hero)');
+    root.classList.add('reveal-ready');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            if (!entry.target.classList.contains('arrive')) entry.target.classList.add('arrive');
+        });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    sections.forEach((section) => observer.observe(section));
+}
+
 initTheme();
+initArrival();
 initDialogs();
 initNavSpy();
 initFilters();

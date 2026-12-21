@@ -69,7 +69,8 @@ export function initContactForm(form) {
         let previous = '';
         const show = () => {
             const used = wordsIn(field.value);
-            output.textContent = `${used} / ${max} words`;
+            // Nothing to count until the visitor types something
+            output.textContent = field.value.trim() ? `${used} / ${max} words` : '';
             output.classList.toggle('is-full', used >= max);
         };
         field.addEventListener('input', (event) => {

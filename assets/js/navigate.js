@@ -46,6 +46,7 @@ function initKonami() {
 function jumpTo(id) {
     document.getElementById(id).scrollIntoView();
     history.replaceState(null, '', `#${id}`);
+    document.dispatchEvent(new CustomEvent('section:arrive', { detail: id }));
 }
 
 const openProject = (id) => $(`.row[data-project="${id}"]`)?.click();

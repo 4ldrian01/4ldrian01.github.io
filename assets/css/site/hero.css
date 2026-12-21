@@ -121,3 +121,14 @@
 @keyframes welcome-rise { from { opacity: 0; translate: 0 .9rem; } }
 @keyframes welcome-fade { from { opacity: 0; } }
 @keyframes welcome-link { from { opacity: 0; } }
+/* Arrival: the first time a section is reached (nav link, command menu or scrolling) its parts settle in once; class set by main.js. Starts after the scroll is under way. */
+@media (prefers-reduced-motion: no-preference) {
+    .arrive > .section-head { animation: welcome-rise .5s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .arrive > .section-body { animation: welcome-rise .55s .32s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .hero.arrive > .hero-copy { animation: welcome-rise .5s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .hero.arrive > .lab { animation: welcome-rise .55s .32s cubic-bezier(.2, .7, .2, 1) backwards; }
+}
+/* Scroll reveal: below the hero, each section waits hidden until it nears the viewport, then plays the same entrance as nav arrival. Only hidden once main.js has set .reveal-ready, so no script means everything shows. */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal-ready main > section:not(.hero, .arrive) > :is(.section-head, .section-body) { opacity: 0; }
+}
