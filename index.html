@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vo0AJ+WyR7Nv4KXpbDIzsqYdxF4DIHV/kh5dOHihk3A='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; manifest-src 'self'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-toIft55L0ZeEHTH4Wll4P4XufLR7nUfw+3xEmED+U9Y='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; manifest-src 'self'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
     <meta name="color-scheme" content="dark light">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -53,13 +53,14 @@
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}
-            if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            // First visit: dark on phones and tablets (touch screens), light on computers
+            if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(pointer: coarse)').matches ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
 
     <!-- JS: one minified ES module, deferred by default -->
-    <script type="module" src="dist/app.min.js?v=e99488e2"></script>
+    <script type="module" src="dist/app.min.js?v=ab6a8e1d"></script>
 
     <script type="application/ld+json">
     {

@@ -1,5 +1,5 @@
-// Applies the theme picked on the main page; without one the stylesheet follows the device
-try {
-    const theme = localStorage.getItem('theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-} catch { /* storage blocked */ }
+// Same rule as the main page: the theme the visitor picked, else dark on touch screens and light on computers
+let theme;
+try { theme = localStorage.getItem('theme'); } catch { /* storage blocked */ }
+if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(pointer: coarse)').matches ? 'dark' : 'light';
+document.documentElement.dataset.theme = theme;

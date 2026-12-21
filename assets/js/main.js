@@ -17,8 +17,6 @@ const root = document.documentElement;
 
 function initTheme() {
     const button = $('.theme-toggle');
-    const system = matchMedia('(prefers-color-scheme: light)');
-    const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
     const apply = (theme) => {
         root.dataset.theme = theme;
         const background = getComputedStyle(root).getPropertyValue('--bg').trim();
@@ -27,8 +25,6 @@ function initTheme() {
         button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
     };
     apply(root.dataset.theme || 'dark');
-    // Follow the device setting until the visitor picks a theme
-    system.addEventListener('change', () => { if (!stored()) apply(system.matches ? 'light' : 'dark'); });
     button.addEventListener('click', () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         const swap = () => apply(next);
