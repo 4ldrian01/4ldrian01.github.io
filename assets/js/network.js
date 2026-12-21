@@ -4,9 +4,9 @@ import { discover } from './secrets.js';
 const SVG = 'http://www.w3.org/2000/svg';
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-const POINT = { you: [260, 40], r1: [260, 125], fw: [260, 210], sw1: [260, 295], srv: [85, 395], pc: [260, 395], ap: [435, 395] };
+const POINT = { you: [70, 112], r1: [216, 112], fw: [374, 112], sw1: [524, 112], srv: [144, 248], pc: [334, 248], ap: [514, 248] };
 const CHAIN = ['you', 'r1', 'fw', 'sw1'];
-const BUS_Y = 348;
+const BUS_Y = 186;
 
 const ANSWERS = {
     r1: { text: `Yes. I am open to work, and I usually reply ${PROFILE.replyTime}.`, tags: ['Internship', 'Freelance'], href: '#contact', label: 'Write to me' },
@@ -143,6 +143,7 @@ export function initNetwork(lab) {
             seen.add(name);
             node.classList.add('is-seen');
             count.textContent = `${seen.size} of ${nodes.length} checked`;
+            lab.style.setProperty('--done', seen.size / nodes.length);
             done.hidden = seen.size < nodes.length;
             suggest();
             reveal();

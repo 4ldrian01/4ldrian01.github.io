@@ -1,0 +1,62 @@
+/* Visual hierarchy and motion, borrowed from network hardware: ports, link lights, hard-edged panels */
+
+/* Numbered section headings over a row of switch ports; the lit port is the current section */
+main { counter-reset: part; }
+.section { counter-increment: part; --port: 0; }
+#tools { --port: 1; }
+#certificates { --port: 2; }
+#about { --port: 3; }
+#contact { --port: 4; }
+.section-head h2::before { content: "0" counter(part); content: "0" counter(part) / ""; display: block; margin-bottom: .5rem; font: .8125rem var(--mono); letter-spacing: .08em; color: var(--accent); }
+.section-head h2::after { content: ""; display: block; width: calc(5 * 1.1rem); height: .6rem; margin-top: .85rem; background: linear-gradient(var(--accent), var(--accent)) calc(var(--port) * 1.1rem) 0 / .8rem 100% no-repeat, repeating-linear-gradient(90deg, var(--line-strong) 0 .8rem, transparent .8rem 1.1rem); }
+
+/* A cable between sections */
+.section { background: linear-gradient(90deg, var(--line-strong), var(--line-strong)) 0 clamp(1.75rem, 5vw, 4rem) / 100% 1px no-repeat; }
+
+/* Facts under the hero buttons, taken from the site's own data */
+.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 34rem; margin: 2rem 0 0; border-block: 1px solid var(--line); }
+.proofs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .8rem .75rem; }
+.proofs div + div { border-left: 1px solid var(--line); }
+.proofs div:first-child { padding-left: 0; }
+.proofs dt { font-size: .8125rem; line-height: 1.35; color: var(--text-2); }
+.proofs dd { font: 600 1.75rem/1.2 var(--display); letter-spacing: -.02em; }
+@media (min-width: 1000px) and (max-height: 820px) { .proofs { margin-top: 1.25rem; } .proofs div { padding-block: .5rem; } .proofs dd { font-size: 1.375rem; } }
+
+/* Tools read like labelled ports: each has a link light that comes on when chosen */
+#tools .chip { display: inline-flex; align-items: center; gap: .5rem; border-color: var(--line-strong); border-radius: 3px 3px 10px 10px; }
+#tools .chip::before { content: ""; width: .45rem; height: .45rem; border-radius: 1px; background: var(--line-strong); }
+#tools .chip:hover::before, #tools .chip[aria-pressed="true"]::before { background: var(--live); box-shadow: 0 0 6px var(--live); }
+
+/* Hard offset shadows: printed and solid rather than a soft haze */
+.scene, .form, .cert .zoom, .about-photo { box-shadow: 8px 8px 0 var(--line); }
+.form { max-width: 46rem; padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: var(--surface); }
+.form .field input, .form .field textarea, .form .chip:not([aria-pressed="true"]) { background: var(--bg); }
+
+.footer-brand { display: flex; flex: 1 0 100%; padding-bottom: 1rem; }
+.footer-brand p { display: grid; }
+.footer-brand strong { font: 700 1.25rem var(--display); color: var(--text); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .row .row-title { transition: translate .2s; }
+    .row:hover .row-title { translate: .35rem 0; }
+    .btn i { transition: translate .2s, rotate .2s; }
+    .btn:hover i { translate: 3px -3px; rotate: 8deg; }
+}
+
+/* When a section is reached, its rows and cards follow each other in */
+@media (prefers-reduced-motion: no-preference) {
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > :not(.sent)) { animation: welcome-rise .5s calc(.35s + var(--step, 0) * 70ms) cubic-bezier(.2, .7, .2, 1) backwards; }
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(2) { --step: 1; }
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(3) { --step: 2; }
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(4) { --step: 3; }
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(5) { --step: 4; }
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(n+6) { --step: 5; }
+    .arrive .section-head h2::after { animation: rule .6s .45s cubic-bezier(.7, 0, .2, 1) backwards; }
+
+    /* The new theme opens in a circle from the theme button */
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { animation: theme-open .5s ease-in-out; }
+}
+@keyframes rule { from { transform: scaleX(0); } }
+@keyframes theme-open { from { clip-path: circle(0 at var(--from-x, 100%) var(--from-y, 0)); } to { clip-path: circle(150vmax at var(--from-x, 100%) var(--from-y, 0)); } }
+

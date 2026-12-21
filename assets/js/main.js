@@ -29,6 +29,9 @@ function initTheme() {
     button.addEventListener('click', () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         const swap = () => apply(next);
+        const box = button.getBoundingClientRect();
+        root.style.setProperty('--from-x', `${box.left + box.width / 2}px`);
+        root.style.setProperty('--from-y', `${box.top + box.height / 2}px`);
         if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
         else swap();
         try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }

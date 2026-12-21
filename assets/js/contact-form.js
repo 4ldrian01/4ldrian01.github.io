@@ -17,9 +17,6 @@ const messages = {
     message: 'Write at least 10 characters.'
 };
 
-const wordsIn = (value) => value.match(/\S+/g)?.length ?? 0;
-/** Cuts text after its nth word, keeping the line breaks before that point. */
-const firstWords = (value, n) => value.match(new RegExp(`^\\s*(?:\\S+\\s*){0,${n - 1}}\\S+`))?.[0] ?? value;
 /** Removes control characters; single-line fields also lose line breaks. */
 const clean = (value, multiline) => value
     .replace(multiline ? /[\u0000-\u0008\u000B-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g : /[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]+/g, multiline ? '' : ' ')
@@ -62,35 +59,23 @@ export function initContactForm(form) {
 
     fields.forEach((field) => field.addEventListener('input', () => { if (status.textContent) say(''); }));
 
-    // Word limits: fields with data-max-words get a live counter and cannot go past it
-    const counters = fields.filter((field) => field.dataset.maxWords).map((field) => {
-        const max = Number(field.dataset.maxWords);
+    // Character counters: maxlength already stops typing and trims pastes; this shows how much room is left
+    const number = new Intl.NumberFormat('en');
+    const counters = fields.map((field) => {
         const output = form.querySelector(`#${field.id}-count`);
-        let previous = '';
+        if (!output) return null;
         const show = () => {
-            const used = wordsIn(field.value);
+            const used = field.value.length;
+            const share = used / field.maxLength;
             // Nothing to count until the visitor types something
-            output.textContent = field.value.trim() ? `${used} / ${max} words` : '';
-            output.classList.toggle('is-full', used >= max);
+            output.textContent = used ? `${number.format(used)} / ${number.format(field.maxLength)} characters` : '';
+            output.style.setProperty('--used', share.toFixed(3));
+            output.classList.toggle('is-near', share >= 0.9);
+            output.classList.toggle('is-full', share >= 1);
         };
-        field.addEventListener('input', (event) => {
-            if (wordsIn(field.value) > max) {
-                // A paste is shortened; typing one word too many is simply undone
-                const pasted = /Paste|Drop|Replacement/.test(event.inputType ?? '');
-                const caret = Math.max(0, field.selectionStart - (field.value.length - previous.length));
-                field.value = pasted || !previous ? firstWords(field.value, max) : previous;
-                if (!pasted && previous) field.setSelectionRange(caret, caret);
-                say(`The ${field.id} is limited to ${max} words.`, 'error');
-            }
-            previous = field.value;
-            show();
-        });
-        return () => {
-            if (wordsIn(field.value) > max) field.value = firstWords(field.value, max);
-            previous = field.value;
-            show();
-        };
-    });
+        field.addEventListener('input', show);
+        return show;
+    }).filter(Boolean);
     const recount = () => counters.forEach((update) => update());
 
     // Keep a draft for this tab only, so an accidental reload loses nothing

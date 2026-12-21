@@ -42,6 +42,10 @@ Check new features against these before adding them.
 - Email, phone, school, reply time and certificates: edit `assets/js/data/profile.js`.
 - Styles: one file per part of the page in `assets/css/site/`.
 - Hidden secrets (telnet, rate limit, ping, sudo, Konami code): `assets/js/secrets.js`; progress is kept in the visitor's browser only.
+- Hero network: the isometric devices are SVG in `02-hero.html`; their positions must match `POINT` in `network.js`.
+- Motion and hierarchy extras: `assets/css/site/effects.css`.
+- Tab icon: `assets/images/favicon.svg` (the PNG sizes are exports of it).
+- The facts under the hero buttons are counted by the build from the project, certificate and profile data.
 - Cursor ring: `assets/js/cursor.js`, styled in `assets/css/site/overlays.css`.
 - Projects: edit `assets/js/data/projects.js`. The cards and detail views are both generated from it.
 - Hero network: the answers and tags are in `assets/js/network.js`. Update them when your projects or certificates change.

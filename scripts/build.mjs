@@ -113,6 +113,10 @@ const certificateCards = CERTIFICATES.map((c) => `<li class="cert">
         </li>`).join('\n        ');
 const facts = {
     ...PROFILE,
+    projectCount: projects.length,
+    inProgressCount: projects.filter(([, p]) => p.status).length,
+    certificateCount: CERTIFICATES.length,
+    replyShort: PROFILE.replyTime.replace(/^within /, '').replace(/ hours?$/, ' h'),
     tel: PROFILE.phone.replace(/[^+\d]/g, ''),
     courses: CERTIFICATES.map((c) => c.short).join(', '),
     inProgress: projects.filter(([, p]) => p.status).map(([, p]) => p.title).join(', ') || 'Nothing listed right now'

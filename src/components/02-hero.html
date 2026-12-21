@@ -23,13 +23,18 @@
             </button>
             <p class="status"><span aria-hidden="true"></span>Available for internship and freelance work</p>
         </div>
-        <h1 id="heroTitle">I work on networks, <em>systems</em> and websites.</h1>
+        <h1 id="heroTitle"><span class="w">I</span> <span class="w">work</span> <span class="w">on</span> <span class="w">networks,</span> <em class="w">systems</em> <span class="w">and</span> <span class="w">websites.</span></h1>
         <p class="hero-intro">I am a BS Information Technology student in Zamboanga City, looking for an internship in networking and systems.</p>
         <div class="actions">
             <a href="#work" class="btn btn-primary">View my work</a>
             <a href="#contact" class="btn">Contact me</a>
             <!--CV-->
         </div>
+        <dl class="proofs">
+            <div><dt>Projects, {{inProgressCount}} still in progress</dt><dd>{{projectCount}}</dd></div>
+            <div><dt>Course certificates</dt><dd>{{certificateCount}}</dd></div>
+            <div><dt>Usual reply time</dt><dd>{{replyShort}}</dd></div>
+        </dl>
         <button type="button" class="brief-open" id="briefOpen" aria-haspopup="dialog" aria-controls="brief">In a hurry? Read the 30-second version</button>
     </div>
 
@@ -41,57 +46,65 @@
             </div>
             <p>Pick a device to get the answer.</p>
         </div>
-        <svg class="net" viewBox="0 0 520 440" role="group" aria-label="A small network: you, a router, a firewall, a switch and three devices">
+        <svg class="net" viewBox="0 0 600 340" role="group" aria-label="A small network: you, a router, a firewall, a switch and three devices">
             <g class="net-links" aria-hidden="true">
-                <path data-link="you-r1" d="M260 62 V99"/>
-                <path data-link="r1-fw" d="M260 151 V184"/>
-                <path data-link="fw-sw1" d="M260 236 V269"/>
-                <path data-link="sw1-srv" d="M260 321 V348 H85 V369"/>
-                <path data-link="sw1-pc" d="M260 321 V369"/>
-                <path data-link="sw1-ap" d="M260 321 V348 H435 V369"/>
+                <path data-link="you-r1" d="M70 112 H216"/>
+                <path data-link="r1-fw" d="M216 112 H374"/>
+                <path data-link="fw-sw1" d="M374 112 H524"/>
+                <path data-link="sw1-srv" d="M524 112 V186 H144 V248"/>
+                <path data-link="sw1-pc" d="M524 112 V186 H334 V248"/>
+                <path data-link="sw1-ap" d="M524 112 V186 H514 V248"/>
             </g>
             <g class="net-packets" aria-hidden="true"></g>
             <g class="net-you" aria-hidden="true">
-                <rect x="195" y="18" width="130" height="44" rx="22"/>
-                <text x="260" y="41">You</text>
+                <ellipse class="base" cx="70" cy="131" rx="46" ry="18"/>
+                <polygon class="f-l" points="34,114.5 76,135.5 76,140.5 34,119.5"/><polygon class="f-r" points="76,135.5 106,120.5 106,125.5 76,140.5"/><polygon class="f-t" points="34,114.5 76,135.5 106,120.5 64,99.5"/><polygon class="f-l" points="64,69.5 106,90.5 106,120.5 64,99.5"/><polygon class="f-r" points="106,90.5 109,89 109,119 106,120.5"/><polygon class="f-t" points="64,69.5 106,90.5 109,89 67,68"/><polygon class="screen" points="66.9,74 103.1,92 103.1,114.8 66.9,96.8"/>
+                <text class="node-ask" x="70" y="34">You</text>
+                <text class="node-id" x="70" y="54">visitor</text>
             </g>
             <g class="node is-hint" data-node="r1" role="button" tabindex="0" aria-pressed="false" aria-label="Router: can I hire you?">
-                <rect x="170" y="99" width="180" height="52" rx="10"/>
-                <g class="node-icon" transform="translate(181 114) scale(.92)"><circle cx="12" cy="12" r="10"/><path d="M7 9.5h9l-3-3 M17 14.5H8l3 3"/></g>
-                <text class="node-ask" x="274" y="118">Hire me?</text>
-                <text class="node-id" x="274" y="138">R1 router</text>
+                <rect class="hit" x="146" y="14" width="140" height="126" rx="10"/>
+                <ellipse class="base" cx="216" cy="131" rx="52" ry="20"/>
+                <g class="dev"><path class="f-l" d="M178 101 V123 A38 18 0 0 0 254 123 V101 Z"/><ellipse class="f-t" cx="216" cy="101" rx="38" ry="18"/><path class="mark" d="M199 93 l12 6 m0 0 l-7 1 m7 -1 l-1 -5 M233 109 l-12 -6 m0 0 l7 -1 m-7 1 l1 5 M221 98 l12 -6 m0 0 l-1 5 m1 -5 l-7 -1 M211 104 l-12 6 m0 0 l1 -5 m-1 5 l7 1"/></g>
+                <text class="node-ask" x="216" y="34">Hire me?</text>
+                <text class="node-id" x="216" y="54">R1 router</text>
             </g>
             <g class="node" data-node="fw" role="button" tabindex="0" aria-pressed="false" aria-label="Firewall: security work">
-                <rect x="170" y="184" width="180" height="52" rx="10"/>
-                <g class="node-icon" transform="translate(181 199) scale(.92)"><path d="M3 4h18v16H3z M3 9.3h18 M3 14.6h18 M9 4v5.3 M15 9.3v5.3 M9 14.6V20"/></g>
-                <text class="node-ask" x="274" y="203">Security work</text>
-                <text class="node-id" x="274" y="223">FW firewall</text>
+                <rect class="hit" x="304" y="14" width="140" height="126" rx="10"/>
+                <ellipse class="base" cx="374" cy="131" rx="52" ry="20"/>
+                <g class="dev"><polygon class="f-l" points="338,83 394,111 394,149 338,121"/><polygon class="f-r" points="394,111 410,103 410,141 394,149"/><polygon class="f-t" points="338,83 394,111 410,103 354,75"/><path class="detail" d="M338,92.5 L394,120.5"/><path class="detail" d="M338,102 L394,130"/><path class="detail" d="M338,111.5 L394,139.5"/><path class="detail" d="M357,92.5 L357,102"/><path class="detail" d="M375.5,101.8 L375.5,111.3"/><path class="detail" d="M347.5,97.3 L347.5,106.8"/><path class="detail" d="M366,106.5 L366,116"/><path class="detail" d="M385,116 L385,125.5"/><path class="detail" d="M357,111.5 L357,121"/><path class="detail" d="M375.5,120.8 L375.5,130.3"/><path class="detail" d="M347.5,116.3 L347.5,125.8"/><path class="detail" d="M366,125.5 L366,135"/><path class="detail" d="M385,135 L385,144.5"/></g>
+                <text class="node-ask" x="374" y="34">Security</text>
+                <text class="node-id" x="374" y="54">FW firewall</text>
             </g>
             <g class="node" data-node="sw1" role="button" tabindex="0" aria-pressed="false" aria-label="Switch: networking work">
-                <rect x="170" y="269" width="180" height="52" rx="10"/>
-                <g class="node-icon" transform="translate(181 284) scale(.92)"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4 M10 10v4 M14 10v4 M18 10v4"/></g>
-                <text class="node-ask" x="274" y="288">Networking</text>
-                <text class="node-id" x="274" y="308">SW1 switch</text>
+                <rect class="hit" x="454" y="14" width="140" height="126" rx="10"/>
+                <ellipse class="base" cx="524" cy="131" rx="52" ry="20"/>
+                <g class="dev"><polygon class="f-l" points="482,98 534,124 534,142 482,116"/><polygon class="f-r" points="534,124 566,108 566,126 534,142"/><polygon class="f-t" points="482,98 534,124 566,108 514,82"/><polygon class="port" points="486.2,105.5 492.4,108.6 492.4,116.2 486.2,113"/><polygon class="port" points="495.5,110.2 501.8,113.3 501.8,120.8 495.5,117.7"/><polygon class="port" points="504.9,114.8 511.1,118 511.1,125.5 504.9,122.4"/><polygon class="port" points="514.2,119.5 520.5,122.6 520.5,130.2 514.2,127.1"/><polygon class="port" points="523.6,124.2 529.8,127.3 529.8,134.9 523.6,131.8"/><path class="mark" d="M515 100 h22 m-5 -4 l5 4 -5 4 M533 107 h-22 m5 -4 l-5 4 5 4"/></g>
+                <text class="node-ask" x="524" y="34">Networking</text>
+                <text class="node-id" x="524" y="54">SW1 switch</text>
             </g>
             <g class="node" data-node="srv" role="button" tabindex="0" aria-pressed="false" aria-label="Server: code and tools">
-                <rect x="10" y="369" width="150" height="52" rx="10"/>
-                <g class="node-icon" transform="translate(19 384) scale(.92)"><rect x="4" y="3" width="16" height="8" rx="2"/><rect x="4" y="13" width="16" height="8" rx="2"/><path d="M8 7h.5 M8 17h.5"/></g>
-                <text class="node-ask" x="99" y="388">Code</text>
-                <text class="node-id" x="99" y="408">SRV server</text>
+                <rect class="hit" x="74" y="208" width="140" height="126" rx="10"/>
+                <ellipse class="base" cx="144" cy="267" rx="52" ry="20"/>
+                <g class="dev"><polygon class="f-l" points="115,224.5 145,239.5 145,285.5 115,270.5"/><polygon class="f-r" points="145,239.5 173,225.5 173,271.5 145,285.5"/><polygon class="f-t" points="115,224.5 145,239.5 173,225.5 143,210.5"/><polygon class="port" points="119.2,234 140.8,244.8 140.8,248.4 119.2,237.6"/><polygon class="port" points="119.2,242.2 140.8,253 140.8,256.7 119.2,245.9"/><polygon class="port" points="119.2,250.5 140.8,261.3 140.8,265 119.2,254.2"/><circle class="led" cx="122.5" cy="265.05" r="2.8"/></g>
+                <text class="node-ask" x="144" y="302">Code</text>
+                <text class="node-id" x="144" y="322">SRV server</text>
             </g>
             <g class="node" data-node="pc" role="button" tabindex="0" aria-pressed="false" aria-label="Workstation: about me">
-                <rect x="185" y="369" width="150" height="52" rx="10"/>
-                <g class="node-icon" transform="translate(194 384) scale(.92)"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4 M8 20h8"/></g>
-                <text class="node-ask" x="274" y="388">About me</text>
-                <text class="node-id" x="274" y="408">PC desktop</text>
+                <rect class="hit" x="264" y="208" width="140" height="126" rx="10"/>
+                <ellipse class="base" cx="334" cy="267" rx="52" ry="20"/>
+                <g class="dev"><polygon class="f-l" points="318,269 340,280 340,284 318,273"/><polygon class="f-r" points="340,280 358,271 358,275 340,284"/><polygon class="f-t" points="318,269 340,280 358,271 336,260"/><path class="stem" d="M337 258 v14"/><polygon class="f-l" points="308,216 354,239 354,275 308,252"/><polygon class="f-r" points="354,239 360,236 360,272 354,275"/><polygon class="f-t" points="308,216 354,239 360,236 314,213"/><polygon class="screen" points="311.2,221.9 350.8,241.7 350.8,268.3 311.2,248.6"/></g>
+                <text class="node-ask" x="334" y="302">About me</text>
+                <text class="node-id" x="334" y="322">PC desktop</text>
             </g>
             <g class="node" data-node="ap" role="button" tabindex="0" aria-pressed="false" aria-label="Access point: certificates">
-                <rect x="360" y="369" width="150" height="52" rx="10"/>
-                <g class="node-icon" transform="translate(369 384) scale(.92)"><path d="M3 9a13 13 0 0 1 18 0 M6.5 13a8 8 0 0 1 11 0 M10 16.8a3 3 0 0 1 4 0 M12 20h.1"/></g>
-                <text class="node-ask" x="449" y="388">Certificates</text>
-                <text class="node-id" x="449" y="408">AP wireless</text>
+                <rect class="hit" x="444" y="208" width="140" height="126" rx="10"/>
+                <ellipse class="base" cx="514" cy="267" rx="52" ry="20"/>
+                <g class="dev"><path class="stem" d="M492 248 v-24 M536 248 v-24"/><path class="f-l" d="M478 251 V261 A36 16 0 0 0 550 261 V251 Z"/><ellipse class="f-t" cx="514" cy="251" rx="36" ry="16"/><path class="mark" d="M504 235 q10 -9 20 0 M497 227 q17 -16 34 0"/><circle class="led" cx="514" cy="262" r="2.8"/></g>
+                <text class="node-ask" x="514" y="302">Certificates</text>
+                <text class="node-id" x="514" y="322">AP wireless</text>
             </g>
-            <path class="net-drop" d="M250 243 l20 20 M270 243 l-20 20" aria-hidden="true"/>
+            <path class="net-drop" d="M439 102 l20 20 M459 102 l-20 20" aria-hidden="true"/>
         </svg>
         <div class="console">
             <p class="sr-only" id="labRouteName" role="status"></p>
