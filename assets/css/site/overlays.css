@@ -67,5 +67,5 @@ html:has(dialog[open]) { overflow: hidden; }
 .cursor-ring.is-on { opacity: .75; }
 .cursor-ring.is-over { scale: 1.6; background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .cursor-ring.is-down { scale: .8; }
-.cursor-ring.is-text { opacity: 0; }
+.cursor-ring.is-plain { opacity: 0; }
 @media (forced-colors: active), print { .cursor-ring { display: none; } }

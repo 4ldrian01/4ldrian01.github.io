@@ -3,7 +3,8 @@
  * so pointing is never slower. Mouse and trackpad only, and off when reduced motion is set.
  */
 const CLICKABLE = 'a[href], button, summary, label, .node, [role="option"]';
-const TEXT = 'input, textarea';
+// The ring steps aside where the pointer itself has something to say
+const PLAIN = 'input, textarea, .slider-controls :disabled';
 const EASE_MS = 70; // smaller follows more tightly
 
 export function initCursor() {
@@ -48,7 +49,7 @@ export function initCursor() {
         }
         ring.classList.add('is-on');
         ring.classList.toggle('is-over', Boolean(under.closest(CLICKABLE)));
-        ring.classList.toggle('is-text', Boolean(under.closest(TEXT)));
+        ring.classList.toggle('is-plain', Boolean(under.closest(PLAIN)));
         if (!frame) {
             last = performance.now();
             frame = requestAnimationFrame(follow);

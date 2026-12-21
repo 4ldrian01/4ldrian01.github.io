@@ -19,7 +19,7 @@
 @media (min-width: 1100px) { .certs { grid-auto-columns: calc((100% - 2.5rem) / 3); } }
 .slider-controls { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .5rem; }
 .slider-controls .icon-btn { border-color: var(--line-strong); }
-.slider-controls .icon-btn:disabled { opacity: .35; cursor: default; }
+.slider-controls .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
 .cert-slot .slot-paper { display: grid; place-items: center; aspect-ratio: 7 / 5; margin-bottom: .65rem; border: 2px dashed var(--line-strong); border-radius: var(--r-l); }
 .slot-paper span { position: relative; width: 62%; aspect-ratio: 10 / 7; border: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) 50% 28% / 55% 3px no-repeat, linear-gradient(var(--line), var(--line)) 50% 48% / 70% 3px no-repeat, linear-gradient(var(--line), var(--line)) 50% 62% / 45% 3px no-repeat, var(--surface); }
 .slot-paper span::after { content: ""; position: absolute; right: 8%; bottom: 10%; width: 1.4rem; aspect-ratio: 1; border: 2px dashed var(--line-strong); border-radius: 50%; }
