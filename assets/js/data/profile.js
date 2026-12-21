@@ -11,6 +11,9 @@ export const PROFILE = {
 };
 
 /** Newest first. `verify` is a public proof link; use `code` when the issuer gives only a number. */
+/** Empty cards after the real certificates, clearly labelled. Set to 0 to remove them. */
+export const CERTIFICATE_SLOTS = 3;
+
 export const CERTIFICATES = [
     {
         title: 'Internet of Things (IoT) Online Course',

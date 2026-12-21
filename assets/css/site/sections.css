@@ -13,7 +13,16 @@
 .tool h3 i { flex: none; width: 1.25rem; font-size: .95rem; color: var(--accent); text-align: center; }
 .tool-list { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (min-width: 760px) { .tool { grid-template-columns: 14rem minmax(0, 1fr); gap: 1.5rem; } }
-.certs { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+/* One row that slides at every size. The padding leaves room for the card shadows and the hover lift */
+.certs { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 1.25rem; margin: 0; padding: 10px 12px 14px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 6px; overscroll-behavior-x: contain; scrollbar-width: none; }
+@media (min-width: 640px) { .certs { grid-auto-columns: calc((100% - 1.25rem) / 2); } }
+@media (min-width: 1100px) { .certs { grid-auto-columns: calc((100% - 2.5rem) / 3); } }
+.slider-controls { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .5rem; }
+.slider-controls .icon-btn { border-color: var(--line-strong); }
+.slider-controls .icon-btn:disabled { opacity: .35; cursor: default; }
+.cert-slot .slot-paper { display: grid; place-items: center; aspect-ratio: 7 / 5; margin-bottom: .65rem; border: 2px dashed var(--line-strong); border-radius: var(--r-l); }
+.slot-paper span { position: relative; width: 62%; aspect-ratio: 10 / 7; border: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) 50% 28% / 55% 3px no-repeat, linear-gradient(var(--line), var(--line)) 50% 48% / 70% 3px no-repeat, linear-gradient(var(--line), var(--line)) 50% 62% / 45% 3px no-repeat, var(--surface); }
+.slot-paper span::after { content: ""; position: absolute; right: 8%; bottom: 10%; width: 1.4rem; aspect-ratio: 1; border: 2px dashed var(--line-strong); border-radius: 50%; }
 /* position: contains the screen-reader text inside the swipe row */
 .cert { position: relative; display: flex; flex-direction: column; gap: .35rem; scroll-snap-align: start; }
 .zoom { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); cursor: zoom-in; }
@@ -26,7 +35,6 @@
 .cert p { font-size: .9375rem; color: var(--text-2); }
 .cert .proof { margin-top: auto; padding-top: .5rem; font: .8125rem var(--mono); }
 .proof a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--accent); }
-@media (min-width: 760px) { .certs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } }
 .about { display: grid; gap: 2rem; }
 .about-photo { aspect-ratio: 3 / 4; max-width: 24rem; }
 .about-photo img { object-position: 50% 55%; }
@@ -40,7 +48,7 @@
 .usage button { min-height: 2.75rem; padding: 0; border: 0; background: transparent; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .25em; }
 .usage button:hover { color: var(--accent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .cert .zoom { transition: translate .2s, rotate .2s, box-shadow .2s, border-color .2s; }
+    .cert .zoom { transition: translate .25s var(--ease), rotate .25s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease); }
     .cert .zoom:hover { translate: -4px -6px; rotate: -1.2deg; box-shadow: 8px 10px 0 var(--line); }
 }
 .copy-code { min-height: 2.75rem; padding: 0; border: 0; background: transparent; font: .8125rem var(--mono); color: var(--text-2); text-align: left; }

@@ -20,6 +20,7 @@
     --error: #ff9a9a;
     --success: #6fd99a;
     --live: #3dff8f;
+    --ease: cubic-bezier(.2, .7, .2, 1);
     --r-s: 8px;
     --r-m: 12px;
     --r-l: 18px;
@@ -74,7 +75,7 @@ button { cursor: pointer; }
 .skip:focus { top: 1rem; }
 .label, .meta { font: .8125rem/1.5 var(--mono); color: var(--text-2); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .65rem 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; transition: background-color .18s, border-color .18s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .65rem 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; transition: background-color .18s var(--ease), border-color .18s var(--ease); }
 .btn:hover { border-color: var(--text); background: var(--surface); }
 .btn-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
@@ -90,13 +91,13 @@ button { cursor: pointer; }
 /* Tactile polish: gentle lift on hover, press feedback, soft elevation. Motion is skipped for reduced-motion visitors */
 .btn-primary { box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 6px 16px -8px var(--accent); }
 .btn:active { translate: 0 1px; }
-.icon-btn, .command-toggle { transition: background-color .18s, border-color .18s, color .18s; }
-.tags li { transition: border-color .18s, background-color .18s; }
+.icon-btn, .command-toggle { transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }
+.tags li { transition: border-color .18s var(--ease), background-color .18s var(--ease); }
 .tags li:hover { border-color: var(--line-strong); }
 .topbar { backdrop-filter: saturate(1.4) blur(10px); }
 @supports (backdrop-filter: blur(1px)) { .topbar { background-color: color-mix(in srgb, var(--bg) 88%, transparent); } }
 @media (prefers-reduced-motion: no-preference) {
-    .btn { transition: background-color .18s, border-color .18s, translate .18s, box-shadow .18s; }
+    .btn { transition: background-color .18s var(--ease), border-color .18s var(--ease), translate .25s var(--ease), box-shadow .18s var(--ease); }
     .btn:hover { translate: 0 -2px; }
     .btn-primary:hover { box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 10px 22px -8px var(--accent); }
     .btn:active { translate: 0 0; }

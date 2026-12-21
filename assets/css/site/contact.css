@@ -22,7 +22,7 @@
 .footer ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .footer a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .footer a:hover { color: var(--text); text-decoration: underline; }
-.chip { min-height: 2.75rem; padding: .35rem .95rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); font-weight: 500; transition: border-color .15s, translate .15s; }
+.chip { min-height: 2.75rem; padding: .35rem .95rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); font-weight: 500; transition: border-color .18s var(--ease), translate .25s var(--ease); }
 .chip:hover { border-color: var(--accent); translate: 0 -2px; }
 .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .starters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }

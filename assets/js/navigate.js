@@ -59,8 +59,8 @@ function initCommandMenu(projects) {
     const email = $('#copyEmail').dataset.email;
 
     const commands = [
-        ...[['home', 'Home'], ['work', 'Work'], ['tools', 'Tools'], ['certificates', 'Certificates'], ['about', 'About'], ['contact', 'Contact']]
-            .map(([id, label]) => ({ group: 'Go to', label, icon: 'fa-arrow-right', run: () => jumpTo(id) })),
+        // Home, then every tab in the header, so a new section appears here by itself
+        ...[$('.logo'), ...$$('.topnav a')].map((a, i) => ({ group: 'Go to', label: i ? a.textContent.trim() : 'Home', icon: 'fa-arrow-right', run: () => jumpTo(a.hash.slice(1)) })),
         ...Object.entries(projects).map(([id, p]) => ({ group: 'Projects', label: p.title, words: `${p.category} ${p.technologies.join(' ')}`, icon: 'fa-folder-open', run: () => openProject(id) })),
         { group: 'Actions', label: 'Copy email address', words: email, icon: 'fa-copy', run: () => navigator.clipboard.writeText(email).then(() => toast('Email copied'), () => toast(email)) },
         { group: 'Actions', label: 'Write a message', words: 'contact hire', icon: 'fa-paper-plane', run: () => { jumpTo('contact'); $('#name').focus({ preventScroll: true }); } },

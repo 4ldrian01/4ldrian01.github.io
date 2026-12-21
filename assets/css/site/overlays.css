@@ -63,7 +63,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .quick-contact { position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 15; box-shadow: 0 6px 20px rgb(0 0 0 / .3); }
 @media (min-width: 900px) { .quick-contact { display: none; } }
 /* Cursor ring: follows in cursor.js; size and colour ease here */
-.cursor-ring { position: fixed; left: -1rem; top: -1rem; z-index: 90; width: 2rem; height: 2rem; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .2s, scale .22s cubic-bezier(.3, 1.6, .5, 1), background-color .2s; }
+.cursor-ring { position: fixed; left: -1rem; top: -1rem; z-index: 90; width: 2rem; height: 2rem; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .25s var(--ease), scale .25s var(--ease), background-color .18s var(--ease); }
 .cursor-ring.is-on { opacity: .75; }
 .cursor-ring.is-over { scale: 1.6; background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .cursor-ring.is-down { scale: .8; }

@@ -3,12 +3,15 @@
 /* Numbered section headings over a row of switch ports; the lit port is the current section */
 main { counter-reset: part; }
 .section { counter-increment: part; --port: 0; }
-#tools { --port: 1; }
-#certificates { --port: 2; }
-#about { --port: 3; }
-#contact { --port: 4; }
+main > section:nth-of-type(3) { --port: 1; }
+main > section:nth-of-type(4) { --port: 2; }
+main > section:nth-of-type(5) { --port: 3; }
+main > section:nth-of-type(6) { --port: 4; }
+main > section:nth-of-type(7) { --port: 5; }
+main > section:nth-of-type(8) { --port: 6; }
+main > section:nth-of-type(9) { --port: 7; }
 .section-head h2::before { content: "0" counter(part); content: "0" counter(part) / ""; display: block; margin-bottom: .5rem; font: .8125rem var(--mono); letter-spacing: .08em; color: var(--accent); }
-.section-head h2::after { content: ""; display: block; width: calc(5 * 1.1rem); height: .6rem; margin-top: .85rem; background: linear-gradient(var(--accent), var(--accent)) calc(var(--port) * 1.1rem) 0 / .8rem 100% no-repeat, repeating-linear-gradient(90deg, var(--line-strong) 0 .8rem, transparent .8rem 1.1rem); }
+.section-head h2::after { content: ""; display: block; width: calc(8 * 1.1rem); height: .6rem; margin-top: .85rem; background: linear-gradient(var(--accent), var(--accent)) calc(var(--port) * 1.1rem) 0 / .8rem 100% no-repeat, repeating-linear-gradient(90deg, var(--line-strong) 0 .8rem, transparent .8rem 1.1rem); }
 
 /* A cable between sections */
 .section { background: linear-gradient(90deg, var(--line-strong), var(--line-strong)) 0 clamp(1.75rem, 5vw, 4rem) / 100% 1px no-repeat; }
@@ -37,21 +40,21 @@ main { counter-reset: part; }
 .footer-brand strong { font: 700 1.25rem var(--display); color: var(--text); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .row .row-title { transition: translate .2s; }
+    .row .row-title { transition: translate .25s var(--ease); }
     .row:hover .row-title { translate: .35rem 0; }
-    .btn i { transition: translate .2s, rotate .2s; }
+    .btn i { transition: translate .25s var(--ease), rotate .25s var(--ease); }
     .btn:hover i { translate: 3px -3px; rotate: 8deg; }
 }
 
 /* When a section is reached, its rows and cards follow each other in */
 @media (prefers-reduced-motion: no-preference) {
-    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > :not(.sent)) { animation: welcome-rise .5s calc(.35s + var(--step, 0) * 70ms) cubic-bezier(.2, .7, .2, 1) backwards; }
+    .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > :not(.sent)) { animation: welcome-rise .4s calc(.08s + var(--step, 0) * 45ms) cubic-bezier(.2, .7, .2, 1) backwards; }
     .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(2) { --step: 1; }
     .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(3) { --step: 2; }
     .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(4) { --step: 3; }
     .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(5) { --step: 4; }
     .arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *):nth-child(n+6) { --step: 5; }
-    .arrive .section-head h2::after { animation: rule .6s .45s cubic-bezier(.7, 0, .2, 1) backwards; }
+    .arrive .section-head h2::after { animation: rule .4s .1s cubic-bezier(.7, 0, .2, 1) backwards; }
 
     /* The new theme opens in a circle from the theme button */
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -60,3 +63,21 @@ main { counter-reset: part; }
 @keyframes rule { from { transform: scaleX(0); } }
 @keyframes theme-open { from { clip-path: circle(0 at var(--from-x, 100%) var(--from-y, 0)); } to { clip-path: circle(150vmax at var(--from-x, 100%) var(--from-y, 0)); } }
 
+
+.show-more { justify-self: center; display: flex; margin: 1.5rem auto 0; }
+
+/* A light that follows the pointer across a box (position set by glow.js) */
+.tool, .row, .scene, .form, .proofs div, .cert .zoom, .slot-paper { position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s var(--ease); background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); }
+    .glow:hover::after { opacity: 1; }
+}
+
+/* Project captions keep one height, so the preview does not jump between projects */
+@media (min-width: 1000px) { .scene figcaption { min-height: 13rem; align-content: start; } }
+
+/* The clipped tab row would hide an outer focus ring */
+.topnav a:focus-visible { outline-offset: -3px; }
+
+/* Printing shows everything, including sections not yet scrolled to */
+@media print { .reveal-ready main > section > :is(.section-head, .section-body) { opacity: 1 !important; animation: none !important; } .slider-controls { display: none; } }

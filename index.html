@@ -34,9 +34,9 @@
     <meta name="twitter:description" content="Projects, skills and certifications of a BS IT student at Western Mindanao State University.">
     <meta name="twitter:image" content="https://4ldrian01.github.io/assets/images/og-card.jpg">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=6">
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=6">
-    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=6">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=7">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=7">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=7">
     <link rel="manifest" href="manifest.json">
 
     <!-- Fonts and icons are self-hosted: no third-party requests -->
@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
 
     <!-- Site CSS: one minified file built from assets/css/main.css -->
-    <link rel="stylesheet" href="dist/app.min.css?v=d7c167e2">
+    <link rel="stylesheet" href="dist/app.min.css?v=9c25363c">
 
     <!-- Theme must be applied before first paint to avoid a flash -->
     <script>
@@ -59,7 +59,7 @@
     </script>
 
     <!-- JS: one minified ES module, deferred by default -->
-    <script type="module" src="dist/app.min.js?v=d9c90b90"></script>
+    <script type="module" src="dist/app.min.js?v=1362bd51"></script>
 
     <script type="application/ld+json">
     {
@@ -472,7 +472,7 @@
         <p>Completed courses, newest first. Select one to enlarge it.</p>
     </header>
     <div class="section-body">
-        <ul class="certs">
+        <ul class="certs" id="certTrack">
         <li class="cert">
             <button type="button" class="zoom" data-zoom aria-haspopup="dialog">
                 <img src="assets/images/certificates/internet-of-things.webp" alt="Internet of Things (IoT) Online Course certificate, Udemy" width="1400" height="1000" loading="lazy" decoding="async">
@@ -500,7 +500,26 @@
             <p>Simplilearn SkillUp &middot; <time datetime="2025-06-25">25 June 2025</time></p>
             <p class="proof"><button type="button" class="copy-code" data-copy="8516570">Certificate code 8516570 <i class="far fa-copy" aria-hidden="true"></i><span class="sr-only">, copy</span></button></p>
         </li>
+        <li class="cert cert-slot">
+            <div class="slot-paper" aria-hidden="true"><span></span></div>
+            <h3>Next certificate</h3>
+            <p>Space reserved, not earned yet</p>
+        </li>
+        <li class="cert cert-slot">
+            <div class="slot-paper" aria-hidden="true"><span></span></div>
+            <h3>Next certificate</h3>
+            <p>Space reserved, not earned yet</p>
+        </li>
+        <li class="cert cert-slot">
+            <div class="slot-paper" aria-hidden="true"><span></span></div>
+            <h3>Next certificate</h3>
+            <p>Space reserved, not earned yet</p>
+        </li>
         </ul>
+        <div class="slider-controls">
+            <button type="button" class="icon-btn" data-slide="-1" aria-controls="certTrack" aria-label="Previous certificates"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn" data-slide="1" aria-controls="certTrack" aria-label="Next certificates"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
     </div>
 </section>
 

@@ -5,6 +5,8 @@ import { initNetwork } from './network.js';
 import { initExplorer, initTools, initStarters } from './explore.js';
 import { initNavigation } from './navigate.js';
 import { initCursor } from './cursor.js';
+import { initGlow } from './glow.js';
+import { paginate, slider } from './paging.js';
 import { greetDevelopers } from './secrets.js';
 import { PROFILE } from './data/profile.js';
 
@@ -52,7 +54,7 @@ function initDialogs() {
         });
     });
     $('.menu-toggle').addEventListener('click', () => $('#menu').showModal());
-    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) $('#menu').close(); });
+    addEventListener('resize', () => { if ($('#menu').open && !$('.menu-toggle').offsetParent) $('#menu').close(); });
 }
 
 function initNavSpy() {
@@ -71,18 +73,27 @@ function initNavSpy() {
 
 function initFilters() {
     const chips = $$('.filters .filter');
-    const items = $$('.work [data-category]');
+    const list = $('.work .index');
+    const show = paginate(list, { size: 8, noun: 'projects', after: list });
     chips.forEach((chip) => chip.addEventListener('click', () => {
         const filter = chip.dataset.filter;
         chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
-        let shown = 0;
-        items.forEach((item) => {
-            item.hidden = filter !== 'all' && item.dataset.category !== filter;
-            if (!item.hidden) shown += 1;
-        });
+        const count = show((item) => filter === 'all' || item.dataset.category === filter);
         document.dispatchEvent(new CustomEvent('work:filtered'));
-        $('#filterStatus').textContent = `${shown} ${shown === 1 ? 'project' : 'projects'} shown`;
+        $('#filterStatus').textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
     }));
+}
+
+/** When the tabs no longer fit beside the name, the header switches to the menu button. */
+function initNavFit() {
+    const bar = $('.topbar');
+    const nav = $('.topnav');
+    const fit = () => {
+        bar.classList.remove('is-compact');
+        bar.classList.toggle('is-compact', nav.scrollWidth > nav.clientWidth + 1);
+    };
+    new ResizeObserver(fit).observe($('.topbar-inner'));
+    document.fonts.ready.then(fit);
 }
 
 function initProjectDialog() {
@@ -188,6 +199,8 @@ initArrival();
 initDialogs();
 initNavSpy();
 initFilters();
+slider($('.certs'), $$('[data-slide]'));
+initNavFit();
 initProjectDialog();
 initExplorer($('.explorer'));
 initTools(PROJECTS);
@@ -199,4 +212,5 @@ initContactForm($('#contactForm'));
 initStarters($('#contactForm'));
 initNavigation(PROJECTS);
 initCursor();
+initGlow();
 greetDevelopers(PROFILE.email);

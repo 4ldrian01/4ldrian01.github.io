@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROJECTS } from '../assets/js/data/projects.js';
-import { PROFILE, CERTIFICATES } from '../assets/js/data/profile.js';
+import { PROFILE, CERTIFICATES, CERTIFICATE_SLOTS } from '../assets/js/data/profile.js';
+import { SECTIONS, FILTERS } from '../assets/js/data/sections.js';
 import { SCHEMATICS } from './schematics.mjs';
 import JavaScriptObfuscator from 'javascript-obfuscator';
 
@@ -74,8 +75,9 @@ ${projects.map(([id, p], i) => `            <figure class="scene${i ? '' : ' is-
             </figure>`).join('\n')}
         </div>
     </div>`;
-const filterNames = [['all', 'All'], ['infra', 'Networks and security'], ['web', 'Web'], ['code', 'Python and C++']];
-const filters = filterNames.map(([key, label]) => {
+const unknown = projects.find(([, p]) => !FILTERS.some(([key]) => key === p.filter));
+if (unknown) throw new Error(`Project ${unknown[0]}: filter "${unknown[1].filter}" is not listed in sections.js`);
+const filters = FILTERS.map(([key, label]) => {
     const n = key === 'all' ? projects.length : projects.filter(([, p]) => p.filter === key).length;
     return `<button type="button" class="filter" data-filter="${key}" aria-pressed="${key === 'all'}">${label} <span>${n}</span></button>`;
 }).join('\n        ');
@@ -111,6 +113,13 @@ const certificateCards = CERTIFICATES.map((c) => `<li class="cert">
         ? `<a href="${c.verify}" ${external}>Verify on ${esc(c.issuer)} <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="sr-only">: ${esc(c.title)}</span></a>`
         : `<button type="button" class="copy-code" data-copy="${esc(c.code)}">Certificate code ${esc(c.code)} <i class="far fa-copy" aria-hidden="true"></i><span class="sr-only">, copy</span></button>`}</p>
         </li>`).join('\n        ');
+// Placeholders are not certificates: they are left out of every count and cannot be opened
+const slot = `<li class="cert cert-slot">
+            <div class="slot-paper" aria-hidden="true"><span></span></div>
+            <h3>Next certificate</h3>
+            <p>Space reserved, not earned yet</p>
+        </li>`;
+const slots = Array(CERTIFICATE_SLOTS).fill(slot).join('\n        ');
 const facts = {
     ...PROFILE,
     projectCount: projects.length,
@@ -139,20 +148,21 @@ const comp = (name) => readFileSync(at('src/components', name), 'utf8')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
-const main = ['02-hero', '03-work', '04-tools', '05-certificates', '06-about', '07-contact']
+const navLinks = SECTIONS.map((s) => `<a href="#${s.id}">${esc(s.label)}</a>`).join('\n            ');
+const main = ['02-hero', ...SECTIONS.map((s) => s.file)]
     .map((n) => comp(`${n}.html`)).join('\n\n')
     .replace('<!--FILTERS-->', () => filters)
     .replace('<!--PROJECTS-->', () => workList)
     .replace('<!--CV-->', () => cv)
     .replace('<!--TIMELINE-->', () => timeline)
-    .replace('<!--CERTIFICATES-->', () => certificateCards);
+    .replace('<!--CERTIFICATES-->', () => `${certificateCards}\n        ${slots}`);
 
 const tpl = readFileSync(at('src/index.template.html'), 'utf8').replace(/\r\n/g, '\n');
 // Content-Security-Policy: allow only our own scripts plus the one inline theme script (by hash)
 const inline = tpl.match(/<script>([\s\S]*?)<\/script>/)[1];
 const cspHash = 'sha256-' + createHash('sha256').update(inline, 'utf8').digest('base64');
 const html = tpl.replace('%%CSP_HASH%%', cspHash)
-    .replace('<!--HEADER-->', () => comp('01-header.html'))
+    .replace('<!--HEADER-->', () => comp('01-header.html').replaceAll('<!--NAV-->', () => navLinks))
     .replace('<!--MAIN-->', () => fill(main))
     .replace('<!--FOOTER-->', () => comp('08-footer.html'))
     .replace('%%HASH_CSS%%', hash('dist/app.min.css'))
@@ -161,3 +171,5 @@ const html = tpl.replace('%%CSP_HASH%%', cspHash)
 writeFileSync(at('index.html'), html);
 const kb = (f) => (readFileSync(at(f)).length / 1024).toFixed(1) + ' KB';
 console.log(`index.html ${kb('index.html')} | app.min.css ${kb('dist/app.min.css')} | app.min.js ${kb('dist/app.min.js')}`);
+
+for (const s of SECTIONS) if (!html.includes(`id="${s.id}"`)) throw new Error(`Section "${s.id}" is in sections.js but ${s.file}.html has no element with that id`);

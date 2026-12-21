@@ -26,6 +26,15 @@ npm run dev       # build, then serve at http://localhost:5500 (this computer on
 
 Edit a section in `src/components/`, run `npm run build`, then commit `index.html` and `dist/` together with your change.
 
+## Adding things
+
+| To add | Do this |
+|--------|---------|
+| A tab | Add a line to `assets/js/data/sections.js`, create `src/components/<file>.html` with `<section id="..." class="section page">`, then build. Header, phone menu, search menu and numbering follow by themselves. |
+| A project | Add it to `assets/js/data/projects.js`. After 8, a "Show more" button appears. |
+| A project category | Add it to `FILTERS` in `sections.js`. |
+| A certificate | Add it to `assets/js/data/profile.js`; the row slides. `CERTIFICATE_SLOTS` there sets the number of empty "not earned yet" cards. |
+
 ## Design principles
 
 Check new features against these before adding them.
@@ -43,6 +52,7 @@ Check new features against these before adding them.
 - Styles: one file per part of the page in `assets/css/site/`.
 - Hidden secrets (telnet, rate limit, ping, sudo, Konami code): `assets/js/secrets.js`; progress is kept in the visitor's browser only.
 - Hero network: the isometric devices are SVG in `02-hero.html`; their positions must match `POINT` in `network.js`.
+- Motion: transitions use `--ease` (.18s for colour, .25s for movement); entrances finish within about .6s. Pointer light: `assets/js/glow.js`.
 - Motion and hierarchy extras: `assets/css/site/effects.css`.
 - Tab icon: `assets/images/favicon.svg` (the PNG sizes are exports of it).
 - The facts under the hero buttons are counted by the build from the project, certificate and profile data.
