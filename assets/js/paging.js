@@ -1,3 +1,18 @@
+const STILL = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** Items that have just appeared rise in one after another. */
+function rise(items) {
+    if (STILL.matches) return;
+    items.forEach((item, index) => {
+        // Replaces the section's entrance, which restarts on an un-hidden item and would cause a flicker
+        item.getAnimations().forEach((running) => running.cancel());
+        item.animate(
+            [{ opacity: 0, translate: '0 .6rem' }, { opacity: 1, translate: '0 0' }],
+            { duration: 240, delay: Math.min(index, 5) * 35, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }
+        );
+    });
+}
+
 /**
  * Long lists show one page at a time with a "Show more" button, so adding projects or certificates
  * does not make the page longer or load more pictures up front.
@@ -22,8 +37,10 @@ export function paginate(list, { size, noun, after }) {
 
     button.addEventListener('click', () => {
         const next = [...list.children].filter(matches)[limit];
+        const before = new Set([...list.children].filter((item) => !item.hidden));
         limit += size;
         update();
+        rise([...list.children].filter((item) => !item.hidden && !before.has(item)));
         next?.querySelector('button, a')?.focus();
     });
     update();
@@ -32,7 +49,9 @@ export function paginate(list, { size, noun, after }) {
     return (test) => {
         matches = test;
         limit = size;
-        return update();
+        const count = update();
+        rise([...list.children].filter((item) => !item.hidden));
+        return count;
     };
 }
 

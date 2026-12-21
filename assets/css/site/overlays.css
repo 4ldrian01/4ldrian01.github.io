@@ -7,6 +7,13 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (min-width: 640px) { .sheet { width: min(100% - 2rem, 40rem); margin: auto; padding: 1.75rem; border-radius: var(--r-l); } }
 @media (prefers-reduced-motion: no-preference) { .sheet[open] { animation: sheet-in .28s ease-out; } }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(2rem); } }
+/* Closing: fade and slide away. Browsers without discrete transitions simply close at once */
+@media (prefers-reduced-motion: no-preference) {
+    dialog { transition: opacity .2s ease-in, translate .2s ease-in, display .2s allow-discrete, overlay .2s allow-discrete; }
+    dialog:not([open]) { opacity: 0; translate: 0 1.5rem; }
+    dialog::backdrop { transition: opacity .2s ease-in, display .2s allow-discrete, overlay .2s allow-discrete; }
+    dialog:not([open])::backdrop { opacity: 0; }
+}
 .menu nav { display: grid; }
 .menu nav a { display: flex; align-items: center; justify-content: space-between; padding: 1rem .25rem; border-top: 1px solid var(--line); font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
 .menu nav a i { font-size: .875rem; color: var(--accent); }
