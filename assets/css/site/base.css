@@ -96,6 +96,8 @@ button { cursor: pointer; }
 .tags li:hover { border-color: var(--line-strong); }
 .topbar { backdrop-filter: saturate(1.4) blur(10px); }
 @supports (backdrop-filter: blur(1px)) { .topbar { background-color: color-mix(in srgb, var(--bg) 88%, transparent); } }
+/* Blurring what scrolls under the header is costly on phones, so touch screens get a solid one */
+@media (pointer: coarse) { .topbar { backdrop-filter: none; background-color: var(--bg); } }
 @media (prefers-reduced-motion: no-preference) {
     .btn { transition: background-color .18s var(--ease), border-color .18s var(--ease), translate .25s var(--ease), box-shadow .18s var(--ease); }
     .btn:hover { translate: 0 -2px; }

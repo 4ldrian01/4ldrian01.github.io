@@ -81,3 +81,11 @@ main > section:nth-of-type(9) { --port: 7; }
 
 /* Printing shows everything, including sections not yet scrolled to */
 @media print { .reveal-ready main > section > :is(.section-head, .section-body) { opacity: 1 !important; animation: none !important; } .slider-controls { display: none; } }
+
+/* Endless effects rest while their section is off screen, so they do not compete with scrolling */
+.is-away .status span::after, .is-away .node .base, .is-away .scheme * { animation-play-state: paused !important; }
+
+/* Phones flick fast: sections appear together and quickly instead of one item after another */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    main > section.arrive > :is(.section-head, .section-body), main > section.arrive :is(.tool, .cert, .index li, .timeline li, .facts div, .form > *) { animation-delay: 0s; animation-duration: .25s; }
+}

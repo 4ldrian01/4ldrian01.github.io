@@ -187,11 +187,20 @@ function initArrival() {
             observer.unobserve(entry.target);
             if (!entry.target.classList.contains('arrive')) entry.target.classList.add('arrive');
         });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    // On touch screens it starts just before the section is in view, so a fast flick never meets a blank one
+    }, { rootMargin: matchMedia('(pointer: coarse)').matches ? '0px 0px 15% 0px' : '0px 0px -12% 0px' });
     sections.forEach((section) => observer.observe(section));
 }
 
+/** Marks sections that are off screen, so their endless animations can pause. */
+function initResting() {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle('is-away', !entry.isIntersecting)));
+    $$('main > section').forEach((section) => observer.observe(section));
+}
+
 initTheme();
+initResting();
 initArrival();
 initCount($$('.proofs dd'));
 initDialogs();
